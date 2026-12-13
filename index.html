@@ -252,10 +252,12 @@ const moreAnime=[
 {title:"Frieren: Beyond Journey's End",type:"Anime",year:"2023",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
 {title:"Mob Psycho 100",type:"Anime",year:"2016",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""}
 ];
+items.push(
 {title:'Steamboat Bill Jr.',type:'Movie',year:'1928',audioLanguage:'Silent',note:'Playable · Wikimedia Commons · public domain in US',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Steamboat_Bill_Jr._(1928).webm'},
 {title:'Safety Last!',type:'Movie',year:'1923',audioLanguage:'Silent',note:'Playable · Wikimedia Commons · public domain in US',url:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Safety_Last!_(1923)_by_Fred_C._Newmeyer.webm'},
 {title:'One Week',type:'Movie',year:'1920',audioLanguage:'Silent',note:'Playable · Internet Archive · Public Domain',url:'https://archive.org/download/OneWeek/One_Week_512kb.mp4'},
 {title:'The Balloonatic',type:'Movie',year:'1923',audioLanguage:'Silent',note:'Playable · Internet Archive · Public Domain',url:'https://archive.org/download/TheBalloonatic/The_Balloonatic_512kb.mp4'},
+);
 const knownAnimeTitles=new Set(items.map(x=>x.title.toLowerCase()));
 items.push(...moreAnime.filter(x=>!knownAnimeTitles.has(x.title.toLowerCase())));
 

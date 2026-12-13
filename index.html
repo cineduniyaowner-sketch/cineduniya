@@ -53,9 +53,33 @@ main>.sectionhead,main>.filters,main>#catalog{margin-left:clamp(16px,3vw,48px);m
 button:hover{filter:brightness(1.12)}
 @media(max-width:1050px){.topbar{gap:10px;flex-wrap:wrap}.mainnav{order:3;width:100%;overflow:auto}.topsearch{max-width:none}.top-actions{margin-left:auto}}
 @media(max-width:620px){.topbar{padding:9px 12px}.brandmark{width:34px;height:34px;flex-basis:34px}.top-actions{gap:5px}.premium,.download-app{display:none}.top-actions select{max-width:112px;padding:9px 5px}.mainnav{gap:0}.mainnav button{padding:9px 10px;font-size:12px}.hero-ott{min-height:430px}.hero-copy{padding:28px 22px}.hero-copy h1{font-size:43px}.hero-controls{right:18px;bottom:20px}.hero-controls button{width:40px;height:40px}.trending-section{padding:0 14px}}
+
+/* CineDuniya MovieBox-style refinement */
+.brand-top{white-space:nowrap;font-size:21px;margin-right:4px}.brand-top span{color:#ff7658}
+.topbar{gap:13px}.mainnav button{padding:10px 12px}.mainnav button[data-filter="Watchlist"],.mainnav button[data-filter="Favourites"]{border:1px solid #ffffff22}
+.hero-ott{border-radius:0 0 22px 22px;margin-left:clamp(12px,2vw,28px);margin-right:clamp(12px,2vw,28px);min-height:clamp(350px,34vw,510px);background-size:cover;background-position:center}
+.hero-ott:before{background:linear-gradient(90deg,#050812 0%,#050812e8 25%,#05081299 52%,#05081222 100%),linear-gradient(0deg,#050812 0%,transparent 45%)}
+.trend-poster img,.poster img{object-fit:cover}
+.trend-card:hover .trend-poster{transform:translateY(-4px);box-shadow:0 14px 34px #000b;border-color:#ff7658}
+.trend-poster{transition:transform .2s,box-shadow .2s,border-color .2s}
+.card{position:relative;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);border-color:#ff7658;box-shadow:0 14px 34px #0008}
+.poster{position:relative;cursor:pointer;background:linear-gradient(145deg,#181b2b,#351d28)}
+.poster:after{content:"▶ PLAY";position:absolute;inset:auto 12px 12px auto;padding:7px 12px;border-radius:20px;background:#080812cc;border:1px solid #ffffff55;font-size:11px;font-weight:900;opacity:0;transform:translateY(5px);transition:.2s}
+.card:hover .poster:after{opacity:1;transform:translateY(0)}
+.meta{min-height:96px}.meta strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.card-actions button.primary{background:linear-gradient(110deg,#ff4a37,#ffb13b);color:#160e0a;font-weight:900}
+.card-actions button:not(.primary){background:#171d2b;border-color:#ffffff1c}
+#catalog{align-items:start}
+dialog#player{box-shadow:0 28px 90px #000d;border-radius:18px;overflow:hidden}
+#player .screen{min-height:260px;background:#000}
+#player .playerhead{background:#121827}
+#player .qualitybar{background:#111827}
+@media(max-width:1050px){.brand-top{margin-right:auto}.topbar{gap:8px}}
+@media(max-width:620px){.brand-top{font-size:18px}.mainnav button[data-filter="Watchlist"],.mainnav button[data-filter="Favourites"]{flex:0 0 auto}.hero-ott{margin:0 10px 24px;border-radius:0 0 16px 16px}.meta{min-height:104px}.poster:after{display:none}}
 </style></head>
 <body>
-<header class="topbar"><div class="brandmark">▶</div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Anime">▣ <span>TV Show</span></button><button data-filter="Movie">◉ <span>Movie</span></button><button data-filter="All">🌙 <span>Midnight</span></button><button data-filter="Anime">♧ <span>Animation</span></button><button data-filter="All">♧ <span>Most Watched</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" onclick="document.querySelector('#heading').scrollIntoView({behavior:'smooth'})">♛ Premium</button><button class="download-app" type="button" onclick="alert('CineDuniya web app is ready to use in your browser.')">⇩ Download App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
+<header class="topbar"><div class="brandmark">▶</div><div class="brand brand-top">Cine<span>Duniya</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
 <main>
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">CINEDUNIYA ORIGINALS</div><h1 id="heroTitle">🎬 Discover Your Next Favourite</h1><p id="heroDesc">Movies, TV shows and animation — all in one place.</p><button class="hero-cta" id="heroExplore">Explore now <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section><section class="trending-section"><div class="sectionhead"><h2 id="trendingHeading">Trending Movies</h2><span class="chip">Popular in 2026</span></div><div id="trendingPosters" class="trending-row"></div></section>
 <div class="sectionhead"><h2 id="heading">Featured library</h2><span class="chip" id="availabilityCount">Checking playable titles…</span></div>

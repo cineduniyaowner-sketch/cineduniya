@@ -198,7 +198,7 @@ const STORE_KEY='cineduniya_user_library_v1';
 function readSaved(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{watchlist:[],favourites:[]};}catch(e){return {watchlist:[],favourites:[]};}}
 let saved=readSaved();function persistSaved(){localStorage.setItem(STORE_KEY,JSON.stringify(saved));}
 function toggleSaved(kind,index){const title=items[index].title;const list=saved[kind];const at=list.indexOf(title);if(at>=0)list.splice(at,1);else list.push(title);persistSaved();render();}
-function safeTitle(s){return String(s).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));}
+function safeTitle(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 
 const LANG={
 en:{nav:['Home','Movies','Anime','My List','♥ Favourites'],search:'Search movies & anime...',hero:'Stories without limits.',intro:'Movies and anime — all in one place. Search the library and open supported videos right here in CineDuniya.',explore:'Explore library',heading:'Featured library',filters:['All','Movies','Anime'],empty:'No titles here yet.',play:'Playable demo',need:'Source needed — not playable yet',add:'+ My List',added:'✓ In My List',fav:'♡ Favourite',faved:'♥ Saved',close:'Close ✕',quality:'Video quality:',hint:'Playback quality depends on the official video source and your connection.'},

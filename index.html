@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090914"><meta name="description" content="CineDuniya — movies, anime and official videos in one place.">
+<meta name="theme-color" content="#090909"><meta name="description" content="CineDuniya — movies, anime and official videos in one place.">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>CineDuniya — Movies & Anime</title>
 <style>
 :root{color-scheme:dark;--bg:#090914;--panel:#151527;--muted:#aaa8bf;--purple:#9b5cff;--pink:#f04f9b}
@@ -77,11 +77,67 @@ dialog#player{box-shadow:0 28px 90px #000d;border-radius:18px;overflow:hidden}
 #player .qualitybar{background:#111827}
 @media(max-width:1050px){.brand-top{margin-right:auto}.topbar{gap:8px}}
 @media(max-width:620px){.brand-top{font-size:18px}.mainnav button[data-filter="Watchlist"],.mainnav button[data-filter="Favourites"]{flex:0 0 auto}.hero-ott{margin:0 10px 24px;border-radius:0 0 16px 16px}.meta{min-height:104px}.poster:after{display:none}}
+
+/* C I N E D U N I Y A  — signature gold cinema system */
+:root{color-scheme:dark;--bg:#080808;--panel:#141311;--muted:#b8b0a0;--purple:#d6ad59;--pink:#f3d48a;--gold:#d8b56a;--gold-bright:#f4d58d;--ink:#080808}
+body{background:radial-gradient(ellipse at 72% -18%,#6e54201f 0,transparent 42%),#080808;color:#f7f2e8;font-family:Inter,ui-sans-serif,system-ui,Arial}
+.topbar{background:#090909ed;border-bottom:1px solid #d8b56a36;box-shadow:0 12px 38px #0009;backdrop-filter:blur(22px)}
+.brandmark{background:linear-gradient(145deg,#f4d58d,#a7782c);color:#171008;transform:none;box-shadow:0 0 28px #d8b56a38;border-radius:13px}
+.brand-top{font-size:20px;letter-spacing:2px;font-weight:950;color:#f7f2e8}
+.brand-top span{color:#e0bd72}
+.mainnav button{color:#c7c0b2;border-radius:9px;font-size:13px;letter-spacing:.3px}
+.mainnav button.active,.mainnav button:hover{background:#d8b56a18;color:#f4d58d;box-shadow:inset 0 -2px #d8b56a}
+.topsearch{background:#ffffff08;border:1px solid #d8b56a35;border-radius:12px}
+.topsearch input{color:#fff}
+.top-actions .premium{background:linear-gradient(120deg,#f4d58d,#b8893f);color:#171008;border-radius:9px}
+.top-actions .download-app{background:#1a1915;color:#f4d58d;border:1px solid #d8b56a70;border-radius:9px}
+.top-actions select{background:#17140e;border:1px solid #d8b56a66;color:#f4d58d;border-radius:9px}
+.profile{background:linear-gradient(145deg,#f4d58d,#9c6c2a);color:#171008}
+.hero-ott{min-height:clamp(390px,43vw,590px);margin:0 0 30px;border-radius:0 0 26px 26px;border:1px solid #d8b56a26;border-top:0;background:radial-gradient(ellipse at 80% 22%,#a87b3029,transparent 45%),linear-gradient(115deg,#0b0a08,#211a0f 58%,#090909)}
+.hero-ott:before{background:linear-gradient(90deg,#080808 0%,#080808ed 28%,#080808a8 57%,#0808082b 100%),linear-gradient(0deg,#080808 0%,transparent 44%),repeating-linear-gradient(120deg,transparent 0 170px,#d8b56a09 172px 174px,transparent 176px 340px)}
+.hero-ott:after{opacity:.22;mix-blend-mode:screen}
+.hero-copy{max-width:780px;padding:clamp(30px,6vw,88px)}
+.hero-kicker,.gold-eyebrow{color:#e4c47e;font-size:11px;letter-spacing:4px;font-weight:900}
+.hero-copy h1{font-size:clamp(46px,7vw,88px);letter-spacing:-3px;line-height:.99;color:#fff9ed}
+.hero-copy p{color:#d0c7b6;max-width:560px;line-height:1.8}
+.hero-cta{background:linear-gradient(120deg,#f3d58e,#b8893f);color:#181108;border-radius:9px;padding:15px 24px;letter-spacing:1px;font-size:12px;box-shadow:0 10px 35px #d8b56a25}
+.hero-cta span{color:#171008}
+.hero-dots button.active{background:#e4c47e}
+.hero-controls button{background:#0a0908;border:1px solid #d8b56a66;color:#f4d58d}
+.world-note{margin:0 clamp(16px,3vw,48px) 38px;padding:clamp(22px,4vw,42px);display:flex;justify-content:space-between;align-items:center;gap:26px;border:1px solid #d8b56a3d;border-radius:18px;background:linear-gradient(110deg,#15120c,#0d0c0a 70%);box-shadow:inset 0 1px #ffffff09}
+.world-note-copy{max-width:650px}.world-note h2{font-size:clamp(27px,3.5vw,43px);line-height:1.08;margin:10px 0;color:#fff6e5;letter-spacing:-1.2px}.world-note h2 em{font-style:normal;color:#e2bf74}.world-note p{color:#bdb4a4;line-height:1.8;margin-bottom:0}
+.world-note-stats{display:flex;gap:clamp(16px,3vw,38px);flex-wrap:wrap}.world-note-stats div{display:grid;gap:6px}.world-note-stats strong{font-size:30px;color:#e4c47e;font-weight:500}.world-note-stats span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#aaa18f}
+.trending-section{padding:0 clamp(16px,3vw,48px);margin:28px 0 40px}
+.sectionhead h2{font-size:22px;letter-spacing:-.4px;color:#f7f0e3}
+.chip{background:#17140e;border:1px solid #d8b56a50;color:#e5c77f;border-radius:7px;font-size:11px}
+.trend-poster{border:1px solid #d8b56a30;border-radius:9px;background:#111}
+.trend-card:hover .trend-poster{border-color:#e4c47e;box-shadow:0 14px 34px #000b,0 0 22px #d8b56a1b}
+.card{background:linear-gradient(160deg,#171612,#0e0e0d);border:1px solid #ffffff16;border-radius:11px}
+.card:hover{border-color:#d8b56a;box-shadow:0 15px 36px #000a,0 0 18px #d8b56a12}
+.poster{background:linear-gradient(145deg,#211c12,#0e0d0b)}
+.poster:after{background:#d8b56a;color:#171008;border:0}
+.meta small{color:#b8b0a0}.status{color:#e4c47e}
+.card-actions button.primary{background:linear-gradient(120deg,#f3d58e,#b8893f);color:#171008}
+.card-actions button:not(.primary){background:#191711;border:1px solid #d8b56a36;color:#e8d7b0}
+input{background:#17140e;border-color:#d8b56a40}
+.filters button{background:#17140e;border-color:#d8b56a40}
+.filters button.active,.filters button.primary{background:linear-gradient(120deg,#f3d58e,#b8893f);color:#171008}
+.channel{background:#12110e;border-color:#d8b56a45}
+dialog{background:#0e0d0b;border-color:#d8b56a80}
+#player .playerhead,#player .qualitybar{background:#15130e}
+footer{border-color:#d8b56a2a;color:#938a79}
+@media(max-width:700px){.world-note{display:block}.world-note-stats{margin-top:22px}.hero-copy h1{letter-spacing:-1.5px}.brand-top{letter-spacing:1px}}
+
 </style></head>
 <body>
-<header class="topbar"><div class="brandmark">▶</div><div class="brand brand-top">Cine<span>Duniya</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><button class="download-app" id="installApp" type="button" hidden>Install App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
+<header class="topbar"><div class="brandmark">✦</div><div class="brand brand-top">CINE<span>DUNIYA</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><button class="download-app" id="installApp" type="button" hidden>Install App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
 <main>
-<section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">CINEDUNIYA ORIGINALS</div><h1 id="heroTitle">🎬 Discover Your Next Favourite</h1><p id="heroDesc">Movies, TV shows and animation — all in one place.</p><button class="hero-cta" id="heroExplore">Explore now <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section><section class="trending-section"><div class="sectionhead"><h2 id="trendingHeading">Trending Movies</h2><span class="chip">Popular in 2026</span></div><div id="trendingPosters" class="trending-row"></div></section><section class="trending-section"><div class="sectionhead"><h2>📈 Trading & Finance Movies</h2><span class="chip">Market stories</span></div><div id="tradingPosters" class="trending-row"></div></section>
+<section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">✦ THE WORLD, ON ONE SCREEN · CINEDUNIYA</div><h1 id="heroTitle">A World of Stories.<br>One Destination.</h1><p id="heroDesc">Discover unforgettable cinema, explore animation from every corner of the world, and build a collection that is yours.</p><button class="hero-cta" id="heroExplore">EXPLORE CINEDUNIYA <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section>
+<section class="world-note" aria-label="CineDuniya discovery">
+ <div class="world-note-copy"><span class="gold-eyebrow">YOUR CINEMA. YOUR WORLD.</span><h2>Not just a library.<br><em>A universe to explore.</em></h2><p>From timeless classics to new discoveries, travel across genres, languages and cultures — all through one distinctive CineDuniya experience.</p></div>
+ <div class="world-note-stats"><div><strong>01</strong><span>Discover</span></div><div><strong>02</strong><span>Collect</span></div><div><strong>03</strong><span>Enjoy</span></div></div>
+</section>
+<section class="trending-section"><div class="sectionhead"><h2 id="trendingHeading">Spotlight: Stories Worth Watching</h2><span class="chip">Popular in 2026</span></div><div id="trendingPosters" class="trending-row"></div></section><section class="trending-section"><div class="sectionhead"><h2>📈 Trading & Finance Movies</h2><span class="chip">Market stories</span></div><div id="tradingPosters" class="trending-row"></div></section>
 <section class="trending-section" id="indianMovies"><div class="sectionhead"><h2>🇮🇳 Indian Movies</h2><span class="chip">Official full movies · In-app player</span></div><p style="color:#aeb5c5;margin:6px 0 14px">Only authorized direct video files can play here. Titles without a direct file are listed for discovery, not streaming.</p><div id="indianMovieCards" class="trending-row"></div></section>
 <section class="trending-section" id="freeMovies"><div class="sectionhead"><h2>🎞️ Open-Licensed Movies</h2><span class="chip">Creative Commons · Play in CineDuniya</span></div><p style="color:#aeb5c5;margin:6px 0 14px">These Blender Foundation open films are released under Creative Commons Attribution licences. CineDuniya includes the required creator credits and licence links. Rights for other public-domain titles can differ by country, so unverified archive uploads are not enabled for streaming.</p><div id="freeMovieStatus" class="trending-row" style="margin-top:12px"></div><p style="color:#aeb5c5;margin-top:12px;font-size:13px">Official catalogue: <a href="https://studio.blender.org/films/" target="_blank" rel="noopener">Blender Studio Open Movies</a> · Licences: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></section>
 <section class="trending-section" id="worldCinema"><div class="sectionhead"><h2>🌍 World Cinema Explorer</h2><span class="chip">Films from around the world</span></div><p style="color:#aeb5c5;margin:6px 0 14px">Browse worldwide movie titles, release years and available poster artwork. These are discovery listings, not guaranteed streaming sources.</p><div class="filters" style="margin:10px 0"><select id="worldCountry" style="background:#171629;color:white;border:1px solid #39334d;border-radius:999px;padding:10px 14px"><option value="">All countries</option><option value="Q668">India</option><option value="Q843">Pakistan</option><option value="Q30">United States</option><option value="Q145">United Kingdom</option><option value="Q142">France</option><option value="Q183">Germany</option><option value="Q17">Japan</option><option value="Q148">China</option><option value="Q884">South Korea</option><option value="Q159">Russia</option><option value="Q408">Australia</option><option value="Q16">Canada</option><option value="Q29">Spain</option><option value="Q38">Italy</option><option value="Q155">Brazil</option><option value="Q96">Mexico</option><option value="Q794">Iran</option><option value="Q43">Turkey</option><option value="Q252">Indonesia</option><option value="Q869">Thailand</option><option value="Q881">Vietnam</option></select><button id="worldLoad" class="primary" type="button">Explore movies</button></div><div id="worldStatus" style="color:#aeb5c5;padding:8px 0">Loading world cinema…</div><div id="worldGrid" class="grid"></div></section>

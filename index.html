@@ -327,6 +327,9 @@ footer{border-top:1px solid #302819;color:#918a7b;padding:28px clamp(16px,4vw,54
 <dialog id="episodesDialog" class="episode-dialog"><div class="playerhead"><strong>CineDuniya · <span id="episodesTitle">Anime episodes</span></strong><button id="closeEpisodes">Close ✕</button></div><div id="episodeSummary" class="episode-summary"></div><div id="seasonTabs" class="season-tabs"></div><div id="episodePager" class="episode-toolbar"></div><div id="episodeList" class="episode-list"><div class="episode-loading">Loading episode guide…</div></div><div class="hint">Episode data from Jikan/MyAnimeList. Episodes are not hosted here; use legal-watch options for official sources.</div></dialog><footer>© CineDuniya · Big Buck Bunny © 2008 Blender Foundation, licensed under CC BY 3.0. See https://creativecommons.org/licenses/by/3.0/ . Other videos must be public-domain, licensed or officially embeddable. Availability may vary by country.</footer>
 <script>
 const items=[
+{title:'Steamboat Willie',type:'Movie',year:'1928',audioLanguage:'Silent',note:'Public domain in the United States · verify local status · source: Wikimedia Commons',url:'https://upload.wikimedia.org/wikipedia/commons/5/5f/Steamboat_Willie_%281928%29_by_Walt_Disney.webm'},
+{title:'Sita Sings the Blues',type:'Movie',year:'2008',audioLanguage:'English',note:'Nina Paley · CC0 · public domain dedication',url:'https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues.mp4'},
+
 {title:"Magadheera (Hindi Dubbed)",type:"Movie",year:"2009",audioLanguage:"Hindi",note:"Hindi-dubbed title · no direct licensed video source added yet",url:""},
 {title:"Mera Yudh (Hindi Dubbed)",type:"Movie",year:"2025",audioLanguage:"Hindi",note:"Hindi-dubbed title · no direct licensed video source added yet",url:""},
 {title:'House on Haunted Hill',type:'Movie',year:'1959',note:'Public-domain status can vary by country · streaming disabled until rights are independently cleared',url:''},
@@ -340,12 +343,12 @@ const items=[
 {title:'The Cabinet of Dr. Caligari',type:'Movie',year:'1920',note:'Public-domain status can vary by country · streaming disabled until rights are independently cleared',url:''},
 {title:'Metropolis',type:'Movie',year:'1927',note:'Silent science fiction · source required',url:''},
 {title:'Plan 9 from Outer Space',type:'Movie',year:'1957',note:'Cult film · verify local rights',url:''},
-{title:'Big Buck Bunny',type:'Movie',year:'2008',note:'Blender Foundation · CC BY 3.0 · Credit: © 2008 Blender Foundation · Source: Wikimedia Commons',poster:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Big_Buck_Bunny_4K.webm/1280px-Big_Buck_Bunny_4K.webm.jpg',url:'https://video.blender.org/static/webseed/bf1f3fb5-b119-4f9f-9930-8e20e892b898-720.mp4'},
-{title:'Sintel',type:'Movie',year:'2010',note:'Blender Foundation · CC BY 3.0 · Credit: Blender Foundation / durian.blender.org · Source: Wikimedia Commons',url:'https://video.blender.org/static/webseed/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-720.mp4'},
+{title:'Big Buck Bunny',type:'Movie',year:'2008',note:'Blender Foundation · CC BY 3.0 · Credit: © 2008 Blender Foundation · Source: Wikimedia Commons',poster:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Big_Buck_Bunny_4K.webm/1280px-Big_Buck_Bunny_4K.webm.jpg',url:'https://video.blender.org/download/web-videos/bf1f3fb5-b119-4f9f-9930-8e20e892b898-720.mp4'},
+{title:'Sintel',type:'Movie',year:'2010',note:'Blender Foundation · CC BY 3.0 · Credit: Blender Foundation / durian.blender.org · Source: Wikimedia Commons',url:'https://video.blender.org/download/web-videos/0eb052d0-fd51-43e6-aa33-ecdbf77a5d40-720.mp4'},
 
-{title:'Tears of Steel',type:'Movie',year:'2012',note:'Playable · Blender Foundation · CC BY 3.0 · (CC) Blender Foundation | mango.blender.org',url:'https://video.blender.org/static/webseed/8533ea43-4271-4a57-9694-e9d0b35e1aa1-720.mp4'},
-{title:'Elephants Dream',type:'Movie',year:'2006',note:'Blender Foundation · CC BY 2.5 · Credit: Blender Foundation / Netherlands Media Art Institute',url:'https://video.blender.org/static/webseed/cccc3e60-0291-4ecc-aa56-39b2e2c7d0d5-720.mp4'},
-{title:'Spring',type:'Movie',year:'2019',note:'Blender Foundation · CC BY 4.0 · Credit: Blender Foundation / studio.blender.org · Source: Wikimedia Commons',url:'https://video.blender.org/static/webseed/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4'},
+{title:'Tears of Steel',type:'Movie',year:'2012',note:'Playable · Blender Foundation · CC BY 3.0 · (CC) Blender Foundation | mango.blender.org',url:'https://video.blender.org/download/web-videos/8533ea43-4271-4a57-9694-e9d0b35e1aa1-720.mp4'},
+{title:'Elephants Dream',type:'Movie',year:'2006',note:'Blender Foundation · CC BY 2.5 · Credit: Blender Foundation / Netherlands Media Art Institute',url:'https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov'},
+{title:'Spring',type:'Movie',year:'2019',note:'Blender Foundation · CC BY 4.0 · Credit: Blender Foundation / studio.blender.org · Source: Wikimedia Commons',url:'https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4'},
 {title:"Nosferatu",type:'Movie',year:"1922",note:"Playable · Internet Archive public-domain listing (US) · silent film",url:''},
 {title:"The Phantom of the Opera",type:'Movie',year:"1925",note:"Playable · 106 min · Internet Archive · public-domain classic",url:''},
 {title:"The Lost World",type:'Movie',year:"1925",note:"Silent adventure · rights vary by country · video source required",url:''},
@@ -405,17 +408,17 @@ const items=[
 {title:"Dragon Ball Super: Super Hero",type:'Movie',year:'2022',note:'Dragon Ball theatrical anime film · official title listing · streaming depends on country',url:'',officialUrl:'https://www.crunchyroll.com/search?q='+encodeURIComponent("Dragon Ball Super: Super Hero")+''},
 {title:'Sailor Moon',type:'Anime',year:'1992',note:'Official episodes/trailers only',url:''},
 
-{title:'Wing It!',type:'Movie',year:'2023',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Charge',type:'Movie',year:'2022',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Sprite Fright',type:'Movie',year:'2021',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Coffee Run',type:'Movie',year:'2020',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Hero',type:'Movie',year:'2018',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'The Daily Dweebs',type:'Movie',year:'2017',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Agent 327: Operation Barbershop',type:'Movie',year:'2017',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Caminandes: Llamigos',type:'Movie',year:'2016',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Glass Half',type:'Movie',year:'2015',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Cosmos Laundromat: First Cycle',type:'Movie',year:'2015',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
-{title:'Caminandes: Gran Dillama',type:'Movie',year:'2013',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:''},
+{title:'Wing It!',type:'Movie',year:'2023',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4'},
+{title:'Charge',type:'Movie',year:'2022',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1080.mp4'},
+{title:'Sprite Fright',type:'Movie',year:'2021',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4'},
+{title:'Coffee Run',type:'Movie',year:'2020',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4'},
+{title:'Hero',type:'Movie',year:'2018',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/3eb93cab-79a2-4fd5-a636-d42e5c59ddea-536.mp4'},
+{title:'The Daily Dweebs',type:'Movie',year:'2017',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/7b2eff2a-35f2-4403-9d88-d0dd6e4b5ba1-1080.mp4'},
+{title:'Agent 327: Operation Barbershop',type:'Movie',year:'2017',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-804.mp4'},
+{title:'Caminandes: Llamigos',type:'Movie',year:'2016',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4'},
+{title:'Glass Half',type:'Movie',year:'2015',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/64222c8a-c4c7-4b3b-9850-7fb2078edcf6-1080.mp4'},
+{title:'Cosmos Laundromat: First Cycle',type:'Movie',year:'2015',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://video.blender.org/download/web-videos/f507dfdc-e73e-45a4-9778-d758cbe1ce96-720.mp4'},
+{title:'Caminandes: Gran Dillama',type:'Movie',year:'2013',note:'Blender Studio Open Movie · official catalogue listing · direct licensed video source not connected yet',url:'https://upload.wikimedia.org/wikipedia/commons/7/7c/Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm'},
 ].filter(x=>x.title!=='Cosmos: A Spacetime Odyssey');
 // Audio language means the language actually supplied by the current video source, not an assumed dub.
 const silentTitles=new Set(['Sherlock Jr.','The Kid','A Trip to the Moon','The Cabinet of Dr. Caligari','Metropolis','The General','The Phantom of the Opera','Nosferatu']);

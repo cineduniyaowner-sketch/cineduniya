@@ -652,7 +652,7 @@ async function loadFreePublicDomainMovies(){
       return isVideo&&seconds>=1800;
      });
      if(!video)return null;
-     return {title:String(doc.title).replace(/\s+/g,' ').trim(),type:'Movie',year:String(doc.year||'Classic'),archiveId:String(doc.identifier),note:'Full-length video file (30+ min) found; Internet Archive record is marked public-domain/CC0. Verify local rights before viewing.'};
+     return {title:String(doc.title).replace(/\s+/g,' ').trim(),type:'Movie',year:String(doc.year||'Classic'),url:'https://archive.org/download/'+encodeURIComponent(doc.identifier)+'/'+encodeURIComponent(video.name),note:'Direct full-length video file (30+ min); Internet Archive record is marked public-domain/CC0. Verify local rights before viewing.'};
     }catch(e){return null;}
    }));
    checked+=batch.length;

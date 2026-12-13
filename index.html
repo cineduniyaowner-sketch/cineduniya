@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090914"><meta name="description" content="CineDuniya — movies, anime and official videos in one place.">
-<title>CineDuniya — Movies & Anime</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>CineDuniya — Movies & Anime</title>
 <style>
 :root{color-scheme:dark;--bg:#090914;--panel:#151527;--muted:#aaa8bf;--purple:#9b5cff;--pink:#f04f9b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30204b 0,transparent 38%),var(--bg);color:#fff;font:15px/1.5 system-ui,Arial}
@@ -79,7 +79,7 @@ dialog#player{box-shadow:0 28px 90px #000d;border-radius:18px;overflow:hidden}
 @media(max-width:620px){.brand-top{font-size:18px}.mainnav button[data-filter="Watchlist"],.mainnav button[data-filter="Favourites"]{flex:0 0 auto}.hero-ott{margin:0 10px 24px;border-radius:0 0 16px 16px}.meta{min-height:104px}.poster:after{display:none}}
 </style></head>
 <body>
-<header class="topbar"><div class="brandmark">▶</div><div class="brand brand-top">Cine<span>Duniya</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
+<header class="topbar"><div class="brandmark">▶</div><div class="brand brand-top">Cine<span>Duniya</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><button class="download-app" id="installApp" type="button" hidden>Install App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
 <main>
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">CINEDUNIYA ORIGINALS</div><h1 id="heroTitle">🎬 Discover Your Next Favourite</h1><p id="heroDesc">Movies, TV shows and animation — all in one place.</p><button class="hero-cta" id="heroExplore">Explore now <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section><section class="trending-section"><div class="sectionhead"><h2 id="trendingHeading">Trending Movies</h2><span class="chip">Popular in 2026</span></div><div id="trendingPosters" class="trending-row"></div></section><section class="trending-section"><div class="sectionhead"><h2>📈 Trading & Finance Movies</h2><span class="chip">Market stories</span></div><div id="tradingPosters" class="trending-row"></div></section>
 <section class="trending-section" id="indianMovies"><div class="sectionhead"><h2>🇮🇳 Indian Movies</h2><span class="chip">Official full movies · In-app player</span></div><p style="color:#aeb5c5;margin:6px 0 14px">Only authorized direct video files can play here. Titles without a direct file are listed for discovery, not streaming.</p><div id="indianMovieCards" class="trending-row"></div></section>
@@ -648,4 +648,26 @@ function loadFreePublicDomainMovies(){
 }
 
 setLanguage(language);loadWorldCinema();loadFreePublicDomainMovies();
+
+// Installable PWA support. The app can be installed where the browser supports it.
+let deferredInstallPrompt=null;
+const installButton=document.querySelector('#installApp');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ if(installButton)installButton.hidden=false;
+});
+if(installButton){
+ installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt){alert('Use your browser menu and choose “Install app” or “Add to Home Screen”.');return;}
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installButton.hidden=true;
+ });
+}
+window.addEventListener('appinstalled',()=>{if(installButton)installButton.hidden=true;});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline support unavailable',err)));
+}
 </script></body></html>

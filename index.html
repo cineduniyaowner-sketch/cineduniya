@@ -263,6 +263,60 @@ items.push(
 const knownAnimeTitles=new Set(items.map(x=>x.title.toLowerCase()));
 items.push(...moreAnime.filter(x=>!knownAnimeTitles.has(x.title.toLowerCase())));
 
+const nextMovieBatch=[
+{title:"The Public Enemy",type:"Movie",year:"1931",audioLanguage:"English",note:"Crime drama · catalog entry · legal video source needed",url:""},
+{title:"Scarface",type:"Movie",year:"1932",audioLanguage:"English",note:"Crime drama · catalog entry · legal video source needed",url:""},
+{title:"King Kong",type:"Movie",year:"1933",audioLanguage:"English",note:"Adventure fantasy · catalog entry · legal video source needed",url:""},
+{title:"The Thin Man",type:"Movie",year:"1934",audioLanguage:"English",note:"Mystery comedy · catalog entry · legal video source needed",url:""},
+{title:"A Night at the Opera",type:"Movie",year:"1935",audioLanguage:"English",note:"Comedy · catalog entry · legal video source needed",url:""},
+{title:"Stagecoach",type:"Movie",year:"1939",audioLanguage:"English",note:"Western · catalog entry · legal video source needed",url:""},
+{title:"Rebecca",type:"Movie",year:"1940",audioLanguage:"English",note:"Mystery thriller · catalog entry · legal video source needed",url:""},
+{title:"The Philadelphia Story",type:"Movie",year:"1940",audioLanguage:"English",note:"Romantic comedy · catalog entry · legal video source needed",url:""},
+{title:"The Lady Eve",type:"Movie",year:"1941",audioLanguage:"English",note:"Romantic comedy · catalog entry · legal video source needed",url:""},
+{title:"The Pride of the Yankees",type:"Movie",year:"1942",audioLanguage:"English",note:"Sports drama · catalog entry · legal video source needed",url:""},
+{title:"The Big Sleep",type:"Movie",year:"1946",audioLanguage:"English",note:"Film noir · catalog entry · legal video source needed",url:""},
+{title:"The Red Shoes",type:"Movie",year:"1948",audioLanguage:"English",note:"Drama · catalog entry · legal video source needed",url:""},
+{title:"Kind Hearts and Coronets",type:"Movie",year:"1949",audioLanguage:"English",note:"Comedy · catalog entry · legal video source needed",url:""},
+{title:"Sunset Boulevard",type:"Movie",year:"1950",audioLanguage:"English",note:"Film noir · catalog entry · legal video source needed",url:""},
+{title:"The African Queen",type:"Movie",year:"1951",audioLanguage:"English",note:"Adventure romance · catalog entry · legal video source needed",url:""},
+{title:"Singin' in the Rain",type:"Movie",year:"1952",audioLanguage:"English",note:"Musical comedy · catalog entry · legal video source needed",url:""},
+{title:"Roman Holiday",type:"Movie",year:"1953",audioLanguage:"English",note:"Romantic comedy · catalog entry · legal video source needed",url:""},
+{title:"Rear Window",type:"Movie",year:"1954",audioLanguage:"English",note:"Mystery thriller · catalog entry · legal video source needed",url:""},
+{title:"12 Angry Men",type:"Movie",year:"1957",audioLanguage:"English",note:"Courtroom drama · catalog entry · legal video source needed",url:""},
+{title:"Some Like It Hot",type:"Movie",year:"1959",audioLanguage:"English",note:"Comedy · catalog entry · legal video source needed",url:""},
+{title:"The Apartment",type:"Movie",year:"1960",audioLanguage:"English",note:"Romantic comedy · catalog entry · legal video source needed",url:""},
+{title:"To Kill a Mockingbird",type:"Movie",year:"1962",audioLanguage:"English",note:"Drama · catalog entry · legal video source needed",url:""},
+{title:"The Great Escape",type:"Movie",year:"1963",audioLanguage:"English",note:"War adventure · catalog entry · legal video source needed",url:""},
+{title:"The Sound of Music",type:"Movie",year:"1965",audioLanguage:"English",note:"Musical drama · catalog entry · legal video source needed",url:""},
+{title:"The Good, the Bad and the Ugly",type:"Movie",year:"1966",audioLanguage:"Italian",note:"Western · catalog entry · legal video source needed",url:""}
+];
+const nextAnimeBatch=[
+{title:"Code Geass",type:"Anime",year:"2006",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Steins;Gate",type:"Anime",year:"2011",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Cowboy Bebop",type:"Anime",year:"1998",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Neon Genesis Evangelion",type:"Anime",year:"1995",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"JoJo's Bizarre Adventure",type:"Anime",year:"2012",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Black Clover",type:"Anime",year:"2017",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Blue Lock",type:"Anime",year:"2022",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Chainsaw Man",type:"Anime",year:"2022",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Dr. Stone",type:"Anime",year:"2019",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Vinland Saga",type:"Anime",year:"2019",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Black Butler",type:"Anime",year:"2008",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Fairy Tail",type:"Anime",year:"2009",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Sword Art Online",type:"Anime",year:"2012",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"The Seven Deadly Sins",type:"Anime",year:"2014",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Tokyo Revengers",type:"Anime",year:"2021",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Blue Exorcist",type:"Anime",year:"2011",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Assassination Classroom",type:"Anime",year:"2015",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"The Promised Neverland",type:"Anime",year:"2019",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Bungo Stray Dogs",type:"Anime",year:"2016",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""},
+{title:"Kuroko's Basketball",type:"Anime",year:"2012",audioLanguage:"Japanese",note:"Anime series · catalog entry · official video source needed",url:""}
+];
+const knownNewTitles=new Set(items.map(x=>x.title.toLowerCase()));
+items.push(...nextMovieBatch.filter(x=>!knownNewTitles.has(x.title.toLowerCase())));
+nextAnimeBatch.forEach(x=>{if(!items.some(y=>y.title.toLowerCase()===x.title.toLowerCase()))items.push(x);});
+
+
 const playableCount=items.filter(x=>x.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.test(x.url)).length;
 const posterCache=new Map();
 async function findPoster(item){

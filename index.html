@@ -675,6 +675,53 @@ const knownNewTitles=new Set(items.map(x=>x.title.toLowerCase()));
 items.push(...nextMovieBatch.filter(x=>!knownNewTitles.has(x.title.toLowerCase())));
 nextAnimeBatch.forEach(x=>{if(!items.some(y=>y.title.toLowerCase()===x.title.toLowerCase()))items.push(x);});
 
+const quickMovieAdditions=[
+{title:"Nosferatu",type:"Movie",year:"1922",audioLanguage:"Silent",note:"Silent horror classic · catalogue entry · verify local public-domain status",url:""},
+{title:"Metropolis",type:"Movie",year:"1927",audioLanguage:"German",note:"German science-fiction classic · catalogue entry · licensed source needed",url:""},
+{title:"The General",type:"Movie",year:"1926",audioLanguage:"Silent",note:"Silent comedy classic · catalogue entry · verify local public-domain status",url:""},
+{title:"The Kid",type:"Movie",year:"1921",audioLanguage:"Silent",note:"Charlie Chaplin classic · catalogue entry · verify local public-domain status",url:""},
+{title:"The Phantom of the Opera",type:"Movie",year:"1925",audioLanguage:"Silent",note:"Silent horror classic · catalogue entry · verify local public-domain status",url:""},
+{title:"The Hunchback of Notre Dame",type:"Movie",year:"1923",audioLanguage:"Silent",note:"Silent drama classic · catalogue entry · verify local public-domain status",url:""},
+{title:"The Sheik",type:"Movie",year:"1921",audioLanguage:"Silent",note:"Silent romance classic · catalogue entry · verify local public-domain status",url:""},
+{title:"The Freshman",type:"Movie",year:"1925",audioLanguage:"Silent",note:"Silent comedy classic · catalogue entry · verify local public-domain status",url:""},
+{title:"The Gold Diggers of 1933",type:"Movie",year:"1933",audioLanguage:"English",note:"Musical classic · catalogue entry · licensed source needed",url:""},
+{title:"Top Hat",type:"Movie",year:"1935",audioLanguage:"English",note:"Musical comedy · catalogue entry · licensed source needed",url:""},
+{title:"The Bride of Frankenstein",type:"Movie",year:"1935",audioLanguage:"English",note:"Horror classic · catalogue entry · licensed source needed",url:""},
+{title:"Dracula",type:"Movie",year:"1931",audioLanguage:"English",note:"Horror classic · catalogue entry · licensed source needed",url:""},
+{title:"Frankenstein",type:"Movie",year:"1931",audioLanguage:"English",note:"Horror classic · catalogue entry · licensed source needed",url:""},
+{title:"The Invisible Man",type:"Movie",year:"1933",audioLanguage:"English",note:"Science-fiction horror · catalogue entry · licensed source needed",url:""},
+{title:"The Mummy",type:"Movie",year:"1932",audioLanguage:"English",note:"Horror classic · catalogue entry · licensed source needed",url:""},
+{title:"The Adventures of Sherlock Holmes",type:"Movie",year:"1939",audioLanguage:"English",note:"Mystery adventure · catalogue entry · licensed source needed",url:""},
+{title:"The Mark of Zorro",type:"Movie",year:"1940",audioLanguage:"English",note:"Adventure classic · catalogue entry · licensed source needed",url:""},
+{title:"The Wolf Man",type:"Movie",year:"1941",audioLanguage:"English",note:"Horror classic · catalogue entry · licensed source needed",url:""},
+{title:"The Black Swan",type:"Movie",year:"1942",audioLanguage:"English",note:"Adventure classic · catalogue entry · licensed source needed",url:""},
+{title:"The Ox-Bow Incident",type:"Movie",year:"1943",audioLanguage:"English",note:"Western drama · catalogue entry · licensed source needed",url:""},
+{title:"Laura",type:"Movie",year:"1944",audioLanguage:"English",note:"Film noir mystery · catalogue entry · licensed source needed",url:""},
+{title:"The Stranger",type:"Movie",year:"1946",audioLanguage:"English",note:"Film noir thriller · catalogue entry · licensed source needed",url:""},
+{title:"The Killers",type:"Movie",year:"1946",audioLanguage:"English",note:"Film noir · catalogue entry · licensed source needed",url:""},
+{title:"The Lady from Shanghai",type:"Movie",year:"1947",audioLanguage:"English",note:"Film noir · catalogue entry · licensed source needed",url:""},
+{title:"The Treasure of the Sierra Madre",type:"Movie",year:"1948",audioLanguage:"English",note:"Adventure drama · catalogue entry · licensed source needed",url:""},
+{title:"The Heiress",type:"Movie",year:"1949",audioLanguage:"English",note:"Period drama · catalogue entry · licensed source needed",url:""},
+{title:"All About Eve",type:"Movie",year:"1950",audioLanguage:"English",note:"Drama · catalogue entry · licensed source needed",url:""},
+{title:"The Day the Earth Stood Still",type:"Movie",year:"1951",audioLanguage:"English",note:"Science-fiction classic · catalogue entry · licensed source needed",url:""},
+{title:"High Noon",type:"Movie",year:"1952",audioLanguage:"English",note:"Western classic · catalogue entry · licensed source needed",url:""},
+{title:"On the Waterfront",type:"Movie",year:"1954",audioLanguage:"English",note:"Drama · catalogue entry · licensed source needed",url:""},
+{title:"The Night of the Hunter",type:"Movie",year:"1955",audioLanguage:"English",note:"Thriller · catalogue entry · licensed source needed",url:""},
+{title:"The Killing",type:"Movie",year:"1956",audioLanguage:"English",note:"Crime film · catalogue entry · licensed source needed",url:""},
+{title:"The Bridge on the River Kwai",type:"Movie",year:"1957",audioLanguage:"English",note:"War drama · catalogue entry · licensed source needed",url:""},
+{title:"The Hidden Fortress",type:"Movie",year:"1958",audioLanguage:"Japanese",note:"Japanese adventure · catalogue entry · licensed source needed",url:""},
+{title:"The Human Condition",type:"Movie",year:"1959",audioLanguage:"Japanese",note:"Japanese war drama · catalogue entry · licensed source needed",url:""},
+{title:"Yojimbo",type:"Movie",year:"1961",audioLanguage:"Japanese",note:"Japanese samurai film · catalogue entry · licensed source needed",url:""},
+{title:"Harakiri",type:"Movie",year:"1962",audioLanguage:"Japanese",note:"Japanese samurai drama · catalogue entry · licensed source needed",url:""},
+{title:"The Leopard",type:"Movie",year:"1963",audioLanguage:"Italian",note:"Italian historical drama · catalogue entry · licensed source needed",url:""},
+{title:"Woman in the Dunes",type:"Movie",year:"1964",audioLanguage:"Japanese",note:"Japanese drama · catalogue entry · licensed source needed",url:""},
+{title:"The Good, the Bad and the Ugly",type:"Movie",year:"1966",audioLanguage:"Italian",note:"Spaghetti western · catalogue entry · licensed source needed",url:""},
+{title:"Once Upon a Time in the West",type:"Movie",year:"1968",audioLanguage:"Italian",note:"Spaghetti western · catalogue entry · licensed source needed",url:""}
+];
+const quickKnown=new Set(items.map(x=>x.title.toLowerCase()));
+items.push(...quickMovieAdditions.filter(x=>!quickKnown.has(x.title.toLowerCase())));
+
+
 
 const indianMovies=[
 {title:"Housefull 2",type:"Movie",year:"2012",audioLanguage:"Hindi",note:"No authorized direct video file is available yet."},

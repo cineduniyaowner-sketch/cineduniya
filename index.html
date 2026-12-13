@@ -255,7 +255,8 @@ const moreAnime=[
 const knownAnimeTitles=new Set(items.map(x=>x.title.toLowerCase()));
 items.push(...moreAnime.filter(x=>!knownAnimeTitles.has(x.title.toLowerCase())));
 
-const playableCount=items.filter(x=>x.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.test(x.url)).length;\nconst posterCache=new Map();
+const playableCount=items.filter(x=>x.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.test(x.url)).length;
+const posterCache=new Map();
 async function findPoster(item){
  if(item.poster)return item.poster;
  if(posterCache.has(item.title))return posterCache.get(item.title);

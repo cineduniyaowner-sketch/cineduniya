@@ -128,6 +128,91 @@ dialog{background:#0e0d0b;border-color:#d8b56a80}
 footer{border-color:#d8b56a2a;color:#938a79}
 @media(max-width:700px){.world-note{display:block}.world-note-stats{margin-top:22px}.hero-copy h1{letter-spacing:-1.5px}.brand-top{letter-spacing:1px}}
 
+
+/* Final visual polish — editorial cinema, refined motion and responsive rhythm */
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+::selection{background:#d8b56a;color:#100d07}
+:focus-visible{outline:2px solid #f4d58d;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:#090909}
+::-webkit-scrollbar-thumb{background:linear-gradient(#d8b56a,#725323);border:2px solid #090909;border-radius:20px}
+.topbar{min-height:82px;padding-top:12px;padding-bottom:12px}
+.brandmark{position:relative;font-size:21px}
+.brandmark:after{content:"";position:absolute;inset:-4px;border:1px solid #d8b56a55;border-radius:16px;pointer-events:none}
+.brand-top{font-family:Georgia,serif;letter-spacing:2.7px;font-size:19px}
+.mainnav{gap:3px}
+.mainnav button{transition:color .2s,background .2s,transform .2s}
+.mainnav button:active,.hero-cta:active,.card-actions button:active{transform:scale(.97)}
+.topsearch{transition:border-color .2s,box-shadow .2s}
+.topsearch:focus-within{border-color:#e4c47e;box-shadow:0 0 0 3px #d8b56a17}
+.hero-ott{isolation:isolate;box-shadow:inset 0 -1px #d8b56a55,0 18px 60px #0008}
+.hero-ott:before{z-index:0}
+.hero-ott:after{z-index:0;content:"";pointer-events:none;background-image:radial-gradient(circle at 76% 42%,#d8b56a22 0 1px,transparent 2px),radial-gradient(circle at 88% 25%,#fff2d022 0 1px,transparent 2px);background-size:38px 38px,57px 57px;opacity:.55}
+.hero-copy{animation:heroRise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero-kicker{display:flex;align-items:center;gap:12px}
+.hero-kicker:before{content:"";width:30px;height:1px;background:#e4c47e}
+.hero-copy h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-2px}
+.hero-copy p{font-size:16px}
+.hero-cta{box-shadow:0 8px 28px #d8b56a24;transition:transform .2s,box-shadow .2s,filter .2s}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 12px 34px #d8b56a40}
+.hero-dots{margin-top:28px}
+.world-note{position:relative;overflow:hidden}
+.world-note:after{content:"✦";position:absolute;right:30%;top:-55px;font-size:180px;line-height:1;color:#d8b56a09;pointer-events:none}
+.world-note-copy,.world-note-stats{position:relative;z-index:1}
+.world-note h2{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+.trending-section .sectionhead{margin-bottom:16px}
+.sectionhead h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:0}
+.sectionhead h2:after{content:"";display:block;width:42px;height:2px;margin-top:9px;background:linear-gradient(90deg,#e4c47e,transparent)}
+.trending-row{scrollbar-color:#8e6b32 #111;scrollbar-width:thin;padding-bottom:18px}
+.trend-card{flex-basis:190px}
+.trend-poster{height:285px;border-radius:10px;overflow:hidden;position:relative}
+.trend-poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#0008,transparent);pointer-events:none}
+.trend-name{font-size:14px;letter-spacing:.1px;color:#f6edda}
+.trend-year{color:#b7aa91}
+.grid{gap:20px}
+.card{box-shadow:0 8px 26px #0003;overflow:hidden}
+.card:hover{transform:translateY(-6px) scale(1.008)}
+.poster{aspect-ratio:2/3}
+.poster img{transition:transform .55s cubic-bezier(.2,.8,.2,1);object-fit:cover}
+.card:hover .poster img{transform:scale(1.045)}
+.meta{padding:13px 13px 10px}
+.meta strong{font-size:14px;letter-spacing:.1px;color:#fff8e9}
+.card-actions{padding:0 12px 13px;gap:8px}
+.card-actions button{min-height:39px;transition:transform .18s,border-color .18s,background .18s}
+.card-actions button.primary{box-shadow:0 5px 15px #d8b56a1a}
+.card-actions button.saved{background:#3b2d17;border-color:#d8b56a;color:#f4d58d}
+.filters{gap:9px}
+.filters button,.filters select{transition:border-color .2s,background .2s}
+.filters button:hover{border-color:#e4c47e}
+.channel{position:relative;overflow:hidden}
+.channel:before{content:"✦";position:absolute;right:24px;top:-38px;font-size:130px;color:#d8b56a0b}
+.empty{background:#12110d;border-color:#8c6b35;color:#c7b99d}
+#catalog{scroll-margin-top:110px}
+#worldGrid .card{min-width:0}
+#worldStatus{color:#c3b69e!important}
+footer{letter-spacing:.3px}
+@media(max-width:900px){.trend-card{flex-basis:170px}.trend-poster{height:255px}}
+@media(max-width:620px){
+ .topbar{min-height:unset}
+ .brand-top{font-size:17px;letter-spacing:1.5px}
+ .hero-ott{min-height:440px}
+ .hero-copy h1{font-size:clamp(42px,12vw,58px);line-height:1.02}
+ .hero-copy p{font-size:14px;line-height:1.7}
+ .world-note{margin-left:14px;margin-right:14px;padding:22px 19px}
+ .world-note-stats{gap:22px}
+ .trending-section{padding:0 14px;margin:24px 0 32px}
+ .trend-card{flex-basis:148px}
+ .trend-poster{width:148px;height:222px}
+ .grid{gap:11px}
+ .card:hover{transform:translateY(-2px)}
+ .meta{padding:9px 9px 7px}
+ .meta strong{font-size:12px}
+ .card-actions{padding:0 8px 9px;gap:6px}
+ .card-actions button{font-size:11px;min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="brandmark">✦</div><div class="brand brand-top">CINE<span>DUNIYA</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><button class="download-app" id="installApp" type="button" hidden>Install App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>

@@ -256,6 +256,27 @@ footer{border-top:1px solid #302819;color:#918a7b;padding:28px clamp(16px,4vw,54
 @media(max-width:760px){.topbar{gap:10px}.brand{font-size:18px}.mainnav{order:3;width:100%;justify-content:space-between}.mainnav button{padding:8px 10px}.hero-ott{min-height:440px}.hero-copy h1{font-size:clamp(36px,10vw,58px)}.world-note{padding:22px}.world-note-stats{gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* GOLD ADMIN STUDIO */
+.admin-launch{background:linear-gradient(120deg,#f6df9d,#b78332)!important;color:#171006!important;border:1px solid #f6df9d!important;border-radius:10px!important;font-weight:950!important;box-shadow:0 5px 24px #d8b56a25}
+#adminStudio{width:min(980px,96vw);max-height:92vh;overflow:auto;background:#0b0a08;color:#f8f0dc;border:1px solid #d8b56a;border-radius:22px;padding:0;box-shadow:0 30px 100px #000e}
+#adminStudio::backdrop{background:#000d;backdrop-filter:blur(8px)}
+.admin-head{padding:25px clamp(18px,4vw,36px);background:radial-gradient(ellipse at 85% 0,#a77b302c,transparent 55%),linear-gradient(110deg,#1b160c,#0b0a08);border-bottom:1px solid #d8b56a55;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.admin-kicker{color:#e8c77d;letter-spacing:3px;font-size:10px;font-weight:900}.admin-head h2{font:700 clamp(26px,4vw,38px) Georgia,serif;margin:7px 0 0}.admin-head p{color:#b8ad98;margin:7px 0 0;font-size:13px}
+.admin-close{background:#211b10!important;color:#f4d58d!important;border:1px solid #d8b56a66!important}
+.admin-body{padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:1fr 280px;gap:22px}
+.admin-form{padding:20px;border:1px solid #d8b56a45;border-radius:16px;background:linear-gradient(145deg,#17140e,#0e0d0b)}
+.admin-form label{display:block;color:#e5cf9c;font-size:12px;font-weight:800;margin:0 0 7px}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;min-width:0;border:1px solid #6e562b;background:#090908;color:#fff4da;border-radius:9px;padding:12px;margin:0 0 16px}
+.admin-form input[type=file]{padding:10px;color:#d8c59e}
+.admin-form .admin-submit{width:100%;border:0;border-radius:9px;background:linear-gradient(120deg,#f6df9d,#b78332);color:#171006;font-weight:950;padding:14px}
+.admin-side{border:1px solid #d8b56a45;border-radius:16px;padding:20px;background:#11100c}
+.admin-side h3{font:700 21px Georgia,serif;color:#f4d58d;margin:0 0 12px}
+.admin-side li{color:#c8bda7;font-size:13px;margin:10px 0;line-height:1.5}
+.admin-notice{padding:12px;border:1px solid #d8b56a55;background:#241b0d;border-radius:10px;color:#e9d29e;font-size:12px;line-height:1.6;margin-top:14px}
+#adminStatus{font-size:13px;color:#f4d58d;min-height:20px;margin-top:12px}
+@media(max-width:700px){.admin-body{grid-template-columns:1fr}.admin-head{align-items:flex-start}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="brandmark">✦</div><div class="brand brand-top">CINE<span>DUNIYA</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><button class="download-app" id="installApp" type="button" hidden>Install App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>
@@ -286,6 +307,22 @@ footer{border-top:1px solid #302819;color:#918a7b;padding:28px clamp(16px,4vw,54
 </section>
 
 </main>
+
+<dialog id="adminStudio" aria-labelledby="adminTitle">
+ <div class="admin-head"><div><div class="admin-kicker">✦ CINEDUNIYA · PRIVATE STUDIO</div><h2 id="adminTitle">Movie Upload Studio</h2><p>Curate your cinema collection in signature gold.</p></div><button class="admin-close" id="adminClose" type="button">✕ Close</button></div>
+ <div class="admin-body">
+  <form class="admin-form" id="adminUploadForm">
+   <label for="adminMovieTitle">MOVIE TITLE</label><input id="adminMovieTitle" required maxlength="100" placeholder="Enter movie name">
+   <label for="adminMovieYear">RELEASE YEAR</label><input id="adminMovieYear" type="number" min="1888" max="2100" placeholder="2026">
+   <label for="adminMovieLanguage">AUDIO LANGUAGE</label><select id="adminMovieLanguage"><option>English</option><option>Hindi</option><option>Urdu</option><option>Arabic</option><option>Japanese</option><option>Korean</option><option>Other</option></select>
+   <label for="adminMovieType">CONTENT TYPE</label><select id="adminMovieType"><option>Movie</option><option>Series</option><option>Anime</option></select>
+   <label for="adminMovieFile">VIDEO FILE (MP4 / WEBM / OGG)</label><input id="adminMovieFile" type="file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogv,.ogg" required>
+   <label for="adminMoviePoster">POSTER IMAGE (OPTIONAL)</label><input id="adminMoviePoster" type="file" accept="image/*">
+   <button class="admin-submit" type="submit">✦ ADD TO CINEDUNIYA LIBRARY</button><div id="adminStatus" role="status"></div>
+  </form>
+  <aside class="admin-side"><h3>Studio Notes</h3><ul><li>Choose a video file you own or are licensed to distribute.</li><li>MP4 and WebM are recommended for browser playback.</li><li>Poster artwork is optional; title, year and language help organize your library.</li></ul><div class="admin-notice"><strong>Important:</strong> This is a local preview uploader. Files are added in this browser session only; they are not sent to a server or shared with other visitors. A secure cloud upload backend and admin authentication still need to be connected.</div></aside>
+ </div>
+</dialog>
 <dialog id="player"><div class="playerhead"><strong><span class="brand">Cine<span>Duniya</span> 🎬</span> · <span id="playingTitle">Now playing</span></strong><div style="display:flex;gap:8px"><button id="playerHome" type="button">⌂ Home</button><a id="playerDownload" href="#" target="_blank" rel="noopener" download style="display:none;text-decoration:none;border:1px solid #6e5790;border-radius:999px;padding:8px 12px;color:white">⬇ Download</a><button id="closePlayer">Close ✕</button></div></div><div class="screen" id="screen"><div style="color:#aaa;padding:20px;text-align:center">Choose a playable title to start.</div></div><div class="qualitybar"><label for="qualitySelect">Video quality:</label><select id="qualitySelect"><option value="auto">Auto</option><option value="720" selected>720p HD</option><option value="360" disabled>360p — unavailable</option><option value="480" disabled>480p — unavailable</option><option value="1080" disabled>1080p — unavailable</option></select><span id="qualityNote">This demo source supports 720p.</span></div><div class="hint" id="playerHint">Playback quality depends on the official video source and your connection.</div></dialog>
 <dialog id="episodesDialog" class="episode-dialog"><div class="playerhead"><strong>CineDuniya · <span id="episodesTitle">Anime episodes</span></strong><button id="closeEpisodes">Close ✕</button></div><div id="episodeSummary" class="episode-summary"></div><div id="seasonTabs" class="season-tabs"></div><div id="episodePager" class="episode-toolbar"></div><div id="episodeList" class="episode-list"><div class="episode-loading">Loading episode guide…</div></div><div class="hint">Episode data from Jikan/MyAnimeList. Episodes are not hosted here; use legal-watch options for official sources.</div></dialog><footer>© CineDuniya · Big Buck Bunny © 2008 Blender Foundation, licensed under CC BY 3.0. See https://creativecommons.org/licenses/by/3.0/ . Other videos must be public-domain, licensed or officially embeddable. Availability may vary by country.</footer>
 <script>
@@ -854,4 +891,23 @@ window.addEventListener('appinstalled',()=>{if(installButton)installButton.hidde
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline support unavailable',err)));
 }
+
+/* Gold Admin Studio — local preview uploader */
+(()=>{
+ const launch=document.createElement('button');launch.type='button';launch.className='admin-launch';launch.id='adminLaunch';launch.textContent='✦ ADMIN STUDIO';launch.setAttribute('aria-label','Open movie upload studio');
+ const actions=document.querySelector('.top-actions');if(actions)actions.insertBefore(launch,document.querySelector('#languageSelect'));
+ const dlg=document.querySelector('#adminStudio');launch.addEventListener('click',()=>dlg.showModal());
+ document.querySelector('#adminClose').addEventListener('click',()=>dlg.close());
+ document.querySelector('#adminUploadForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=document.querySelector('#adminMovieTitle').value.trim(),file=document.querySelector('#adminMovieFile').files[0],posterFile=document.querySelector('#adminMoviePoster').files[0],status=document.querySelector('#adminStatus');
+  if(!file){status.textContent='Please choose a video file.';return;}
+  if(file.size>500*1024*1024){status.textContent='File is larger than 500 MB. Choose a smaller file.';return;}
+  const url=URL.createObjectURL(file),poster=posterFile?URL.createObjectURL(posterFile):'';
+  items.unshift({title,type:document.querySelector('#adminMovieType').value,year:document.querySelector('#adminMovieYear').value||'2026',audioLanguage:document.querySelector('#adminMovieLanguage').value,note:'Local preview upload',url,poster});
+  render();status.textContent='✓ '+title+' added to this browser preview. Scroll to Featured Library to play it.';
+  e.target.reset();
+ });
+})();
+
 </script></body></html>

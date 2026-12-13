@@ -258,30 +258,30 @@ async function findPoster(item){
  if(item.poster)return item.poster;
  if(posterCache.has(item.title))return posterCache.get(item.title);
  const task=(async()=>{
-  const title=item.title;
-  // Prefer the exact Wikipedia article thumbnail (normally the real film poster or anime key visual).
+  const q=item.title+(item.type==='Anime'?' anime':' film');
+  // Search Wikipedia pages by title, then use their genuine page thumbnail artwork.
   try{
-   const exact='https://en.wikipedia.org/w/api.php?action=query&titles='+encodeURIComponent(title)+'&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';
-   const res=await fetch(exact);
-   if(res.ok){
-    const data=await res.json();
-    const page=Object.values(data.query?.pages||{}).find(p=>p.thumbnail?.source);
-    if(page?.thumbnail?.source)return page.thumbnail.source;
-   }
-  }catch(e){}
-  // Fallback: Wikimedia Commons files whose names closely match the title.
-  try{
-   const query=encodeURIComponent('"'+title+'"');
-   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch='+query+'&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';
-   const res=await fetch(url);
+   const api='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrnamespace=0&gsrlimit=6&gsrsearch='+encodeURIComponent(q)+'&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';
+   const res=await fetch(api);
    if(res.ok){
     const data=await res.json();
     const pages=Object.values(data.query?.pages||{});
-    const normalized=title.toLowerCase().replace(/[^a-z0-9]/g,'');
-    const ranked=pages.map(p=>({p,score:(p.title||'').toLowerCase().replace(/[^a-z0-9]/g,'').includes(normalized)?2:0}));
-    ranked.sort((a,b)=>b.score-a.score);
-    const hit=ranked.find(x=>x.score>0&&x.p.imageinfo?.[0]?.thumburl);
-    if(hit)return hit.p.imageinfo[0].thumburl;
+    const norm=item.title.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const ranked=pages.map(p=>{const name=(p.title||'').toLowerCase().replace(/[^a-z0-9]/g,'');return {p,score:name===norm?4:name.startsWith(norm)||norm.startsWith(name)?2:name.includes(norm)?1:0};}).sort((a,b)=>b.score-a.score);
+    const hit=ranked.find(x=>x.score>0&&x.p.thumbnail?.source)||pages.find(p=>p.thumbnail?.source);
+    if(hit?.thumbnail?.source)return hit.thumbnail.source;
+   }
+  }catch(e){}
+  // Wikimedia Commons fallback for genuine uploaded poster artwork.
+  try{
+   const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch='+encodeURIComponent(item.title+' poster')+'&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';
+   const res=await fetch(api);
+   if(res.ok){
+    const data=await res.json();
+    const pages=Object.values(data.query?.pages||{});
+    const norm=item.title.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const hit=pages.find(p=>(p.title||'').toLowerCase().replace(/[^a-z0-9]/g,'').includes(norm)&&p.imageinfo?.[0]?.thumburl);
+    if(hit)return hit.imageinfo[0].thumburl;
    }
   }catch(e){}
   return '';

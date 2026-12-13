@@ -473,7 +473,7 @@ function setLanguage(lang){
  const t=LANG[language];document.documentElement.lang=language;document.documentElement.dir=['ur','ar'].includes(language)?'rtl':'ltr';
  document.querySelectorAll('header nav button').forEach((b,i)=>{if(t.nav[i])b.textContent=t.nav[i]});
  document.querySelector('#search').placeholder=t.search;
- document.querySelector('.hero h1').textContent=t.hero;document.querySelector('.hero p').textContent=t.intro;document.querySelector('.hero .primary').textContent=t.explore;
+ const heroTitle=document.querySelector('#heroTitle'),heroDesc=document.querySelector('#heroDesc'),heroExplore=document.querySelector('#heroExplore');if(heroTitle)heroTitle.textContent='🎬 Discover Your Next Favourite';if(heroDesc)heroDesc.textContent=t.intro;if(heroExplore)heroExplore.textContent=t.explore+' →';
  document.querySelectorAll('.filters button').forEach((b,i)=>{if(t.filters[i])b.textContent=t.filters[i]});
  document.querySelector('#closePlayer').textContent=t.close;document.querySelector('label[for="qualitySelect"]').textContent=t.quality;
  document.querySelector('#playerHint').textContent=t.hint;

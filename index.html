@@ -254,7 +254,41 @@ const knownAnimeTitles=new Set(items.map(x=>x.title.toLowerCase()));
 items.push(...moreAnime.filter(x=>!knownAnimeTitles.has(x.title.toLowerCase())));
 
 const posterCache=new Map();
-async function findPoster(item){if(item.poster)return item.poster;if(posterCache.has(item.title))return posterCache.get(item.title);const task=(async()=>{const searchText=item.title+' '+item.year+' '+(item.type==='Anime'?'anime key visual':'film poster');try{const cq=encodeURIComponent('filetype:bitmap "'+item.title+'" '+(item.type==='Anime'?'anime':'film poster'));const cu='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch='+cq+'&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';const cr=await fetch(cu);if(cr.ok){const cd=await cr.json();const cp=Object.values(cd.query?.pages||{});const hit=cp.find(p=>p.imageinfo?.[0]?.thumburl);if(hit)return hit.imageinfo[0].thumburl;}}catch(e){}try{const q=encodeURIComponent(searchText);const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrnamespace=0&gsrlimit=8&gsrsearch='+q+'&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';const res=await fetch(url);if(!res.ok)return '';const data=await res.json();const pages=Object.values(data.query?.pages||{});const best=pages.find(p=>p.thumbnail?.source);return best?.thumbnail?.source||'';}catch(e){return '';}})();posterCache.set(item.title,task);return task;}
+async function findPoster(item){
+ if(item.poster)return item.poster;
+ if(posterCache.has(item.title))return posterCache.get(item.title);
+ const task=(async()=>{
+  const title=item.title;
+  // Prefer the exact Wikipedia article thumbnail (normally the real film poster or anime key visual).
+  try{
+   const exact='https://en.wikipedia.org/w/api.php?action=query&titles='+encodeURIComponent(title)+'&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';
+   const res=await fetch(exact);
+   if(res.ok){
+    const data=await res.json();
+    const page=Object.values(data.query?.pages||{}).find(p=>p.thumbnail?.source);
+    if(page?.thumbnail?.source)return page.thumbnail.source;
+   }
+  }catch(e){}
+  // Fallback: Wikimedia Commons files whose names closely match the title.
+  try{
+   const query=encodeURIComponent('"'+title+'"');
+   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch='+query+'&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';
+   const res=await fetch(url);
+   if(res.ok){
+    const data=await res.json();
+    const pages=Object.values(data.query?.pages||{});
+    const normalized=title.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const ranked=pages.map(p=>({p,score:(p.title||'').toLowerCase().replace(/[^a-z0-9]/g,'').includes(normalized)?2:0}));
+    ranked.sort((a,b)=>b.score-a.score);
+    const hit=ranked.find(x=>x.score>0&&x.p.imageinfo?.[0]?.thumburl);
+    if(hit)return hit.p.imageinfo[0].thumburl;
+   }
+  }catch(e){}
+  return '';
+ })();
+ posterCache.set(item.title,task);
+ return task;
+}
 let filter='All';let audioLanguage='All';let activeVideo=null;
 const STORE_KEY='cineduniya_user_library_v1';
 function readSaved(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{watchlist:[],favourites:[]};}catch(e){return {watchlist:[],favourites:[]};}}

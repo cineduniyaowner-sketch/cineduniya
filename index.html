@@ -35,8 +35,8 @@ const items=[
 {title:'Sherlock Jr.',type:'Movie',year:'1924',note:'Silent comedy · source required',url:''},
 {title:'Charade',type:'Movie',year:'1963',note:'Classic mystery · verify local rights',url:''},
 {title:'His Girl Friday',type:'Movie',year:'1940',note:'Playable · 92 min · Internet Archive · public-domain listing (US)',url:'https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4'},
-{title:'The Kid',type:'Movie',year:'1921',note:'Silent comedy · source required',url:''},
-{title:'A Trip to the Moon',type:'Movie',year:'1902',note:'Short fantasy film · source required',url:''},
+{title:'The Kid',type:'Movie',year:'1921',note:'Playable · public-domain film file on Wikimedia Commons · WebM',url:'https://upload.wikimedia.org/wikipedia/commons/d/d1/The_Kid_%281921%29_by_Charlie_Chaplin.webm'},
+{title:'A Trip to the Moon',type:'Movie',year:'1902',note:'Playable · Internet Archive public-domain silent film',url:'https://archive.org/download/a-trip-to-the-moon-le-voyage-dans-la-lune-1902/A%20Trip%20to%20the%20moon%20%28Le%20voyage%20dans%20la%20lune%29%20%281902%29.mp4'},
 {title:'The Cabinet of Dr. Caligari',type:'Movie',year:'1920',note:'Silent horror · source required',url:''},
 {title:'Metropolis',type:'Movie',year:'1927',note:'Silent science fiction · source required',url:''},
 {title:'Plan 9 from Outer Space',type:'Movie',year:'1957',note:'Cult film · verify local rights',url:''},
@@ -46,7 +46,7 @@ const items=[
 {title:'Tears of Steel',type:'Movie',year:'2012',note:'Playable · Blender Foundation · CC BY 3.0 · (CC) Blender Foundation | mango.blender.org',url:'https://websooty.tech/media/tears-of-steel/tears-of-steel-720p.mp4'},
 {title:'Elephants Dream',type:'Movie',year:'2006',note:'Playable · Blender Foundation · CC BY 2.5 · Blender Foundation / Netherlands Media Art Institute',url:'https://websooty.tech/media/elephants-dream/elephants-dream-576p.mp4'},
 {title:'Spring',type:'Movie',year:'2019',note:'Playable · Blender Foundation · CC BY 4.0 · Blender Foundation | cloud.blender.org/spring',url:'https://websooty.tech/media/spring/spring-1080p.mp4'},
-{title:"Nosferatu",type:'Movie',year:"1922",note:"Silent horror · rights vary by country · video source required",url:''},
+{title:"Nosferatu",type:'Movie',year:"1922",note:"Playable · Internet Archive public-domain listing (US) · silent film",url:'https://archive.org/download/Nosferatu1922HD/Nosferatu%20%281922%29%20HD.mp4'},
 {title:"The Phantom of the Opera",type:'Movie',year:"1925",note:"Playable · 106 min · Internet Archive · public-domain classic",url:'https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4'},
 {title:"The Lost World",type:'Movie',year:"1925",note:"Silent adventure · rights vary by country · video source required",url:''},
 {title:"Battleship Potemkin",type:'Movie',year:"1925",note:"Silent drama · rights vary by country · video source required",url:''},
@@ -79,7 +79,7 @@ const items=[
 {title:'Sailor Moon',type:'Anime',year:'1992',note:'Official episodes/trailers only',url:''},
 ].filter(x=>x.title!=='Cosmos: A Spacetime Odyssey');
 // Audio language means the language actually supplied by the current video source, not an assumed dub.
-const silentTitles=new Set(['Sherlock Jr.','The Kid','A Trip to the Moon','The Cabinet of Dr. Caligari','Metropolis','The General','The Phantom of the Opera']);
+const silentTitles=new Set(['Sherlock Jr.','The Kid','A Trip to the Moon','The Cabinet of Dr. Caligari','Metropolis','The General','The Phantom of the Opera','Nosferatu']);
 items.forEach(x=>{x.audioLanguage=silentTitles.has(x.title)?'Silent':(x.type==='Anime'?'Japanese':'English');});
 const internationalTitles=[
 {title:"Pather Panchali",type:"Movie",year:"1955",note:"Bengali language · legal streaming source required",url:''},

@@ -167,6 +167,27 @@ const moreInternationalMovies=[
 {title:"Princess Mononoke",type:'Movie',year:"1997",note:"Japanese language · legal streaming source required",url:''}
 ];
 items.push(...moreInternationalMovies);
+
+const publicDomainAdditions=[
+{title:"White Zombie",type:"Movie",year:"1932",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/White_Zombie.webm"},
+{title:"The Bat",type:"Movie",year:"1959",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Bat.webm"},
+{title:"The Last Man on Earth",type:"Movie",year:"1964",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Last_Man_on_Earth.webm"},
+{title:"The Little Princess",type:"Movie",year:"1939",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Little_Princess.webm"},
+{title:"The Inspector General",type:"Movie",year:"1949",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Inspector_General.webm"},
+{title:"The Killer Shrews",type:"Movie",year:"1959",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Killer_Shrews.webm"},
+{title:"The Amazing Mr. X",type:"Movie",year:"1948",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Amazing_Mr_X.webm"},
+{title:"The Phantom Planet",type:"Movie",year:"1961",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Phantom_Planet.webm"},
+{title:"The Indestructible Man",type:"Movie",year:"1956",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Indestructible_Man.webm"},
+{title:"The Monster Maker",type:"Movie",year:"1944",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Monster_Maker.webm"},
+{title:"The Monster Walks",type:"Movie",year:"1932",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Monster_Walks.webm"},
+{title:"The Snow Creature",type:"Movie",year:"1954",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Snow_Creature.webm"},
+{title:"The Wild Women of Wongo",type:"Movie",year:"1958",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Wild_Women_of_Wongo.webm"},
+{title:"The Witches Mountain",type:"Movie",year:"1972",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Witches_Mountain.webm"},
+{title:"The Second Woman",type:"Movie",year:"1950",audioLanguage:"English",note:"Internet Archive · Public Domain Mark collection",url:"https://archive.org/download/publicmovies212/The_Second_Woman.webm"}
+];
+const existingTitles=new Set(items.map(x=>x.title.toLowerCase()));
+items.push(...publicDomainAdditions.filter(x=>!existingTitles.has(x.title.toLowerCase())));
+
 items.forEach(x=>{const m=moreInternationalMovies.find(y=>y.title===x.title);if(m)x.audioLanguage=m.note.split(' language')[0];});
 const languageByTitle={"Pather Panchali":"Bengali","Charulata":"Bengali","Mughal-e-Azam":"Hindi","Do Bigha Zamin":"Hindi","The Apu Trilogy":"Bengali","Rashomon":"Japanese","Seven Samurai":"Japanese","Tokyo Story":"Japanese","Parasite":"Korean","Oldboy":"Korean","In the Mood for Love":"Chinese","Crouching Tiger, Hidden Dragon":"Chinese","Amélie":"French","The 400 Blows":"French","Cinema Paradiso":"Italian","Life Is Beautiful":"Italian","Pan's Labyrinth":"Spanish","The Secret in Their Eyes":"Spanish","A Separation":"Persian","The Salesman":"Persian","Theeb":"Arabic","Wadjda":"Arabic","Super Deluxe":"Tamil","Jai Bhim":"Tamil","C/O Kancharapalem":"Telugu","Drishyam":"Malayalam","The Raid":"Indonesian","Ong-Bak":"Thai","The Lives of Others":"German","Run Lola Run":"German","The Way Home":"Korean","Your Name":"Japanese","Spirited Away":"Japanese","A Silent Voice":"Japanese","My Neighbor Totoro":"Japanese","Doraemon":"Japanese","One Piece":"Japanese","Naruto":"Japanese","Attack on Titan":"Japanese","Fullmetal Alchemist: Brotherhood":"Japanese","Pokémon":"Japanese","The Boy and the Heron":"Japanese","The Breadwinner":"Persian","The Lunchbox":"Hindi","3 Idiots":"Hindi","Taare Zameen Par":"Hindi"};
 items.forEach(x=>{if(languageByTitle[x.title])x.audioLanguage=languageByTitle[x.title];});

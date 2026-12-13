@@ -481,7 +481,7 @@ function setHero(n){
  document.querySelector('#heroTitle').textContent=h.title;document.querySelector('#heroDesc').textContent=h.desc;
  document.querySelector('#heroDots').innerHTML=heroSlides.map((x,i)=>'<button class="'+(i===heroIndex?'active':'')+'" data-dot="'+i+'" aria-label="Slide '+(i+1)+'"></button>').join('');
  document.querySelectorAll('[data-dot]').forEach(b=>b.onclick=()=>setHero(+b.dataset.dot));
- const bg=document.querySelector('#heroBanner');bg.style.backgroundImage=heroIndex===1?'radial-gradient(ellipse at 80% 25%,#e32921 0,transparent 46%),linear-gradient(100deg,#140d17,#55130f 54%,#a92316)':'radial-gradient(ellipse at 82% 22%,#e32921 0,transparent 45%),linear-gradient(100deg,#140d17,#55130f 54%,#a92316)';
+ const bg=document.querySelector('#heroBanner');const animeArt='https://image-3.uhdpaper.com/wallpaper/frieren-beyond-journeys-end-anime-4k-wallpaper-uhdpaper.com-176%403%40a.jpg';bg.style.backgroundImage=heroIndex===2?'linear-gradient(90deg,rgba(5,7,18,.98) 0%,rgba(5,7,18,.78) 38%,rgba(5,7,18,.08) 100%),url("'+animeArt+'")':heroIndex===1?'radial-gradient(ellipse at 80% 25%,#e32921 0,transparent 46%),linear-gradient(100deg,#140d17,#55130f 54%,#a92316)':'radial-gradient(ellipse at 82% 22%,#e32921 0,transparent 45%),linear-gradient(100deg,#140d17,#55130f 54%,#a92316)';
  document.querySelector('#heroExplore').onclick=()=>{const q=h.search;search.value=q;filter='All';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='All'));render();document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});};
 }
 document.querySelector('#heroPrev').onclick=()=>setHero(heroIndex-1);

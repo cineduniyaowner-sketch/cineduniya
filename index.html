@@ -69,7 +69,7 @@ const items=[
 {title:"Carnival of Souls",type:'Movie',year:"1962",note:"Horror · rights vary by country · video source required",url:''},
 {title:"The Brain That Wouldn't Die",type:'Movie',year:"1962",note:"Science fiction horror · rights vary by country · video source required",url:''},
 {title:"The Last Man on Earth",type:'Movie',year:"1964",note:"Science fiction horror · rights vary by country · video source required",url:''},
-{title:'Cosmos: A Spacetime Odyssey',type:'Anime',year:'Catalog',note:'Not anime; removed from playable list',url:''},
+{title:'Kimba the White Lion',type:'Anime',year:'1965',note:'Classic Japanese anime · official source required',url:''},
 {title:'Astro Boy',type:'Anime',year:'1963',note:'Anime classic · official source required',url:''},
 {title:'Future Boy Conan',type:'Anime',year:'1978',note:'Anime classic · official source required',url:''},
 {title:'The Rose of Versailles',type:'Anime',year:'1979',note:'Anime classic · official source required',url:''},
@@ -235,6 +235,24 @@ const extraOpenMovies=[
 ];
 const knownExtraTitles=new Set(items.map(x=>x.title.toLowerCase()));
 items.push(...extraOpenMovies.filter(x=>!knownExtraTitles.has(x.title.toLowerCase())));
+
+const moreAnime=[
+{title:"Death Note",type:"Anime",year:"2006",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Bleach",type:"Anime",year:"2004",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Hunter x Hunter",type:"Anime",year:"2011",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Demon Slayer",type:"Anime",year:"2019",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Jujutsu Kaisen",type:"Anime",year:"2020",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"My Hero Academia",type:"Anime",year:"2016",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"One Punch Man",type:"Anime",year:"2015",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Tokyo Ghoul",type:"Anime",year:"2014",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Haikyu!!",type:"Anime",year:"2014",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Spy x Family",type:"Anime",year:"2022",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Frieren: Beyond Journey's End",type:"Anime",year:"2023",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""},
+{title:"Mob Psycho 100",type:"Anime",year:"2016",audioLanguage:"Japanese",note:"Anime series · official episodes only · source required",url:""}
+];
+const knownAnimeTitles=new Set(items.map(x=>x.title.toLowerCase()));
+items.push(...moreAnime.filter(x=>!knownAnimeTitles.has(x.title.toLowerCase())));
+
 const posterCache=new Map();
 async function findPoster(item){if(item.poster)return item.poster;if(posterCache.has(item.title))return posterCache.get(item.title);const task=(async()=>{const searchText=item.title+' '+item.year+' '+(item.type==='Anime'?'anime key visual':'film poster');try{const cq=encodeURIComponent('filetype:bitmap "'+item.title+'" '+(item.type==='Anime'?'anime':'film poster'));const cu='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch='+cq+'&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';const cr=await fetch(cu);if(cr.ok){const cd=await cr.json();const cp=Object.values(cd.query?.pages||{});const hit=cp.find(p=>p.imageinfo?.[0]?.thumburl);if(hit)return hit.imageinfo[0].thumburl;}}catch(e){}try{const q=encodeURIComponent(searchText);const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrnamespace=0&gsrlimit=8&gsrsearch='+q+'&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';const res=await fetch(url);if(!res.ok)return '';const data=await res.json();const pages=Object.values(data.query?.pages||{});const best=pages.find(p=>p.thumbnail?.source);return best?.thumbnail?.source||'';}catch(e){return '';}})();posterCache.set(item.title,task);return task;}
 let filter='All';let audioLanguage='All';let activeVideo=null;

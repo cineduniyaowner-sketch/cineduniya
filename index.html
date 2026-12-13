@@ -19,7 +19,7 @@ main{padding:28px clamp(16px,4vw,54px) 60px}.hero{padding:clamp(26px,5vw,48px);b
 <main>
 <section class="hero"><h1>Stories without limits.</h1><p>Movies and anime — all in one place. Search the library and open supported videos right here in CineDuniya.</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Explore library</button></section>
 <div class="sectionhead"><h2 id="heading">Featured library</h2><span class="chip">10,000-title goal</span></div>
-<div class="filters"><button class="active" data-filter="All">All</button><button data-filter="Movie">Movies</button><button data-filter="Anime">Anime</button><label for="audioLanguage" style="align-self:center;color:#c9bfd9;font-size:13px">Audio language:</label><select id="audioLanguage" aria-label="Filter by audio language" style="background:#171629;border:1px solid #39334d;border-radius:999px;color:white;padding:9px 12px"><option value="All">All languages</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Urdu">Urdu</option><option value="Japanese">Japanese</option><option value="Arabic">Arabic</option><option value="Silent">Silent films</option></select></div>
+<div class="filters"><button class="active" data-filter="All">All</button><button data-filter="Movie">Movies</button><button data-filter="Anime">Anime</button><label for="audioLanguage" style="align-self:center;color:#c9bfd9;font-size:13px">Audio language:</label><select id="audioLanguage" aria-label="Filter by audio language" style="background:#171629;border:1px solid #39334d;border-radius:999px;color:white;padding:9px 12px"><option value="All">All languages</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Urdu">Urdu</option><option value="Japanese">Japanese</option><option value="Arabic">Arabic</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Korean">Korean</option><option value="Chinese">Chinese</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Italian">Italian</option><option value="Turkish">Turkish</option><option value="Persian">Persian</option><option value="Indonesian">Indonesian</option><option value="Thai">Thai</option><option value="Portuguese">Portuguese</option><option value="Russian">Russian</option><option value="Silent">Silent films</option></select></div>
 <section id="catalog" class="grid" aria-live="polite"></section>
 
 </main>
@@ -79,6 +79,57 @@ const items=[
 // Audio language means the language actually supplied by the current video source, not an assumed dub.
 const silentTitles=new Set(['Sherlock Jr.','The Kid','A Trip to the Moon','The Cabinet of Dr. Caligari','Metropolis','The General','The Phantom of the Opera']);
 items.forEach(x=>{x.audioLanguage=silentTitles.has(x.title)?'Silent':(x.type==='Anime'?'Japanese':'English');});
+const internationalTitles=[
+{title:"Pather Panchali",type:"Movie",year:"1955",note:"Bengali language · legal streaming source required",url:''},
+{title:"Charulata",type:"Movie",year:"1964",note:"Bengali language · legal streaming source required",url:''},
+{title:"Mughal-e-Azam",type:"Movie",year:"1960",note:"Hindi language · legal streaming source required",url:''},
+{title:"Do Bigha Zamin",type:"Movie",year:"1953",note:"Hindi language · legal streaming source required",url:''},
+{title:"The Apu Trilogy",type:"Movie",year:"1955",note:"Bengali language · legal streaming source required",url:''},
+{title:"Rashomon",type:"Movie",year:"1950",note:"Japanese language · legal streaming source required",url:''},
+{title:"Seven Samurai",type:"Movie",year:"1954",note:"Japanese language · legal streaming source required",url:''},
+{title:"Tokyo Story",type:"Movie",year:"1953",note:"Japanese language · legal streaming source required",url:''},
+{title:"Parasite",type:"Movie",year:"2019",note:"Korean language · legal streaming source required",url:''},
+{title:"Oldboy",type:"Movie",year:"2003",note:"Korean language · legal streaming source required",url:''},
+{title:"In the Mood for Love",type:"Movie",year:"2000",note:"Chinese language · legal streaming source required",url:''},
+{title:"Crouching Tiger, Hidden Dragon",type:"Movie",year:"2000",note:"Chinese language · legal streaming source required",url:''},
+{title:"Amélie",type:"Movie",year:"2001",note:"French language · legal streaming source required",url:''},
+{title:"The 400 Blows",type:"Movie",year:"1959",note:"French language · legal streaming source required",url:''},
+{title:"Cinema Paradiso",type:"Movie",year:"1988",note:"Italian language · legal streaming source required",url:''},
+{title:"Life Is Beautiful",type:"Movie",year:"1997",note:"Italian language · legal streaming source required",url:''},
+{title:"Pan's Labyrinth",type:"Movie",year:"2006",note:"Spanish language · legal streaming source required",url:''},
+{title:"The Secret in Their Eyes",type:"Movie",year:"2009",note:"Spanish language · legal streaming source required",url:''},
+{title:"A Separation",type:"Movie",year:"2011",note:"Persian language · legal streaming source required",url:''},
+{title:"The Salesman",type:"Movie",year:"2016",note:"Persian language · legal streaming source required",url:''},
+{title:"Theeb",type:"Movie",year:"2014",note:"Arabic language · legal streaming source required",url:''},
+{title:"Wadjda",type:"Movie",year:"2012",note:"Arabic language · legal streaming source required",url:''},
+{title:"Super Deluxe",type:"Movie",year:"2019",note:"Tamil language · legal streaming source required",url:''},
+{title:"Jai Bhim",type:"Movie",year:"2021",note:"Tamil language · legal streaming source required",url:''},
+{title:"C/O Kancharapalem",type:"Movie",year:"2018",note:"Telugu language · legal streaming source required",url:''},
+{title:"Drishyam",type:"Movie",year:"2013",note:"Malayalam language · legal streaming source required",url:''},
+{title:"The Raid",type:"Movie",year:"2011",note:"Indonesian language · legal streaming source required",url:''},
+{title:"Ong-Bak",type:"Movie",year:"2003",note:"Thai language · legal streaming source required",url:''},
+{title:"The Lives of Others",type:"Movie",year:"2006",note:"German language · legal streaming source required",url:''},
+{title:"Run Lola Run",type:"Movie",year:"1998",note:"German language · legal streaming source required",url:''},
+{title:"The Way Home",type:"Movie",year:"2002",note:"Korean language · legal streaming source required",url:''},
+{title:"Your Name",type:"Anime",year:"2016",note:"Japanese language · legal streaming source required",url:''},
+{title:"Spirited Away",type:"Anime",year:"2001",note:"Japanese language · legal streaming source required",url:''},
+{title:"A Silent Voice",type:"Anime",year:"2016",note:"Japanese language · legal streaming source required",url:''},
+{title:"My Neighbor Totoro",type:"Anime",year:"1988",note:"Japanese language · legal streaming source required",url:''},
+{title:"Doraemon",type:"Anime",year:"1979",note:"Japanese language · legal streaming source required",url:''},
+{title:"One Piece",type:"Anime",year:"1999",note:"Japanese language · legal streaming source required",url:''},
+{title:"Naruto",type:"Anime",year:"2002",note:"Japanese language · legal streaming source required",url:''},
+{title:"Attack on Titan",type:"Anime",year:"2013",note:"Japanese language · legal streaming source required",url:''},
+{title:"Fullmetal Alchemist: Brotherhood",type:"Anime",year:"2009",note:"Japanese language · legal streaming source required",url:''},
+{title:"Pokémon",type:"Anime",year:"1997",note:"Japanese language · legal streaming source required",url:''},
+{title:"The Boy and the Heron",type:"Anime",year:"2023",note:"Japanese language · legal streaming source required",url:''},
+{title:"The Breadwinner",type:"Movie",year:"2017",note:"Persian language · legal streaming source required",url:''},
+{title:"The Lunchbox",type:"Movie",year:"2013",note:"Hindi language · legal streaming source required",url:''},
+{title:"3 Idiots",type:"Movie",year:"2009",note:"Hindi language · legal streaming source required",url:''},
+{title:"Taare Zameen Par",type:"Movie",year:"2007",note:"Hindi language · legal streaming source required",url:''}
+];
+items.push(...internationalTitles);
+const languageByTitle={"Pather Panchali":"Bengali","Charulata":"Bengali","Mughal-e-Azam":"Hindi","Do Bigha Zamin":"Hindi","The Apu Trilogy":"Bengali","Rashomon":"Japanese","Seven Samurai":"Japanese","Tokyo Story":"Japanese","Parasite":"Korean","Oldboy":"Korean","In the Mood for Love":"Chinese","Crouching Tiger, Hidden Dragon":"Chinese","Amélie":"French","The 400 Blows":"French","Cinema Paradiso":"Italian","Life Is Beautiful":"Italian","Pan's Labyrinth":"Spanish","The Secret in Their Eyes":"Spanish","A Separation":"Persian","The Salesman":"Persian","Theeb":"Arabic","Wadjda":"Arabic","Super Deluxe":"Tamil","Jai Bhim":"Tamil","C/O Kancharapalem":"Telugu","Drishyam":"Malayalam","The Raid":"Indonesian","Ong-Bak":"Thai","The Lives of Others":"German","Run Lola Run":"German","The Way Home":"Korean","Your Name":"Japanese","Spirited Away":"Japanese","A Silent Voice":"Japanese","My Neighbor Totoro":"Japanese","Doraemon":"Japanese","One Piece":"Japanese","Naruto":"Japanese","Attack on Titan":"Japanese","Fullmetal Alchemist: Brotherhood":"Japanese","Pokémon":"Japanese","The Boy and the Heron":"Japanese","The Breadwinner":"Persian","The Lunchbox":"Hindi","3 Idiots":"Hindi","Taare Zameen Par":"Hindi"};
+items.forEach(x=>{if(languageByTitle[x.title])x.audioLanguage=languageByTitle[x.title];});
 const posterCache=new Map();
 async function findPoster(item){if(item.poster)return item.poster;if(posterCache.has(item.title))return posterCache.get(item.title);const task=(async()=>{const searchText=item.title+' '+item.year+' '+(item.type==='Anime'?'anime key visual':'film poster');try{const cq=encodeURIComponent('filetype:bitmap "'+item.title+'" '+(item.type==='Anime'?'anime':'film poster'));const cu='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch='+cq+'&prop=imageinfo&iiprop=url&iiurlwidth=600&format=json&origin=*';const cr=await fetch(cu);if(cr.ok){const cd=await cr.json();const cp=Object.values(cd.query?.pages||{});const hit=cp.find(p=>p.imageinfo?.[0]?.thumburl);if(hit)return hit.imageinfo[0].thumburl;}}catch(e){}try{const q=encodeURIComponent(searchText);const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrnamespace=0&gsrlimit=8&gsrsearch='+q+'&prop=pageimages&piprop=thumbnail&pithumbsize=600&format=json&origin=*';const res=await fetch(url);if(!res.ok)return '';const data=await res.json();const pages=Object.values(data.query?.pages||{});const best=pages.find(p=>p.thumbnail?.source);return best?.thumbnail?.source||'';}catch(e){return '';}})();posterCache.set(item.title,task);return task;}
 let filter='All';let audioLanguage='All';let activeVideo=null;\nconst STORE_KEY='cineduniya_user_library_v1';\nfunction readSaved(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{watchlist:[],favourites:[]};}catch(e){return {watchlist:[],favourites:[]};}}\nlet saved=readSaved();function persistSaved(){localStorage.setItem(STORE_KEY,JSON.stringify(saved));}\nfunction toggleSaved(kind,index){const title=items[index].title;const list=saved[kind];const at=list.indexOf(title);if(at>=0)list.splice(at,1);else list.push(title);persistSaved();render();}\nfunction safeTitle(s){return String(s).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));}

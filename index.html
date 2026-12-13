@@ -213,6 +213,49 @@ footer{letter-spacing:.3px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* CineDuniya premium black-and-gold visual system */
+:root{color-scheme:dark;--bg:#08090b;--panel:#111317;--muted:#aaa69a;--purple:#d6ad58;--pink:#f0d28b;--gold:#d6ad58;--line:#302819}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:radial-gradient(ellipse at 78% -12%,rgba(173,128,48,.17),transparent 42%),radial-gradient(ellipse at 5% 30%,rgba(98,72,29,.09),transparent 34%),#08090b;color:#f6f1e7;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+::selection{background:#d6ad58;color:#08090b}
+:focus-visible{outline:2px solid #e8c77d!important;outline-offset:3px}
+.topbar{background:rgba(8,9,11,.92);border-bottom:1px solid rgba(214,173,88,.24);box-shadow:0 10px 35px #0008}
+.brandmark{color:#e6c274;background:linear-gradient(145deg,#302411,#12100b);border:1px solid #7d6335;border-radius:12px;box-shadow:0 0 24px #d6ad581c}
+.brand{color:#f8f1e3;letter-spacing:2px}.brand span{color:#d6ad58}
+.mainnav button,.top-actions button,.topsearch,.top-actions select{background:#121315;border-color:#3c3323;color:#e9e1d0}
+.mainnav button.active,.mainnav button:hover,.top-actions button:hover{background:#d6ad58;color:#0a0a09;border-color:#d6ad58}
+.topsearch{border-radius:999px}.topsearch input{color:#fff}
+.premium,.hero-cta,.primary{background:linear-gradient(135deg,#f0d28b,#b98734)!important;color:#100e09!important;border:1px solid #f2d895!important;font-weight:850;box-shadow:0 8px 24px #d6ad5824}
+.profile{background:linear-gradient(145deg,#d6ad58,#76521d);color:#100e09;border:1px solid #f1d18b}
+.hero-ott{background:linear-gradient(90deg,#08090bf2 0%,#08090bc9 42%,#08090b35 100%),linear-gradient(0deg,#08090b 0%,transparent 45%),radial-gradient(ellipse at 75% 35%,#62471f 0%,#20180d 34%,#0b0c0e 72%);border:1px solid #4b3a20;box-shadow:inset 0 0 100px #0008}
+.hero-kicker,.gold-eyebrow{color:#e2bd6e;letter-spacing:3px}
+.hero-copy h1{color:#fff8e9;text-shadow:0 8px 35px #000}
+.hero-copy p,.world-note-copy p{color:#c5bdad}
+.hero-cta:hover,.primary:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.world-note{background:linear-gradient(120deg,#17140e,#0e1012 65%);border:1px solid #44351e;border-radius:22px}
+.world-note h2 em{color:#d6ad58}
+.world-note-stats strong{color:#d6ad58}
+.trending-section{border-color:#28251e}
+.sectionhead h2{color:#f5eddd}
+.sectionhead h2:after{content:"";display:block;width:44px;height:2px;background:#d6ad58;margin-top:9px}
+.chip{background:#17150f;border:1px solid #4a3a20;color:#dfc17e}
+.filters button,.filters select,.filters select option{background:#121315!important;border-color:#403722!important;color:#e9e1d0!important}
+.filters button.active,.filters button:hover,.filters .primary{background:#d6ad58!important;color:#0b0a08!important}
+.trend-card,.card{background:linear-gradient(160deg,#17191c,#101113)!important;border:1px solid #302a1e!important;box-shadow:0 12px 28px #0005;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.trend-card:hover,.card:hover{transform:translateY(-5px);border-color:#a9823f!important;box-shadow:0 18px 38px #0009,0 0 22px #d6ad5810}
+.trend-name,.card h3,.meta{color:#f3ead8}
+.status{color:#d6ad58}
+a{color:#e1bd70}a:hover{color:#ffe3a3}
+#worldCountry,#audioLanguage,select{accent-color:#d6ad58}
+dialog{background:#101113;color:#f5eddd;border:1px solid #5a4728;border-radius:18px;box-shadow:0 30px 100px #000c}
+.playerhead{border-bottom:1px solid #44351e}
+.playerhead button{background:#1b1a16;border:1px solid #514126;color:#f5e8ca}
+.qualitybar,.hint{color:#c7bdab}
+footer{border-top:1px solid #302819;color:#918a7b;padding:28px clamp(16px,4vw,54px)}
+@media(max-width:760px){.topbar{gap:10px}.brand{font-size:18px}.mainnav{order:3;width:100%;justify-content:space-between}.mainnav button{padding:8px 10px}.hero-ott{min-height:440px}.hero-copy h1{font-size:clamp(36px,10vw,58px)}.world-note{padding:22px}.world-note-stats{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="brandmark">✦</div><div class="brand brand-top">CINE<span>DUNIYA</span></div><nav class="mainnav"><button class="active" data-filter="All">⌂ <span>Home</span></button><button data-filter="Movie">◉ <span>Movies</span></button><button data-filter="Anime">▣ <span>Anime & TV</span></button><button data-filter="Watchlist">＋ <span>My List</span></button><button data-filter="Favourites">♥ <span>Favourites</span></button></nav><div class="topsearch"><span>⌕</span><input id="search" placeholder="Search movies/ TV Shows" aria-label="Search movies and TV shows"></div><div class="top-actions"><button class="premium" type="button" data-filter="Watchlist">＋ My List</button><button class="download-app" id="installApp" type="button" hidden>Install App</button><select id="languageSelect" aria-label="Language"><option value="en">◎ ENGLISH</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span></div></header>

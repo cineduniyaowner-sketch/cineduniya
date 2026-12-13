@@ -997,6 +997,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  document.querySelector('#adminUploadForm').addEventListener('submit',e=>{
   e.preventDefault();
   const title=document.querySelector('#adminMovieTitle').value.trim(),file=document.querySelector('#adminMovieFile').files[0],posterFile=document.querySelector('#adminMoviePoster').files[0],status=document.querySelector('#adminStatus');
+   if(/\\b(porn|pornography|xxx|hentai|erotic|sex)\\b/i.test(title)){status.textContent='This title is blocked from the CineDuniya family catalogue.';return;}
   if(!file){status.textContent='Please choose a video file.';return;}
   if(file.size>500*1024*1024){status.textContent='File is larger than 500 MB. Choose a smaller file.';return;}
   const url=URL.createObjectURL(file),poster=posterFile?URL.createObjectURL(posterFile):'';
@@ -1014,35 +1015,18 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   <div style="margin-top:8px">For copyright or content concerns, please contact the CineDuniya site administrator.</div>
 </footer>
 
-<script id="CINEDUNIYA_RECENT_ONLY_FILTER">
-/* CINEDUNIYA_RECENT_ONLY_FILTER: show recent releases only (2020–2026). */
+<script id="CINEDUNIYA_SAFE_CATALOG_FILTER">
+/* Hide sexual/adult-title listings while preserving all other catalogue entries. */
 (function(){
- const MIN_YEAR=2020, MAX_YEAR=2026;
- function yearOf(el){
-   const m=(el.innerText||el.textContent||'').match(/\b(19\d{2}|20\d{2})\b/);
-   return m?Number(m[1]):null;
- }
- function filterRecent(){
-   document.querySelectorAll('article.movie-card, article.trend-card, .movie-card, .trend-card').forEach(el=>{
-     const y=yearOf(el);
-     if(y!==null && (y<MIN_YEAR || y>MAX_YEAR)) el.remove();
-   });
-   const from=document.querySelector('#worldYearFrom'),to=document.querySelector('#worldYearTo');
-   if(from){from.value=String(MIN_YEAR);from.min=String(MIN_YEAR);from.max=String(MAX_YEAR);}
-   if(to){to.value=String(MAX_YEAR);to.min=String(MIN_YEAR);to.max=String(MAX_YEAR);}
-   document.querySelectorAll('#worldYearFrom option,#worldYearTo option').forEach(o=>{
-     const y=Number(o.value); if(y && (y<MIN_YEAR || y>MAX_YEAR)) o.remove();
-   });
-   document.querySelectorAll('#worldCollections .sectionhead').forEach(h=>{
-     const parent=h.parentElement;
-     if(parent && parent.querySelector('.grid') && !parent.querySelector('.movie-card')) parent.remove();
-   });
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',filterRecent);
- else filterRecent();
- const observer=new MutationObserver(()=>filterRecent());
- observer.observe(document.documentElement,{childList:true,subtree:true});
+  const blocked = /\b(porn|pornography|xxx|hentai|erotic|sex)\b/i;
+  function clean(){
+    document.querySelectorAll('article.movie-card, article.trend-card, .movie-card, .trend-card').forEach(card=>{
+      const title = card.querySelector('h1,h2,h3,h4,[data-title]')?.textContent || card.textContent || '';
+      if(blocked.test(title)) card.remove();
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',clean);
+  else clean();
+  new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
-
-</body></html>

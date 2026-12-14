@@ -1380,8 +1380,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  function setStatus(t){status.textContent=t;}
  function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function isAdultTitle(m){
-  const metadata=[m.title,m.subject,m.description,m.creator].filter(Boolean).join(' ').toLowerCase();
-  return /\\b(porn(?:ography)?|xxx|x-rated|erotica|erotic|adult\\s+(?:film|movie|video|entertainment)|sex(?:ual)?\\s+(?:film|movie|video|content|scene)|hardcore|softcore|nud(?:e|ity)\\s+(?:film|movie|video)|striptease)\\b/i.test(metadata);
+  const metadata=[m.title,m.subject,m.description,m.creator,m.collection,m.mediatype].filter(Boolean).map(x=>Array.isArray(x)?x.join(' '):String(x)).join(' ').toLowerCase();
+  return /\b(porn(?:ography)?|xxx|hentai|x[- ]?rated|erotica|erotic|adult(?:\s+(?:film|movie|video|entertainment|content))?|sex(?:ual)?(?:\s+(?:film|movie|video|content|scene|education|work))?|hardcore|softcore|nud(?:e|ity)|striptease|fetish|bdsm|explicit|uncensored|18\+|nsfw|onlyfans|camgirl|escort|prostitut(?:e|ion))\b/i.test(metadata);
  }
  function visibleMovies(){
   const q=(searchBox.value||'').trim().toLowerCase();

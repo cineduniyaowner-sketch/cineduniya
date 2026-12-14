@@ -1376,7 +1376,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const reload=document.getElementById('archive500Reload');
  let movies=[], page=0, busy=false;
  const PAGE_SIZE=60;
- const QUERY='mediatype:movies AND licenseurl:http*publicdomain*';
+ const QUERY='mediatype:movies AND licenseurl:*publicdomain*';
  function setStatus(t){status.textContent=t;}
  function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function isAdultTitle(m){
@@ -1429,34 +1429,49 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   setStatus(movies.length.toLocaleString()+' public-domain catalogue entries loaded. All matching movies are shown on this page; posters load lazily as you scroll.');
  }
  async function load(){
-  if(busy)return;busy=true;reload.disabled=true;setStatus('Loading public-domain movies in small batches…');
+  if(busy)return;busy=true;reload.disabled=true;movies=[];grid.replaceChildren();pageLabel.textContent='Loading…';setStatus('Connecting to Internet Archive…');
   try{
    const fields=['identifier','title','year','licenseurl','creator','language','subject','description'];
-   const combined=new Map();
-   async function fetchBatch(start,rows){
-    const params=new URLSearchParams({q:QUERY,rows:String(rows),start:String(start),output:'json'});
+   const combined=new Map();let successfulBatches=0,failedBatches=0;
+   async function fetchBatch(startAt,rows){
+    const params=new URLSearchParams({q:QUERY,rows:String(rows),start:String(startAt),output:'json'});
     fields.forEach(f=>params.append('fl[]',f));
     params.append('sort[]','downloads desc');
-    const res=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{headers:{'Accept':'application/json'}});
-    if(!res.ok)throw new Error('Archive search returned '+res.status);
-    const data=await res.json();
-    const docs=(data.response&&data.response.docs)||[];
-    docs.filter(x=>x.identifier&&x.title&&/publicdomain/i.test(x.licenseurl||'')).forEach(movie=>combined.set(movie.identifier,movie));
-    return docs.length;
+    let lastError;
+    for(let attempt=0;attempt<3;attempt++){
+     try{
+      const res=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{headers:{'Accept':'application/json'}});
+      if(!res.ok)throw new Error('Internet Archive HTTP '+res.status);
+      const data=await res.json();
+      if(data.error)throw new Error(String(data.error));
+      const docs=(data.response&&data.response.docs)||[];
+      docs.filter(x=>x.identifier&&x.title&&/publicdomain/i.test(x.licenseurl||'')).forEach(movie=>combined.set(movie.identifier,movie));
+      return docs.length;
+     }catch(err){lastError=err;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));}
+    }
+    throw lastError||new Error('Archive request failed');
    }
-   const batchSize=200,totalToRequest=20000,concurrency=3;
+   const batchSize=500,totalToRequest=20000,concurrency=3;
    for(let offset=0;offset<totalToRequest;offset+=batchSize*concurrency){
     const starts=[];
     for(let n=0;n<concurrency&&offset+n*batchSize<totalToRequest;n++)starts.push(offset+n*batchSize);
-    await Promise.all(starts.map(start=>fetchBatch(start,Math.min(batchSize,totalToRequest-start))));
-    setStatus('Loading movies… '+Math.min(offset+starts.length*batchSize,totalToRequest).toLocaleString()+' of 20,000 requested. Preparing posters…');
+    const results=await Promise.allSettled(starts.map(at=>fetchBatch(at,Math.min(batchSize,totalToRequest-at))));
+    results.forEach(result=>{if(result.status==='fulfilled')successfulBatches++;else failedBatches++;});
+    movies=Array.from(combined.values());
+    if(movies.length){grid.replaceChildren();draw();}
+    setStatus('Loaded '+movies.length.toLocaleString()+' matching records so far · '+successfulBatches+' batches completed · '+failedBatches+' failed · requesting up to 20,000.');
+    if(results.every(result=>result.status==='rejected')&&successfulBatches===0)throw results[0].reason;
+    if(starts.length<concurrency)break;
    }
    movies=Array.from(combined.values());
    movies.unshift({identifier:'big-buck-bunny-open-movie',title:'Big Buck Bunny',year:'2008',creator:'Blender Foundation',language:'No dialogue',licenseLabel:'CC BY 3.0 · Blender Foundation',poster:'https://peach.blender.org/wp-content/uploads/bbb-splash.png',directUrl:'https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_surround.mp4'});
-   page=0;draw();
-   setStatus('Loaded '+(movies.length-1).toLocaleString()+' public-domain catalogue entries plus Big Buck Bunny. All loaded movies are shown on this page. Actual total depends on matching Archive.org records.');
-  }catch(err){setStatus('Movie catalogue loading failed. Check your internet and press Load 20,000 Movies again.');}
-  finally{busy=false;reload.disabled=false;}
+   draw();
+   setStatus('Loaded '+(movies.length-1).toLocaleString()+' matching public-domain records plus Big Buck Bunny. '+failedBatches+' batches could not be reached; actual total depends on Archive.org results.');
+  }catch(err){
+   movies=Array.from(new Map(movies.map(m=>[m.identifier,m])).values());
+   if(movies.length)draw();
+   setStatus('Archive connection failed: '+(err&&err.message?err.message:'unknown error')+'. '+movies.length+' records loaded so far. Check internet and tap Load 20,000 Movies to retry.');
+  }finally{busy=false;reload.disabled=false;}
  }
  async function downloadArchiveMovie(m,button){
   if(button.disabled)return;const old=button.textContent;button.disabled=true;button.textContent='Checking…';

@@ -370,6 +370,26 @@ main{padding:0 0 48px}
 #archive500 .archive500-actions .fav-btn{background:#171612;color:#e8d9b5;border:1px solid #51452d}
 #archive500 .archive500-actions button.saved{border-color:#d8b56a;color:#f4d58d;background:#302718}
 @media(max-width:600px){#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#archive500 .archive500-card>strong{padding:14px 12px 5px!important;min-height:58px}#archive500 .archive500-card>small{padding:0 12px!important;font-size:12px!important}#archive500 .archive500-card>.primary{margin:0 10px 10px!important;width:calc(100% - 20px)!important;min-height:54px!important;font-size:13px!important}#archive500 .archive500-actions{margin:0 10px 12px;gap:8px}#archive500 .archive500-actions button{font-size:12px;min-height:58px;padding:8px 4px}}
+</style>
+<style id="cineduniya-bottom-dock-style">
+:root{--dock-bg:rgba(29,31,36,.96);--dock-line:#ffffff18}
+#cineduniyaBottomDock{position:fixed;z-index:9998;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:10px 8px max(18px,env(safe-area-inset-bottom));background:linear-gradient(110deg,rgba(47,48,54,.98),rgba(22,31,39,.98),rgba(44,39,42,.98));border:1px solid #ffffff16;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 32px #0008;backdrop-filter:blur(18px)}
+#cineduniyaBottomDock button{border:0;background:transparent;color:#e6e7eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:82px;font-size:clamp(12px,3.4vw,17px);font-weight:500;padding:4px 2px}
+#cineduniyaBottomDock button .dock-icon{font-size:clamp(27px,7vw,42px);line-height:1.1}
+#cineduniyaBottomDock button.active{color:#25e3a0}
+#cineduniyaBottomDock button:focus-visible{outline:2px solid #25e3a0;outline-offset:-3px;border-radius:12px}
+body{padding-bottom:112px!important}
+#cineduniyaAdminSheet{position:fixed;z-index:10000;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center}
+#cineduniyaAdminSheet.open{display:flex}
+#cineduniyaAdminPanel{width:min(720px,100%);max-height:86vh;overflow:auto;background:#17191e;color:#f4f4f4;border:1px solid #ffffff24;border-radius:22px 22px 0 0;padding:22px 18px max(28px,env(safe-area-inset-bottom));box-shadow:0 -20px 70px #000b}
+#cineduniyaAdminPanel .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#cineduniyaAdminPanel h2{margin:0;font-size:23px}
+#cineduniyaAdminPanel .admin-close{border:1px solid #ffffff30;background:#252830;color:white;border-radius:12px;padding:9px 13px}
+#cineduniyaAdminPanel .admin-note{color:#c9c4b8;line-height:1.55;font-size:14px}
+#cineduniyaAdminPanel .admin-stat{background:#22252b;border:1px solid #ffffff16;border-radius:14px;padding:15px}
+#cineduniyaAdminPanel .admin-stat strong{display:block;font-size:22px;color:#e7c77b}
+#cineduniyaAdminPanel .admin-action{width:100%;text-align:left;padding:14px;margin-top:9px;border-radius:12px;background:#22252b;color:#eee;border:1px solid #ffffff20}
+@media(min-width:760px){#cineduniyaBottomDock{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);border-radius:20px 20px 0 0}body{padding-bottom:120px!important}}
 </style></head>
 <body>
 <header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button" hidden>Install</button></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
@@ -1443,5 +1463,65 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   if(label==='cricket'){document.getElementById('tradingPosters')?.closest('.trending-section')?.scrollIntoView({behavior:'smooth'});return;}
  }));
 
+})();
+</script>
+
+<nav id="cineduniyaBottomDock" aria-label="CineDuniya quick navigation">
+ <button type="button" class="active" data-dock="home"><span class="dock-icon">⌂</span><span>Home</span></button>
+ <button type="button" data-dock="admin"><span class="dock-icon">⚙</span><span>Admin Panel</span></button>
+ <button type="button" data-dock="downloads"><span class="dock-icon">⇩</span><span>Downloads</span></button>
+ <button type="button" data-dock="me"><span class="dock-icon">♙</span><span>Me</span></button>
+</nav>
+<div id="cineduniyaAdminSheet" role="dialog" aria-modal="true" aria-labelledby="cineduniyaAdminTitle">
+ <section id="cineduniyaAdminPanel">
+  <div class="admin-head"><h2 id="cineduniyaAdminTitle">⚙ Admin Panel</h2><button type="button" class="admin-close" id="cineduniyaAdminClose">Close ✕</button></div>
+  <p class="admin-note">CineDuniya administration. This is the panel entry point on the existing home page; secure admin sign-in and movie management need a protected server/database connection before changes can be saved safely.</p>
+  <div class="admin-stat"><strong id="cineduniyaAdminCount">—</strong><span>Movie catalogue entries currently shown in the site</span></div>
+  <button type="button" class="admin-action" id="cineduniyaAdminCatalog">🎬 Open movie catalogue</button>
+  <button type="button" class="admin-action" id="cineduniyaAdminSetup">🔐 Secure admin login · Setup required</button>
+  <p class="admin-note" id="cineduniyaAdminStatus">Admin credentials are not stored in this browser. No password or private key is requested here.</p>
+ </section>
+</div>
+<script id="cineduniya-bottom-dock-script">
+(function(){
+ const dock=document.getElementById('cineduniyaBottomDock');if(!dock)return;
+ const sheet=document.getElementById('cineduniyaAdminSheet');
+ const close=()=>sheet.classList.remove('open');
+ dock.querySelectorAll('[data-dock]').forEach(btn=>btn.addEventListener('click',()=>{
+  const action=btn.dataset.dock;
+  dock.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===btn));
+  if(action==='home'){close();window.scrollTo({top:0,behavior:'smooth'});}
+  if(action==='admin'){
+   const cards=document.querySelectorAll('#catalog .card').length;
+   const count=document.getElementById('cineduniyaAdminCount');if(count)count.textContent=cards||'Catalogue';
+   sheet.classList.add('open');
+  }
+  if(action==='downloads'){
+   const status=document.getElementById('cineduniyaAdminStatus');
+   sheet.classList.add('open');
+   document.getElementById('cineduniyaAdminTitle').textContent='⇩ Downloads';
+   document.getElementById('cineduniyaAdminCount').textContent='Browser managed';
+   status.textContent='Downloads started from CineDuniya are handled by your phone/browser Downloads app.';
+   document.getElementById('cineduniyaAdminCatalog').textContent='🎬 Back to movie catalogue';
+   document.getElementById('cineduniyaAdminSetup').style.display='none';
+  }
+  if(action==='me'){
+   sheet.classList.add('open');
+   document.getElementById('cineduniyaAdminTitle').textContent='♙ Me';
+   document.getElementById('cineduniyaAdminCount').textContent='Guest';
+   document.getElementById('cineduniyaAdminStatus').textContent='You are browsing CineDuniya as a guest. Account sign-in is not configured yet.';
+   document.getElementById('cineduniyaAdminCatalog').textContent='🎬 Back to movie catalogue';
+   document.getElementById('cineduniyaAdminSetup').style.display='none';
+  }
+ }));
+ document.getElementById('cineduniyaAdminClose').addEventListener('click',close);
+ sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
+ document.getElementById('cineduniyaAdminCatalog').addEventListener('click',()=>{
+  close();document.getElementById('catalog')?.scrollIntoView({behavior:'smooth'});
+ });
+ document.getElementById('cineduniyaAdminSetup').addEventListener('click',()=>{
+  document.getElementById('cineduniyaAdminStatus').textContent='To enable real admin login and add/edit/delete movie tools, CineDuniya needs a protected backend and database. This demo panel does not pretend to authenticate you.';
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 </script>

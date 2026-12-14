@@ -1188,6 +1188,7 @@ function play(x){
  document.querySelector('#playerTv').onclick=()=>{document.querySelector('#playerHint').textContent='TV casting depends on your browser and device casting support.';};
  document.querySelector('#cinemaMore').onclick=()=>{player.close();document.querySelector('#catalog')?.scrollIntoView({behavior:'smooth'});};
  document.querySelector('#playerHint').textContent=isDirectVideo(x)?'Tap Play on the video controls. Streaming quality depends on the source and your internet connection.':(x.note||'This title does not have a playable source yet.');
+ if(window.cineduniyaMovieSocialOpen)window.cineduniyaMovieSocialOpen(x,items);
  player.showModal();
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter));document.querySelector('#heading').textContent=filter==='All'?LANG[language].heading:filter==='Watchlist'?LANG[language].nav[3]:filter==='Favourites'?LANG[language].nav[4]:filter==='Movie'?'Movies':filter==='Anime'?'Anime':filter;render();if(filter==='Movie'||filter==='Anime'||filter==='Watchlist'||filter==='Favourites')document.querySelector('#catalog').scrollIntoView({behavior:'smooth',block:'start'});}));
@@ -1724,9 +1725,9 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   if(badge)badge.textContent=comments.length;
   list.innerHTML=comments.length?comments.slice().reverse().map(c=>'<article class="movie-comment"><strong>'+esc(c.name)+'</strong><time>'+esc(c.date)+'</time><p>'+esc(c.text)+'</p></article>').join(''):'<p class="no-comments">Be the first to comment.</p>';
  }
- function renderForYou(current){
+ function renderForYou(current,allItems){
   const host=$('movieForYouGrid');if(!host)return;
-  const suggestions=(window.items||[]).filter(m=>m&&m.title!==current.title&&m.type!=='Series').slice(0,12);
+  const suggestions=(allItems||[]).filter(m=>m&&m.title!==current.title&&m.type!=='Series').slice(0,12);
   host.innerHTML=suggestions.map((m,i)=>'<button type="button" class="movie-for-you-card" data-suggest-index="'+i+'"><span class="movie-for-you-poster">🎬</span><strong class="movie-for-you-name">'+esc(m.title)+'</strong><small class="movie-for-you-meta">'+esc(m.year||'')+' · '+esc(m.type||'Movie')+'</small></button>').join('');
   suggestions.forEach((m,i)=>{
    const card=host.querySelector('[data-suggest-index="'+i+'"]');
@@ -1735,9 +1736,9 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
    card.addEventListener('click',()=>{if(typeof play==='function')play(m);});
   });
  }
- window.cineduniyaMovieSocialOpen=function(movie){
+ window.cineduniyaMovieSocialOpen=function(movie,allItems){
   currentMovieKey=encodeURIComponent(movie.title||'movie');
-  renderForYou(movie);
+  renderForYou(movie,allItems);
   drawComments();
   $('movieForYouTab').onclick=()=>{$('movieForYouPanel').hidden=false;$('movieCommentsPanel').hidden=true;$('movieForYouTab').classList.add('active');$('movieCommentsTab').classList.remove('active');$('movieForYouTab').setAttribute('aria-selected','true');$('movieCommentsTab').setAttribute('aria-selected','false');};
   $('movieCommentsTab').onclick=()=>{$('movieForYouPanel').hidden=true;$('movieCommentsPanel').hidden=false;$('movieCommentsTab').classList.add('active');$('movieForYouTab').classList.remove('active');$('movieCommentsTab').setAttribute('aria-selected','true');$('movieForYouTab').setAttribute('aria-selected','false');drawComments();};

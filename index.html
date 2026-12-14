@@ -1082,3 +1082,29 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  else arrangeMoviesFirst();
 })();
 </script>
+
+<!-- CINEDUNIYA_REMOVE_REQUESTED_CATEGORIES -->
+<script id="remove-requested-categories">
+(function(){
+ function removeRequestedCategories(){
+  ['bollywoodMovies','hollywoodMovies','animeMovies','blackCloverSeasons','hollywoodChinese'].forEach(function(id){
+   var el=document.getElementById(id); if(el) el.remove();
+  });
+  document.querySelectorAll('[data-filter="Anime"]').forEach(function(el){el.remove();});
+  document.querySelectorAll('#worldCollections h3').forEach(function(h){
+   var t=(h.textContent||'').toLowerCase();
+   if(t.includes('chinese')||t.includes('anime')){
+    var head=h.closest('.sectionhead');
+    if(head && head.parentElement) head.parentElement.remove();
+   }
+  });
+  var world=document.getElementById('worldCollections');
+  if(world){
+   var p=world.querySelector('p');
+   if(p && /chinese|anime/i.test(p.textContent)) p.textContent='Explore selected world cinema discoveries. Watch availability and rights vary by country.';
+  }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',removeRequestedCategories);
+ else removeRequestedCategories();
+})();
+</script>

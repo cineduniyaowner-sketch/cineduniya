@@ -1392,7 +1392,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const reload=document.getElementById('archive500Reload');
  let movies=[], page=0, busy=false;
  const PAGE_SIZE=60;
- const QUERY='collection:feature_films AND mediatype:movies AND licenseurl:*publicdomain* AND format:"MPEG4"';
+ const QUERY='mediatype:movies AND licenseurl:*publicdomain*';
  function setStatus(t){status.textContent=t;}
  function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function isAdultTitle(m){

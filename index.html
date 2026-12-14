@@ -454,7 +454,23 @@ body{padding-bottom:112px!important}
 @media(min-width:700px){#familyPicks #familyPicksGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 </style>
 </section>
-<section class="trending-section" id="englishMovies" style="margin:24px clamp(14px,3vw,26px);padding:18px;background:#17191e;border:1px solid #ffffff17;border-radius:16px">
+<section class="trending-section" id="latestMovies" style="margin:24px clamp(14px,3vw,26px);padding:18px;background:#17191e;border:1px solid #ffffff17;border-radius:16px">
+ <div class="sectionhead"><h2>🆕 Latest Movies · 2025–2026</h2><span class="chip">New releases</span></div>
+ <p style="color:#b8b5c7;margin:7px 0 15px;line-height:1.55">Recent Hollywood, Bollywood and world-cinema releases. Romance-focused titles are excluded. Upcoming films are labelled separately. Choose a title for licensed watch options; availability differs by country.</p>
+ <input id="latestMoviesSearch" type="search" placeholder="Search latest movies..." aria-label="Search latest movies" style="width:100%;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white;margin:0 0 14px">
+ <div id="latestMoviesGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"></div>
+</section>
+<style>
+#latestMovies .latest-pick{min-width:0;background:#101019;border:1px solid #39334d;border-radius:12px;overflow:hidden}
+#latestMovies .latest-pick-poster{aspect-ratio:2/3;background:linear-gradient(145deg,#242039,#171020);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#latestMovies .latest-pick-poster img{width:100%;height:100%;object-fit:cover;display:block}
+#latestMovies .latest-pick-poster span{padding:8px;text-align:center;font-size:12px;color:#ddd}
+#latestMovies .latest-pick-info{padding:9px}
+#latestMovies .latest-pick-info strong{display:block;font-size:12px;line-height:1.35;min-height:32px}
+#latestMovies .latest-pick-info small{color:#aaa8bf;font-size:10px}
+#latestMovies .latest-pick-info a{display:block;margin-top:7px;text-align:center;padding:7px 4px;border-radius:8px;background:#302342;color:#f3d38b;text-decoration:none;font-size:10px;font-weight:700}
+@media(min-width:700px){#latestMovies #latestMoviesGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+</style><section class="trending-section" id="englishMovies" style="margin:24px clamp(14px,3vw,26px);padding:18px;background:#17191e;border:1px solid #ffffff17;border-radius:16px">
  <div class="sectionhead"><h2>🇺🇸 English Movies · Hollywood</h2><span class="chip">50 selected titles</span></div>
  <p style="color:#b8b5c7;margin:7px 0 15px;line-height:1.55">English-language action, adventure, comedy, animation, family, sci-fi and thriller picks. Romance-focused titles are excluded. Select a title to find licensed watch options in Pakistan.</p>
  <input id="englishMoviesSearch" type="search" placeholder="Search English movies..." aria-label="Search English movies" style="width:100%;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white;margin:0 0 14px">
@@ -1078,6 +1094,22 @@ const englishMoviePicks=[
  ['Toy Story',1995],['Toy Story 2',1999],['Finding Nemo',2003],['Finding Dory',2016],['Coco',2017],['Inside Out',2015],['Inside Out 2',2024],['Zootopia',2016],['Moana',2016],['How to Train Your Dragon',2010],
  ['Kung Fu Panda',2008],['Shrek',2001],['Despicable Me',2010],['The Lego Movie',2014],['WALL-E',2008],['Home Alone',1990],['Night at the Museum',2006],['Jumanji',1995],['The Mask',1994],['Men in Black',1997]
 ];
+const latestMoviePicks=[
+ ['Dhurandhar',2025,'Hindi','Released'],['120 Bahadur',2025,'Hindi','Released'],['Jaat',2025,'Hindi','Released'],['Maalik',2025,'Hindi','Released'],['Sikandar',2025,'Hindi','Released'],['Raid 2',2025,'Hindi','Released'],['Sky Force',2025,'Hindi','Released'],['Deva',2025,'Hindi','Released'],['Game Changer',2025,'Telugu','Released'],['Coolie',2025,'Tamil','Released'],['Hit: The Third Case',2025,'Telugu','Released'],['Kantara: A Legend',2025,'Kannada','Released'],['War 2',2025,'Hindi','Released'],['Thamma',2025,'Hindi','Released'],['Baramulla',2025,'Hindi','Released'],['Kesari Veer',2025,'Hindi','Released'],['Ground Zero',2025,'Hindi','Released'],['Dhoom Dhaam',2025,'Hindi','Released'],['Inspector Zende',2025,'Hindi','Released'],['The Great Shamsuddin Family',2025,'Hindi','Released'],
+ ['The Accountant 2',2025,'English','Released'],['Mission: Impossible – The Final Reckoning',2025,'English','Released'],['Superman',2025,'English','Released'],['Thunderbolts*',2025,'English','Released'],['The Fantastic Four: First Steps',2025,'English','Released'],['F1',2025,'English','Released'],['Jurassic World Rebirth',2025,'English','Released'],['How to Train Your Dragon',2025,'English','Released'],['Lilo & Stitch',2025,'English','Released'],['Elio',2025,'English','Released'],['The Bad Guys 2',2025,'English','Released'],['Predator: Badlands',2025,'English','Released'],['The Running Man',2025,'English','Released'],['Ballerina',2025,'English','Released'],['A Working Man',2025,'English','Released'],['The Amateur',2025,'English','Released'],['M3GAN 2.0',2025,'English','Released'],['Final Destination: Bloodlines',2025,'English','Released'],['28 Years Later',2025,'English','Released'],['Ne Zha 2',2025,'Chinese','Released'],
+ ['Dhurandhar: The Revenge',2026,'Hindi','Released'],['Border 2',2026,'Hindi','Released'],['Drishyam: The Conclusion',2026,'Hindi','Released'],['Bhooth Bangla',2026,'Hindi','Released'],['Dhamaal 4',2026,'Hindi','Released'],['Mirzapur: The Movie',2026,'Hindi','Released'],['Maatrubhumi: May War Rest in Peace',2026,'Hindi','Released'],['Eetha',2026,'Hindi','Released'],['Bokshi',2026,'Hindi','Released'],['Pyaade',2026,'Hindi','Released'],['Mr. & Mrs. Grey',2026,'Hindi','Released'],['Violent Night 2',2026,'English','Released'],['The Debut',2026,'English','Released'],['Bad Day',2026,'English','Released'],['Josephine',2026,'English','Released'],
+ ['Avengers: Doomsday',2026,'English','Upcoming · Dec 18'],['Dune: Part Three',2026,'English','Upcoming · Dec 18'],['The Angry Birds Movie 3',2026,'English','Upcoming · Dec 23'],['King',2026,'Hindi','Upcoming · Dec 24'],['Jumanji: Open World',2026,'English','Upcoming · Dec 25']
+];
+function renderLatestMoviePicks(query=''){
+ const host=document.getElementById('latestMoviesGrid');if(!host)return;
+ const q=String(query).trim().toLowerCase();
+ const list=latestMoviePicks.filter(m=>!q||m.slice(0,3).join(' ').toLowerCase().includes(q));
+ host.innerHTML=list.map((m,i)=>'<article class="latest-pick"><div class="latest-pick-poster" id="latestPickPoster'+i+'"><span>🎬<br>'+safeTitle(m[0])+'</span></div><div class="latest-pick-info"><strong>'+safeTitle(m[0])+'</strong><small>'+m[1]+' · '+safeTitle(m[2])+' · '+safeTitle(m[3])+'</small><a href="https://www.justwatch.com/pk/search?q='+encodeURIComponent(m[0])+'" target="_blank" rel="noopener">Legal watch options ↗</a></div></article>').join('');
+ list.forEach((m,i)=>findPoster({title:m[0],type:'Movie'}).then(src=>{
+  const box=document.getElementById('latestPickPoster'+i);if(!src||!box)return;
+  const img=new Image();img.alt=m[0]+' movie poster';img.loading='lazy';img.onload=()=>{if(box.isConnected)box.replaceChildren(img);};img.src=src;
+ }).catch(()=>{}));
+}
 function renderEnglishMoviePicks(query=''){
  const host=document.getElementById('englishMoviesGrid');if(!host)return;
  const q=String(query).trim().toLowerCase();
@@ -1089,6 +1121,7 @@ function renderEnglishMoviePicks(query=''){
  }).catch(()=>{}));
 }
 document.addEventListener('DOMContentLoaded',()=>{renderEnglishMoviePicks();const inp=document.getElementById('englishMoviesSearch');if(inp)inp.addEventListener('input',()=>renderEnglishMoviePicks(inp.value));});
+document.addEventListener('DOMContentLoaded',()=>{renderLatestMoviePicks();const inp=document.getElementById('latestMoviesSearch');if(inp)inp.addEventListener('input',()=>renderLatestMoviePicks(inp.value));});
 function renderFamilyPicks(){
  const host=document.getElementById('familyPicksGrid');if(!host||host.dataset.ready==='1')return;
  host.dataset.ready='1';

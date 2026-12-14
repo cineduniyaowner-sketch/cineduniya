@@ -432,7 +432,7 @@ body{padding-bottom:112px!important}
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">✦ THE WORLD, ON ONE SCREEN · CINEDUNIYA</div><h1 id="heroTitle">A World of Stories.<br>One Destination.</h1><p id="heroDesc">Discover unforgettable cinema, explore animation from every corner of the world, and build a collection that is yours.</p><button class="hero-cta" id="heroExplore">EXPLORE CINEDUNIYA <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section>
 <section id="archive500" class="trending-section" style="margin:26px 0;padding:20px;background:#11111f;border:1px solid #403450;border-radius:18px">
  <div class="sectionhead"><h2>🎬 Movies</h2><span class="chip">500 + 10,000 Public-Domain Movies</span></div>
- <p style="color:#b8b5c7;margin:8px 0 14px;line-height:1.6">Browse up to 10,000 public-domain classic movie records from Internet Archive. All matching results appear together on one page; the original CineDuniya catalogue remains below.</p>
+ <p style="color:#b8b5c7;margin:8px 0 14px;line-height:1.6">Browse up to 20,000 public-domain classic movie records from Internet Archive. All matching results appear together on one page; the original CineDuniya catalogue remains below.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
   <input id="archive500Search" type="search" placeholder="Search all loaded movies..." aria-label="Search legal movies" style="flex:1;min-width:190px;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white">
   <button id="archive500Reload" type="button" class="primary">Load 10,500+ Movies</button>
@@ -1429,18 +1429,18 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     docs.filter(x=>x.identifier&&x.title&&/publicdomain/i.test(x.licenseurl||'')).forEach(movie=>combined.set(movie.identifier,movie));
     return docs.length;
    }
-   const batchSize=200,totalToRequest=10000,concurrency=3;
+   const batchSize=200,totalToRequest=20000,concurrency=3;
    for(let offset=0;offset<totalToRequest;offset+=batchSize*concurrency){
     const starts=[];
     for(let n=0;n<concurrency&&offset+n*batchSize<totalToRequest;n++)starts.push(offset+n*batchSize);
     await Promise.all(starts.map(start=>fetchBatch(start,Math.min(batchSize,totalToRequest-start))));
-    setStatus('Loading movies… '+Math.min(offset+starts.length*batchSize,totalToRequest).toLocaleString()+' of 10,000 requested. Preparing posters…');
+    setStatus('Loading movies… '+Math.min(offset+starts.length*batchSize,totalToRequest).toLocaleString()+' of 20,000 requested. Preparing posters…');
    }
    movies=Array.from(combined.values());
    movies.unshift({identifier:'big-buck-bunny-open-movie',title:'Big Buck Bunny',year:'2008',creator:'Blender Foundation',language:'No dialogue',licenseLabel:'CC BY 3.0 · Blender Foundation',poster:'https://peach.blender.org/wp-content/uploads/bbb-splash.png',directUrl:'https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_surround.mp4'});
    page=0;draw();
    setStatus('Loaded '+(movies.length-1).toLocaleString()+' public-domain catalogue entries plus Big Buck Bunny. All loaded movies are shown on this page. Actual total depends on matching Archive.org records.');
-  }catch(err){setStatus('Movie catalogue loading failed. Check your internet and press Load 10,000+ Movies again.');}
+  }catch(err){setStatus('Movie catalogue loading failed. Check your internet and press Load 20,000 Movies again.');}
   finally{busy=false;reload.disabled=false;}
  }
  async function downloadArchiveMovie(m,button){

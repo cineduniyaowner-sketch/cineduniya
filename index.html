@@ -1395,9 +1395,13 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const QUERY='collection:feature_films AND mediatype:movies AND licenseurl:*publicdomain* AND format:"MPEG4"';
  function setStatus(t){status.textContent=t;}
  function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+ function isAdultTitle(m){
+  const metadata=[m.title,m.subject,m.description,m.creator].filter(Boolean).join(' ').toLowerCase();
+  return /\\b(porn(?:ography)?|xxx|x-rated|erotica|erotic|adult\\s+(?:film|movie|video|entertainment)|sex(?:ual)?\\s+(?:film|movie|video|content|scene)|hardcore|softcore|nud(?:e|ity)\\s+(?:film|movie|video)|striptease)\\b/i.test(metadata);
+ }
  function visibleMovies(){
   const q=(searchBox.value||'').trim().toLowerCase();
-  return movies.filter(m=>(m.title+' '+(m.year||'')+' '+(m.creator||'')+' '+(m.language||'')).toLowerCase().includes(q));
+  return movies.filter(m=>!isAdultTitle(m)).filter(m=>(m.title+' '+(m.year||'')+' '+(m.creator||'')+' '+(m.language||'')).toLowerCase().includes(q));
  }
  function draw(){
   const filtered=visibleMovies();
@@ -1445,7 +1449,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   if(busy)return;busy=true;reload.disabled=true;setStatus('Loading 500 public-domain feature films…');
   try{
    const params=new URLSearchParams({q:QUERY,rows:'500',output:'json'});
-   ['identifier','title','year','licenseurl','creator','language'].forEach(f=>params.append('fl[]',f));
+   ['identifier','title','year','licenseurl','creator','language','subject','description'].forEach(f=>params.append('fl[]',f));
    params.append('sort[]','downloads desc');
    const res=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{headers:{'Accept':'application/json'}});
    if(!res.ok)throw new Error('Archive search returned '+res.status);

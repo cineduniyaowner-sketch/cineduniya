@@ -1375,9 +1375,26 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  host.querySelectorAll('.trend-card').forEach((card,i)=>card.addEventListener('click',()=>{const input=document.getElementById('search');input.value=tv[i].title;input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalog').scrollIntoView({behavior:'smooth'});}));
  const feature=document.createElement('div');feature.className='hero-feature-card';feature.innerHTML='<img id="heroFeaturePoster" alt="Featured title poster"><div class="hero-feature-copy"><strong id="heroFeatureTitle">Panchayat [Hindi]</strong><small id="heroFeatureMeta">TV · 2020 · Comedy</small></div><button class="hero-feature-play" id="heroFeaturePlay" aria-label="Search featured title">▶</button>';
  const hero=document.getElementById('heroBanner');if(hero)hero.appendChild(feature);
- findPoster({title:'Panchayat',type:'TV'}).then(src=>{const img=document.getElementById('heroFeaturePoster');if(src&&img)img.src=src;}).catch(()=>{});
+ findPoster({title:'Panchayat',type:'TV'}).then(src=>{const img=document.getElementById('heroFeaturePoster');if(src&&img){img.src=src;const hero=document.getElementById('heroBanner');if(hero)hero.style.backgroundImage='linear-gradient(0deg,#111216 0%,#11121655 22%,#08090b22 100%),linear-gradient(90deg,#090a0c55,transparent 80%),url('+JSON.stringify(src)+')';}}).catch(()=>{});
  document.getElementById('heroFeaturePlay')?.addEventListener('click',()=>{const input=document.getElementById('search');input.value='Panchayat';input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalog').scrollIntoView({behavior:'smooth'});});
  const searchGo=document.getElementById('searchGo');if(searchGo)searchGo.addEventListener('click',()=>document.getElementById('search').dispatchEvent(new Event('input',{bubbles:true})));
  document.getElementById('search')?.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('search').dispatchEvent(new Event('input',{bubbles:true}));});
+ document.querySelectorAll('.moviebox-tabs button').forEach((b)=>b.addEventListener('click',()=>{
+  b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const label=b.textContent.trim(),input=document.getElementById('search');
+  if(/cinema|top movies/i.test(label))input.value='';
+  else if(/punjabi/i.test(label))input.value='Punjabi';
+  else if(/bollywood/i.test(label))input.value='Bollywood';
+  else if(/hollywood/i.test(label))input.value='Hollywood';
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  if(/cinema|top movies|punjabi|bollywood|hollywood/i.test(label))document.getElementById('catalog').scrollIntoView({behavior:'smooth'});
+ }));
+ document.querySelectorAll('.moviebox-nav button').forEach(b=>b.addEventListener('click',()=>{
+  const label=b.textContent.trim().toLowerCase();
+  if(label==='tv'){document.querySelector('.moviebox-tv')?.scrollIntoView({behavior:'smooth'});return;}
+  if(label==='trending'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(label==='cricket'){document.getElementById('tradingPosters')?.closest('.trending-section')?.scrollIntoView({behavior:'smooth'});return;}
+ }));
+
 })();
 </script>

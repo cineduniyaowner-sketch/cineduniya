@@ -1135,7 +1135,7 @@ function isDirectVideo(x){return !!(x&&x.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.
 function play(x){
  const player=document.querySelector('#player');
  const title=x.title||'Now playing';
- document.querySelector('#playingTitle').textContent=title;
+ const legacyTitle=document.querySelector('#playingTitle');if(legacyTitle)legacyTitle.textContent=title;
  document.querySelector('#cinemaTitle').textContent=title;
  const details=[x.type||'Movie',x.year||'Year unknown',x.audioLanguage||x.language||'Audio unknown'].filter(Boolean);
  document.querySelector('#cinemaMeta').textContent=details.join('  |  ');

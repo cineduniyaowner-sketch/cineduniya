@@ -370,6 +370,12 @@ main{padding:0 0 48px}
 #archive500 .archive500-actions button.saved{border-color:#d8b56a;color:#f4d58d;background:#302718}
 @media(max-width:600px){#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#archive500 .archive500-card>strong{padding:14px 12px 5px!important;min-height:58px}#archive500 .archive500-card>small{padding:0 12px!important;font-size:12px!important}#archive500 .archive500-card>.primary{margin:0 10px 10px!important;width:calc(100% - 20px)!important;min-height:54px!important;font-size:13px!important}#archive500 .archive500-actions{margin:0 10px 12px;gap:8px}#archive500 .archive500-actions button{font-size:12px;min-height:58px;padding:8px 4px}}
 </style>
+<style id="cineduniya-big-play-style">
+.cinema-player .cinema-big-play{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:2px solid #ffffffd9;background:#0009;color:white;font-size:30px;display:grid;place-items:center;box-shadow:0 4px 24px #0009;cursor:pointer;backdrop-filter:blur(6px)}
+.cinema-player .cinema-big-play:active{transform:translate(-50%,-50%) scale(.94)}
+.cinema-player .screen video::-webkit-media-controls{display:flex!important}
+</style>
+
 <style id="cineduniya-cinema-player-style">
 dialog#player.cinema-player{width:min(760px,100vw);height:min(100dvh,100dvh);max-height:100dvh;margin:auto 0 0;border:0;border-radius:18px 18px 0 0;padding:0;background:#101010;color:#f5f5f5;overflow-y:auto;box-shadow:0 -15px 55px #000b}
 dialog#player.cinema-player::backdrop{background:#000e}
@@ -1151,7 +1157,12 @@ function play(x){
   const v=document.createElement('video');v.src=x.url;v.setAttribute('controls','controls');v.controls=true;v.setAttribute('playsinline','');v.playsInline=true;v.preload='metadata';v.removeAttribute('autoplay');v.setAttribute('controlsList','nodownload');v.style.cssText='display:block;position:relative;z-index:1;width:100%;height:100%;max-height:58vh;background:#000;object-fit:contain;pointer-events:auto';screen.append(v);activeVideo=v;
   v.addEventListener('error',()=>{const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='Video source unavailable. Please try again later.';screen.append(msg);},{once:true});
   const logo=document.createElement('div');logo.className='player-logo';logo.innerHTML='Cine<span>Duniya</span> 🎬';logo.style.pointerEvents='none';logo.style.zIndex='2';screen.append(logo);
-  /* Wait for the viewer to press the visible native Play control. */
+  const bigPlay=document.createElement('button');bigPlay.type='button';bigPlay.className='cinema-big-play';bigPlay.setAttribute('aria-label','Play movie');bigPlay.textContent='▶';
+  bigPlay.addEventListener('click',()=>{if(v.paused){v.play().then(()=>{bigPlay.textContent='Ⅱ';bigPlay.setAttribute('aria-label','Pause movie');}).catch(()=>{bigPlay.textContent='▶';});}else{v.pause();bigPlay.textContent='▶';bigPlay.setAttribute('aria-label','Play movie');}});
+  v.addEventListener('playing',()=>{bigPlay.textContent='Ⅱ';bigPlay.setAttribute('aria-label','Pause movie');});
+  v.addEventListener('pause',()=>{bigPlay.textContent='▶';bigPlay.setAttribute('aria-label','Play movie');});
+  v.addEventListener('ended',()=>{bigPlay.textContent='↻';bigPlay.setAttribute('aria-label','Replay movie');});
+  screen.append(bigPlay);
  }else{
   screen.innerHTML='<div class="cinema-unavailable"><div class="cinema-unavailable-icon">▶</div><h2>Video not available yet</h2><p>Is movie ka authorized playable video source abhi CineDuniya mein add nahi hua. Jab valid source available hoga, yahin built-in player mein chalega.</p></div>';
  }

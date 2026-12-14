@@ -536,7 +536,25 @@ body{padding-bottom:112px!important}
    <div class="cinema-resource-note" id="playerHint">CineDuniya plays authorized video files only.</div>
   </section>
  </div>
- <section class="cinema-recommend"><h3>For you</h3><p>Explore more movies in the CineDuniya catalogue.</p><button type="button" id="cinemaMore">Browse movies</button></section>
+ <section class="cinema-recommend">
+  <div class="movie-social-tabs" role="tablist" aria-label="Movie recommendations and comments">
+   <button type="button" class="movie-social-tab active" id="movieForYouTab" role="tab" aria-selected="true">For You</button>
+   <button type="button" class="movie-social-tab" id="movieCommentsTab" role="tab" aria-selected="false">Comments <span id="movieCommentsCount">0</span></button>
+  </div>
+  <div id="movieForYouPanel" class="movie-social-panel">
+   <div id="movieForYouGrid" class="movie-for-you-grid"></div>
+   <button type="button" id="cinemaMore">Browse all movies</button>
+  </div>
+  <div id="movieCommentsPanel" class="movie-social-panel" hidden>
+   <div class="comments-preview-note">Comment preview: posts are saved on this device. Public comments shared between all visitors need the connected community database.</div>
+   <form id="movieCommentForm" class="movie-comment-form">
+    <input id="movieCommentName" maxlength="32" placeholder="Your name" aria-label="Your name" required>
+    <textarea id="movieCommentText" maxlength="500" rows="3" placeholder="Write a comment..." aria-label="Write a comment" required></textarea>
+    <button type="submit">Post comment</button>
+   </form>
+   <div id="movieCommentsList" class="movie-comments-list"><p class="no-comments">Be the first to comment.</p></div>
+  </div>
+ </section>
 </dialog>
 <dialog id="episodesDialog" class="episode-dialog"><div class="playerhead"><strong>CineDuniya · <span id="episodesTitle">Anime episodes</span></strong><button id="closeEpisodes">Close ✕</button></div><div id="episodeSummary" class="episode-summary"></div><div id="seasonTabs" class="season-tabs"></div><div id="episodePager" class="episode-toolbar"></div><div id="episodeList" class="episode-list"><div class="episode-loading">Loading episode guide…</div></div><div class="hint">Episode data from Jikan/MyAnimeList. Episodes are not hosted here; use legal-watch options for official sources.</div></dialog><footer>© CineDuniya · Big Buck Bunny © 2008 Blender Foundation, licensed under CC BY 3.0. See https://creativecommons.org/licenses/by/3.0/ . Other videos must be public-domain, licensed or officially embeddable. Availability may vary by country.</footer>
 <script>
@@ -1663,3 +1681,75 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   }
 }
 </style>
+
+<style id="cineduniya-movie-social-ui">
+.cinema-recommend{padding:18px 16px 28px;background:#0b0b0b;border-top:1px solid #292929}
+.movie-social-tabs{display:flex;gap:26px;border-bottom:1px solid #303030;margin:-2px -2px 16px}
+.movie-social-tab{position:relative;background:none;border:0;border-bottom:3px solid transparent;color:#aaa;padding:12px 2px;font-size:17px;font-weight:650;cursor:pointer}
+.movie-social-tab.active{color:#fff;border-bottom-color:#f0d18a}
+.movie-social-tab span{font-size:12px;color:#aaa;margin-left:4px}
+.movie-social-panel[hidden]{display:none!important}
+.movie-for-you-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.movie-for-you-card{min-width:0;background:#1b1b1d;border:1px solid #333;border-radius:9px;overflow:hidden;color:#eee;text-align:left;padding:0;cursor:pointer}
+.movie-for-you-card img,.movie-for-you-poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#20242b}
+.movie-for-you-poster{display:grid;place-items:center;font-size:36px;color:#d9c48e}
+.movie-for-you-name{display:block;padding:8px 7px 3px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie-for-you-meta{display:block;padding:0 7px 9px;color:#aaa;font-size:11px}
+#cinemaMore{background:#242424;border:1px solid #444;border-radius:9px;color:#fff;padding:11px 14px}
+.comments-preview-note{font-size:12px;color:#d9c48e;line-height:1.5;background:#252116;border:1px solid #4c4126;padding:10px;border-radius:9px;margin-bottom:14px}
+.movie-comment-form{display:grid;gap:9px;margin-bottom:16px}
+.movie-comment-form input,.movie-comment-form textarea{width:100%;box-sizing:border-box;background:#191919;border:1px solid #414141;border-radius:9px;padding:12px;color:#fff;font:inherit;resize:vertical}
+.movie-comment-form button{justify-self:end;border:0;border-radius:24px;padding:10px 18px;background:linear-gradient(100deg,#16c9ce,#25e78a);color:#07120e;font-weight:750}
+.movie-comments-list{display:grid;gap:12px}
+.movie-comment{padding:12px;border-radius:10px;background:#191919;border:1px solid #303030}
+.movie-comment strong{font-size:14px;color:#f3d58c}
+.movie-comment time{font-size:11px;color:#888;margin-left:8px}
+.movie-comment p{margin:7px 0 0;color:#eee;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.no-comments{color:#aaa;text-align:center;padding:22px 8px}
+@media(min-width:700px){.movie-for-you-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+
+<script id="cineduniya-movie-social-script">
+(function(){
+ let currentMovieKey='';
+ const $=id=>document.getElementById(id);
+ const esc=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function commentsKey(){return 'cineduniya-comments-'+currentMovieKey;}
+ function readComments(){try{return JSON.parse(localStorage.getItem(commentsKey())||'[]').slice(-100)}catch(e){return []}}
+ function drawComments(){
+  const list=$('movieCommentsList'),count=$('movieCommentsCount'),badge=$('movieCommentsCount');
+  if(!list)return;
+  const comments=readComments();
+  if(count)count.textContent=comments.length;
+  if(badge)badge.textContent=comments.length;
+  list.innerHTML=comments.length?comments.slice().reverse().map(c=>'<article class="movie-comment"><strong>'+esc(c.name)+'</strong><time>'+esc(c.date)+'</time><p>'+esc(c.text)+'</p></article>').join(''):'<p class="no-comments">Be the first to comment.</p>';
+ }
+ function renderForYou(current){
+  const host=$('movieForYouGrid');if(!host)return;
+  const suggestions=(window.items||[]).filter(m=>m&&m.title!==current.title&&m.type!=='Series').slice(0,12);
+  host.innerHTML=suggestions.map((m,i)=>'<button type="button" class="movie-for-you-card" data-suggest-index="'+i+'"><span class="movie-for-you-poster">🎬</span><strong class="movie-for-you-name">'+esc(m.title)+'</strong><small class="movie-for-you-meta">'+esc(m.year||'')+' · '+esc(m.type||'Movie')+'</small></button>').join('');
+  suggestions.forEach((m,i)=>{
+   const card=host.querySelector('[data-suggest-index="'+i+'"]');
+   if(m.poster){const img=document.createElement('img');img.alt=m.title+' poster';img.loading='lazy';img.src=m.poster;img.onerror=()=>img.remove();card.querySelector('.movie-for-you-poster').replaceWith(img);}
+   else if(typeof findPoster==='function'){findPoster(m).then(src=>{if(src&&card.isConnected){const img=document.createElement('img');img.alt=m.title+' poster';img.loading='lazy';img.src=src;img.onerror=()=>img.remove();card.querySelector('.movie-for-you-poster')?.replaceWith(img);}}).catch(()=>{});}
+   card.addEventListener('click',()=>{if(typeof play==='function')play(m);});
+  });
+ }
+ window.cineduniyaMovieSocialOpen=function(movie){
+  currentMovieKey=encodeURIComponent(movie.title||'movie');
+  renderForYou(movie);
+  drawComments();
+  $('movieForYouTab').onclick=()=>{$('movieForYouPanel').hidden=false;$('movieCommentsPanel').hidden=true;$('movieForYouTab').classList.add('active');$('movieCommentsTab').classList.remove('active');$('movieForYouTab').setAttribute('aria-selected','true');$('movieCommentsTab').setAttribute('aria-selected','false');};
+  $('movieCommentsTab').onclick=()=>{$('movieForYouPanel').hidden=true;$('movieCommentsPanel').hidden=false;$('movieCommentsTab').classList.add('active');$('movieForYouTab').classList.remove('active');$('movieCommentsTab').setAttribute('aria-selected','true');$('movieForYouTab').setAttribute('aria-selected','false');drawComments();};
+  $('movieCommentForm').onsubmit=e=>{
+   e.preventDefault();
+   const name=$('movieCommentName').value.trim(),txt=$('movieCommentText').value.trim();
+   if(!name||!txt)return;
+   const comments=readComments();comments.push({name,text:txt,date:new Date().toLocaleString()});
+   try{localStorage.setItem(commentsKey(),JSON.stringify(comments.slice(-100)));}catch(err){}
+   $('movieCommentText').value='';drawComments();
+  };
+  $('movieForYouTab').click();
+ };
+})();
+</script>

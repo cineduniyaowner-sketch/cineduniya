@@ -1108,3 +1108,34 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  else removeRequestedCategories();
 })();
 </script>
+
+
+<!-- CINEDUNIYA_REMOVE_REGIONAL_CATEGORIES_V2 -->
+<script id="remove-regional-categories-v2">
+(function(){
+ function cleanRegionalSections(){
+  ['indianMovies','newMovies','hollywoodChinese','animeMovies','blackCloverSeasons'].forEach(function(id){
+   var node=document.getElementById(id); if(node) node.remove();
+  });
+  document.querySelectorAll('.mainnav [data-filter="Anime"], .filters [data-filter="Anime"], [data-filter="Anime"]').forEach(function(node){node.remove();});
+  if(Array.isArray(window.items)){
+   window.items=window.items.filter(function(item){
+    var text=[item.title,item.type,item.note,item.category,item.region].filter(Boolean).join(' ').toLowerCase();
+    return item.type!=='Anime' && !/(bollywood|hollywood|south indian|chinese cinema|chinese movie)/i.test(text);
+   });
+  }
+  document.querySelectorAll('#worldCollections .sectionhead').forEach(function(head){
+   var text=(head.textContent||'').toLowerCase();
+   if(/chinese|anime|hollywood|bollywood|south indian/.test(text)){
+    var section=head.closest('section')||head.parentElement;
+    if(section) section.remove();
+   }
+  });
+  var heading=document.getElementById('heading');
+  if(heading && /anime/i.test(heading.textContent)) heading.textContent='Featured library';
+  if(typeof render==='function') render();
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cleanRegionalSections,{once:true});
+ else cleanRegionalSections();
+})();
+</script>

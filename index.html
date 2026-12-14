@@ -1754,3 +1754,33 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  };
 })();
 </script>
+
+<style id="cineduniya-new-category-install-ui">
+#installApp{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(110deg,#d6ae58,#f2d991)!important;color:#211705!important;border:0!important;font-weight:850!important;padding:10px 15px!important;white-space:nowrap}
+#installApp[hidden]{display:inline-flex!important}
+.mainnav .extra-category{background:#211d35;border-color:#6c568e}
+</style>
+<script id="cineduniya-new-category-install-ui-script">
+(function(){
+ const nav=document.querySelector('.mainnav');
+ const install=document.getElementById('installApp');
+ if(install){install.hidden=false;install.textContent='⬇ Install CineDuniya';}
+ if(nav){
+  function addNav(label,kind){
+   if(nav.querySelector('[data-cd-kind="'+kind+'"]'))return;
+   const b=document.createElement('button');b.type='button';b.className='extra-category';b.dataset.cdKind=kind;b.textContent=label;
+   b.addEventListener('click',function(){
+    const search=document.getElementById('search');
+    const language=document.getElementById('audioLanguage');
+    if(kind==='hindi'){if(language)language.value='Hindi';}
+    else if(kind==='anime'){if(language)language.value='All';if(search)search.value='anime';}
+    if(typeof render==='function')render();
+    const catalog=document.getElementById('catalog');if(catalog)catalog.scrollIntoView({behavior:'smooth'});
+   });
+   nav.appendChild(b);
+  }
+  addNav('Hindi Dubbed','hindi');
+  addNav('Anime','anime');
+ }
+})();
+</script>

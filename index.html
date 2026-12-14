@@ -1759,6 +1759,22 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 #installApp{display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(110deg,#d6ae58,#f2d991)!important;color:#211705!important;border:0!important;font-weight:850!important;padding:10px 15px!important;white-space:nowrap}
 #installApp[hidden]{display:inline-flex!important}
 .mainnav .extra-category{background:#211d35;border-color:#6c568e}
+
+/* CineDuniya compact layout: smaller movie cards and install control */
+.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:13px!important}
+.poster{max-height:235px!important}
+.card .poster{height:auto;aspect-ratio:2/3;max-height:235px}
+.trend-card{flex:0 0 135px!important}
+.trend-poster{width:135px!important;height:203px!important}
+#installApp.download-app{padding:7px 10px!important;font-size:11px!important;line-height:1.15!important;border-radius:9px!important;min-height:30px!important}
+.top-actions{gap:7px}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))!important;gap:10px!important}
+ .poster,.card .poster{max-height:190px!important}
+ .trend-card{flex-basis:118px!important}
+ .trend-poster{width:118px!important;height:177px!important}
+ #installApp.download-app{padding:6px 8px!important;font-size:10px!important}
+}
 </style>
 <script id="cineduniya-new-category-install-ui-script">
 (function(){

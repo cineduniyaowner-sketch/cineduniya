@@ -1056,3 +1056,29 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<!-- CINEDUNIYA_MOVIES_FIRST_LAYOUT -->
+<style id="movies-first-layout">
+#heroBanner{min-height:260px!important;margin-bottom:18px!important;border-radius:0 0 18px 18px!important}
+#heroBanner .hero-copy{padding:26px clamp(20px,4vw,48px)!important}
+#heroBanner .hero-copy h1{font-size:clamp(34px,5vw,58px)!important}
+#moviesFirstHeading{margin:18px clamp(16px,3vw,48px) 8px!important}
+#moviesFirstHeading h2{font-size:clamp(24px,3vw,32px)!important;color:#f4d58d}
+#moviesFirstFilters{margin:10px clamp(16px,3vw,48px) 18px!important}
+#catalog{margin:0 clamp(16px,3vw,48px) 34px!important}
+</style>
+<script id="movies-first-layout-script">
+(function(){
+ function arrangeMoviesFirst(){
+  const hero=document.getElementById('heroBanner'),heading=document.getElementById('heading'),catalog=document.getElementById('catalog'),main=document.querySelector('main');
+  if(!hero||!heading||!catalog||!main)return;
+  const headingBlock=heading.closest('.sectionhead'),filters=headingBlock&&headingBlock.nextElementSibling;
+  if(!headingBlock||!filters||!filters.classList.contains('filters'))return;
+  headingBlock.id='moviesFirstHeading';filters.id='moviesFirstFilters';
+  hero.after(headingBlock,filters,catalog);
+  const trading=document.getElementById('tradingPosters'),tradingSection=trading&&trading.closest('.trending-section'),earn=document.getElementById('earn');
+  if(tradingSection&&earn)main.insertBefore(tradingSection,earn);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrangeMoviesFirst);
+ else arrangeMoviesFirst();
+})();
+</script>

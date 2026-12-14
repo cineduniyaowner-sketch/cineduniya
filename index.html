@@ -432,7 +432,7 @@ body{padding-bottom:112px!important}
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">✦ THE WORLD, ON ONE SCREEN · CINEDUNIYA</div><h1 id="heroTitle">A World of Stories.<br>One Destination.</h1><p id="heroDesc">Discover unforgettable cinema, explore animation from every corner of the world, and build a collection that is yours.</p><button class="hero-cta" id="heroExplore">EXPLORE CINEDUNIYA <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section>
 <section id="archive500" class="trending-section" style="margin:26px 0;padding:20px;background:#11111f;border:1px solid #403450;border-radius:18px">
  <div class="sectionhead"><h2>🎬 Movies</h2><span class="chip">500 + 10,000 Public-Domain Movies</span></div>
- <p style="color:#b8b5c7;margin:8px 0 14px;line-height:1.6">Browse the original 500 plus up to 10,000 additional public-domain classic movies. Posters load as you browse; playback and downloads are checked when selected.</p>
+ <p style="color:#b8b5c7;margin:8px 0 14px;line-height:1.6">Browse the original 500 plus up to 10,000 additional public-domain classic movies together on one page. Scroll down to see them all; posters load as you scroll.</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
   <input id="archive500Search" type="search" placeholder="Search all 10,500+ movies..." aria-label="Search legal movies" style="flex:1;min-width:190px;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white">
   <button id="archive500Reload" type="button" class="primary">Load 10,500+ Movies</button>
@@ -1405,10 +1405,9 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  }
  function draw(){
   const filtered=visibleMovies();
-  const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
-  page=Math.min(page,pages-1);
+  page=0;
   grid.replaceChildren();
-  filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach(m=>{
+  filtered.forEach(m=>{
    const card=make('article','archive500-card');
    card.style.cssText='background:#191827;border:1px solid #3d3450;border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:8px;min-height:150px';
    const poster=make('img','archive500-poster');
@@ -1440,10 +1439,10 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
    actions.append(listBtn,download,fav);
    card.append(poster,title,meta,lic,btn,actions);grid.append(card);
   });
-  pageLabel.textContent='Page '+(page+1)+' of '+pages+' · '+filtered.length+' movies';
-  if(prev.parentElement)prev.parentElement.style.display=pages>1?'flex':'none';
-  prev.disabled=page<=0;next.disabled=page>=pages-1;
-  setStatus(movies.length+' public-domain catalogue entries loaded. Posters load as you browse; playback is checked when you press Play.');
+  pageLabel.textContent=filtered.length.toLocaleString()+' movies · All on one page';
+  if(prev.parentElement)prev.parentElement.style.display='none';
+  prev.disabled=true;next.disabled=true;
+  setStatus(movies.length.toLocaleString()+' public-domain catalogue entries loaded. All matching movies are shown on this page; posters load lazily as you scroll.');
  }
  async function load(){
   if(busy)return;busy=true;reload.disabled=true;setStatus('Loading public-domain movies in small batches…');

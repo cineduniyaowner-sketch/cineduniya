@@ -370,6 +370,36 @@ main{padding:0 0 48px}
 #archive500 .archive500-actions button.saved{border-color:#d8b56a;color:#f4d58d;background:#302718}
 @media(max-width:600px){#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#archive500 .archive500-card>strong{padding:14px 12px 5px!important;min-height:58px}#archive500 .archive500-card>small{padding:0 12px!important;font-size:12px!important}#archive500 .archive500-card>.primary{margin:0 10px 10px!important;width:calc(100% - 20px)!important;min-height:54px!important;font-size:13px!important}#archive500 .archive500-actions{margin:0 10px 12px;gap:8px}#archive500 .archive500-actions button{font-size:12px;min-height:58px;padding:8px 4px}}
 </style>
+<style id="cineduniya-cinema-player-style">
+dialog#player.cinema-player{width:min(760px,100vw);height:min(100dvh,100dvh);max-height:100dvh;margin:auto 0 0;border:0;border-radius:18px 18px 0 0;padding:0;background:#101010;color:#f5f5f5;overflow-y:auto;box-shadow:0 -15px 55px #000b}
+dialog#player.cinema-player::backdrop{background:#000e}
+.cinema-player .playerhead{position:sticky;top:0;z-index:4;height:58px;padding:8px 14px;background:#050505;display:flex;align-items:center;justify-content:space-between}
+.cinema-player .playerhead button,.player-tools button{background:transparent;border:0;color:#eee;font-size:17px;padding:8px}
+.player-tools{display:flex;gap:12px}
+.cinema-player .screen{position:relative;aspect-ratio:16/9;min-height:190px;max-height:58vh;background:#000;display:grid;place-items:center}
+.cinema-player .screen video{width:100%;height:100%;object-fit:contain}
+.cinema-details{padding:16px 18px 22px;background:#111}
+#cinemaTitle{font-size:21px;line-height:1.3;margin:0 0 7px;font-weight:800}
+.cinema-meta{color:#aaa;font-size:14px;margin-bottom:16px}
+.cinema-actions{display:flex;gap:9px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.cinema-actions button,.cinema-actions a{white-space:nowrap;border:0;border-radius:28px;background:#292929;color:#eee;padding:13px 16px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.cinema-resources{margin-top:22px}
+.cinema-resources h3,.cinema-recommend h3{font-size:19px;margin:0 0 14px}
+.cinema-resources h3 small{font-size:12px;font-weight:400;color:#999}
+.cinema-resources label{display:block;color:#aaa;font-size:12px;margin-bottom:7px}
+.cinema-resources select{background:#1d1d1d;border:1px solid #444;border-radius:8px;color:#fff;padding:10px 14px}
+#qualityNote,.cinema-resource-note{color:#aaa;font-size:13px;line-height:1.55}
+.cinema-resource-note{background:#202020;padding:12px;border-radius:10px}
+.cinema-recommend{padding:18px;background:#0b0b0b;border-top:1px solid #333}
+.cinema-recommend p{color:#aaa;font-size:14px}
+.cinema-recommend button{background:#242424;border:1px solid #444;border-radius:9px;color:#fff;padding:10px 14px}
+.cinema-unavailable{text-align:center;max-width:480px;padding:24px;color:#eee}
+.cinema-unavailable-icon{font-size:38px;color:#e6c477}
+.cinema-unavailable p{color:#aaa;line-height:1.6}
+.cinema-error{position:absolute;bottom:10px;left:10px;right:10px;background:#311;color:#fff;padding:10px;border-radius:8px;text-align:center}
+@media(min-width:761px){dialog#player.cinema-player{margin:auto;border-radius:18px;height:auto;max-height:92vh}.cinema-player .screen{max-height:52vh}}
+</style>
+
 <style id="cineduniya-bottom-dock-style">
 :root{--dock-bg:rgba(29,31,36,.96);--dock-line:#ffffff18}
 #cineduniyaBottomDock{position:fixed;z-index:9998;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:10px 4px max(18px,env(safe-area-inset-bottom));background:linear-gradient(110deg,rgba(47,48,54,.98),rgba(22,31,39,.98),rgba(44,39,42,.98));border:1px solid #ffffff16;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 32px #0008;backdrop-filter:blur(18px)}
@@ -482,7 +512,26 @@ body{padding-bottom:112px!important}
   <aside class="admin-side"><h3>Studio Notes</h3><ul><li>Choose a video file you own or are licensed to distribute.</li><li>MP4 and WebM are recommended for browser playback.</li><li>Poster artwork is optional; title, year and language help organize your library.</li></ul><div class="admin-notice"><strong>Important:</strong> This is a local preview uploader. Files are added in this browser session only; they are not sent to a server or shared with other visitors. A secure cloud upload backend and admin authentication still need to be connected.</div></aside>
  </div>
 </dialog>
-<dialog id="player"><div class="playerhead"><strong><span class="brand">Cine<span>Duniya</span> 🎬</span> · <span id="playingTitle">Now playing</span></strong><div style="display:flex;gap:8px"><button id="playerHome" type="button">⌂ Home</button><a id="playerDownload" href="#" target="_blank" rel="noopener" download style="display:none;text-decoration:none;border:1px solid #6e5790;border-radius:999px;padding:8px 12px;color:white">⬇ Download</a><button id="closePlayer">Close ✕</button></div></div><div class="screen" id="screen"><div style="color:#aaa;padding:20px;text-align:center">Choose a playable title to start.</div></div><div class="qualitybar"><label for="qualitySelect">Video quality:</label><select id="qualitySelect"><option value="auto">Auto</option><option value="720" selected>720p HD</option><option value="360" disabled>360p — unavailable</option><option value="480" disabled>480p — unavailable</option><option value="1080" disabled>1080p — unavailable</option></select><span id="qualityNote">This demo source supports 720p.</span></div><div class="hint" id="playerHint">Playback quality depends on the official video source and your connection.</div></dialog>
+<dialog id="player" class="cinema-player">
+ <div class="playerhead"><button id="playerHome" type="button" aria-label="Back to home">‹</button><div class="player-tools"><button type="button" aria-label="TV mode" id="playerTv">▣ TV</button><button type="button" aria-label="Help" id="playerHelp">ⓘ Help</button></div><button id="closePlayer" type="button">✕</button></div>
+ <div class="screen" id="screen"><div style="color:#aaa;padding:20px;text-align:center">Choose a playable title to start.</div></div>
+ <div class="cinema-details">
+  <h2 id="cinemaTitle">Now playing</h2>
+  <div class="cinema-meta" id="cinemaMeta">Movie · CineDuniya</div>
+  <div class="cinema-actions">
+   <button type="button" id="cinemaList">＋ Add to list</button>
+   <button type="button" id="cinemaShare">↗ Share</button>
+   <a id="playerDownload" href="#" target="_blank" rel="noopener" download>⇩ Download</a>
+   <button type="button" id="cinemaInfo">ⓘ Info</button>
+  </div>
+  <section class="cinema-resources"><h3>Resources <small id="cinemaSource">CineDuniya verified source</small></h3>
+   <label for="qualitySelect">Video quality</label><select id="qualitySelect"><option value="auto">Auto</option><option value="720" selected>720p HD (if source supports)</option></select>
+   <p id="qualityNote">Playback quality depends on the supplied video file.</p>
+   <div class="cinema-resource-note" id="playerHint">CineDuniya plays authorized video files only.</div>
+  </section>
+ </div>
+ <section class="cinema-recommend"><h3>For you</h3><p>Explore more movies in the CineDuniya catalogue.</p><button type="button" id="cinemaMore">Browse movies</button></section>
+</dialog>
 <dialog id="episodesDialog" class="episode-dialog"><div class="playerhead"><strong>CineDuniya · <span id="episodesTitle">Anime episodes</span></strong><button id="closeEpisodes">Close ✕</button></div><div id="episodeSummary" class="episode-summary"></div><div id="seasonTabs" class="season-tabs"></div><div id="episodePager" class="episode-toolbar"></div><div id="episodeList" class="episode-list"><div class="episode-loading">Loading episode guide…</div></div><div class="hint">Episode data from Jikan/MyAnimeList. Episodes are not hosted here; use legal-watch options for official sources.</div></dialog><footer>© CineDuniya · Big Buck Bunny © 2008 Blender Foundation, licensed under CC BY 3.0. See https://creativecommons.org/licenses/by/3.0/ . Other videos must be public-domain, licensed or officially embeddable. Availability may vary by country.</footer>
 <script>
 const items=[
@@ -1084,19 +1133,38 @@ document.querySelector('#worldLoadAll').addEventListener('click',async()=>{if(wo
 function render(){renderTrending();renderTrading();renderIndianMovies();const countNode=document.querySelector('#availabilityCount');const livePlayableCount=items.filter(isDirectVideo).length;if(countNode)countNode.textContent=livePlayableCount+' playable-source entries · '+(items.length-livePlayableCount)+' catalog only';const q=search.value.trim().toLowerCase();const shown=items.filter(x=>(filter==='All'||x.type===filter||(filter==='Watchlist'&&saved.watchlist.includes(x.title))||(filter==='Favourites'&&saved.favourites.includes(x.title)))&&(audioLanguage==='All'||x.audioLanguage===audioLanguage)&&(x.title+' '+x.type+' '+x.year+' '+x.note).toLowerCase().includes(q));shown.sort((a,b)=>Number(!!b.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.test(b.url))-Number(!!a.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.test(a.url)));catalog.innerHTML=shown.map(x=>{const i=items.indexOf(x);const w=saved.watchlist.includes(x.title),fav=saved.favourites.includes(x.title);return '<article class="card" data-index="'+i+'"><div class="poster" data-poster="'+i+'">'+(x.poster?'<img src="'+x.poster+'" alt="'+safeTitle(x.title)+' poster" loading="lazy">':'<span>🎬<br>'+safeTitle(x.title)+'</span>')+'</div><div class="meta"><strong>'+safeTitle(x.title)+'</strong><br><small>'+x.type+' · '+x.year+'</small><br><small>Audio: '+safeTitle(x.audioLanguage||'Unknown')+'</small><div class="status">'+(isDirectVideo(x)?LANG[language].play:(x.type==='Series'&&x.episodeCount?x.episodeCount+' episodes · full source needed':'Not playable inside app yet'))+'</div></div><div class="card-actions">'+(isDirectVideo(x)?'<button class="primary" data-play="'+i+'">▶ Play in CineDuniya</button>':(x.type==='Series'&&x.episodeCount?'<button class="primary" data-play="'+i+'">▶ '+x.episodeCount+' episodes · source needed</button>':'<button class="primary" data-play="'+i+'">▶ Unavailable here</button>'))+'<button class="'+(w?'saved':'')+'" data-save="watchlist" data-i="'+i+'">'+(w?LANG[language].added:LANG[language].add)+'</button>'+(x.officialUrl?'<button data-official="'+i+'">↗ SonyLIV</button>':'')+(x.officialAltUrl?'<button data-official-alt="'+i+'">↗ Prime Video</button>':'')+(x.url?'<button data-download="'+i+'" title="Download video">⬇ Download</button>':'')+(x.type==='Anime'&&!isAnimeFilm(x.title)?'<button data-episodes="'+i+'">📺 Episodes</button>':'')+'<button class="'+(fav?'saved':'')+'" data-save="favourites" data-i="'+i+'">'+(fav?LANG[language].faved:LANG[language].fav)+'</button></div></article>';}).join('')||'<div class="empty">No titles match this audio-language filter yet. Choose All languages to see the full library.</div>';catalog.querySelectorAll('.card').forEach(card=>card.querySelector('.poster').onclick=()=>play(items[+card.dataset.index]));catalog.querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();play(items[+b.dataset.play]);});catalog.querySelectorAll('[data-episodes]').forEach(b=>b.onclick=e=>{e.stopPropagation();openEpisodes(items[+b.dataset.episodes]);});catalog.querySelectorAll('[data-save]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleSaved(b.dataset.save,+b.dataset.i);});catalog.querySelectorAll('[data-official]').forEach(b=>b.onclick=e=>{e.stopPropagation();const item=items[+b.dataset.official];if(item&&item.officialUrl)window.open(item.officialUrl,'_blank','noopener,noreferrer');});catalog.querySelectorAll('[data-official-alt]').forEach(b=>b.onclick=e=>{e.stopPropagation();const item=items[+b.dataset.officialAlt];if(item&&item.officialAltUrl)window.open(item.officialAltUrl,'_blank','noopener,noreferrer');});catalog.querySelectorAll('[data-download]').forEach(b=>b.onclick=e=>{e.stopPropagation();const item=items[+b.dataset.download];if(item&&item.url){const a=document.createElement('a');a.href=item.url;a.download=(item.title.replace(/[^a-z0-9-_ ]/gi,'')||'video')+'.mp4';a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();}});catalog.querySelectorAll('.poster[data-poster]').forEach(box=>{const item=items[Number(box.dataset.poster)];const showFallback=()=>{if(!box.isConnected)return;box.replaceChildren();box.style.background='linear-gradient(145deg,#21133b,#49235b 48%,#17172c)';const art=document.createElement('div');art.style.cssText='width:100%;height:100%;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 10px;background:radial-gradient(ellipse at 50% 35%,#a05bdb66,transparent 58%)';const mark=document.createElement('div');mark.textContent='🎬';mark.style.fontSize='36px';const title=document.createElement('strong');title.textContent=item.title;title.style.cssText='font-size:17px;line-height:1.2;text-shadow:0 2px 8px #000;text-align:center;overflow-wrap:anywhere';const foot=document.createElement('small');foot.textContent='CINEDUNIYA  ·  '+item.year;foot.style.cssText='font-size:9px;letter-spacing:2px;color:#e2c8ff';art.append(mark,title,foot);box.append(art);};showFallback();findPoster(item).then(src=>{if(!src||!box.isConnected)return;const img=new Image();img.alt=item.title+' poster';img.onload=()=>{if(box.isConnected)box.replaceChildren(img);};img.onerror=()=>{};img.src=src;}).catch(()=>{});});}
 function isDirectVideo(x){return !!(x&&x.url&&/\.(mp4|webm|ogg|ogv|mov)(\?|$)/i.test(x.url));}
 function play(x){
- document.querySelector('#playingTitle').textContent=x.title;
- const dl=document.querySelector('#playerDownload');dl.style.display=isDirectVideo(x)?'inline-flex':'none';dl.href=isDirectVideo(x)?x.url:'#';dl.download=(x.title.replace(/[^a-z0-9-_ ]/gi,'')||'video')+'.mp4';
- const screen=document.querySelector('#screen');screen.innerHTML='';activeVideo=null;document.querySelector('#qualitySelect').value='720';
- document.querySelector('#qualityNote').textContent=isDirectVideo(x)?'Quality depends on the supplied video file.':'No direct video file is available.';
+ const player=document.querySelector('#player');
+ const title=x.title||'Now playing';
+ document.querySelector('#playingTitle').textContent=title;
+ document.querySelector('#cinemaTitle').textContent=title;
+ const details=[x.type||'Movie',x.year||'Year unknown',x.audioLanguage||x.language||'Audio unknown'].filter(Boolean);
+ document.querySelector('#cinemaMeta').textContent=details.join('  |  ');
+ document.querySelector('#cinemaSource').textContent=x.note||'CineDuniya catalogue';
+ const dl=document.querySelector('#playerDownload');
+ dl.style.display=isDirectVideo(x)?'inline-flex':'none';
+ dl.href=isDirectVideo(x)?x.url:'#';
+ dl.download=(title.replace(/[^a-z0-9-_ ]/gi,'')||'video')+'.mp4';
+ const screen=document.querySelector('#screen');screen.innerHTML='';activeVideo=null;
+ document.querySelector('#qualitySelect').value='auto';
+ document.querySelector('#qualityNote').textContent=isDirectVideo(x)?'Available quality depends on the original video source.':'No playable video source is attached to this title.';
  if(isDirectVideo(x)){
-  const v=document.createElement('video');v.src=x.url;v.controls=true;v.playsInline=true;v.preload='metadata';v.style.cssText='width:100%;height:100%;max-height:75vh;background:#000;object-fit:contain';screen.append(v);activeVideo=v;
+  const v=document.createElement('video');v.src=x.url;v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('controlsList','nodownload');v.style.cssText='width:100%;height:100%;max-height:58vh;background:#000;object-fit:contain';screen.append(v);activeVideo=v;
+  v.addEventListener('error',()=>{const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='Video source unavailable. Please try again later.';screen.append(msg);},{once:true});
   const logo=document.createElement('div');logo.className='player-logo';logo.innerHTML='Cine<span>Duniya</span> 🎬';screen.append(logo);
-  v.addEventListener('error',()=>{const msg=document.createElement('div');msg.style.cssText='padding:24px;text-align:center;color:#fff';msg.textContent='This direct video file could not be loaded. The source may be unavailable or block playback.';screen.append(msg);},{once:true});
+  v.play().catch(()=>{});
  }else{
-  screen.innerHTML='<div style="padding:28px;text-align:center;color:#ddd;max-width:680px;margin:auto"><div style="font-size:48px;margin-bottom:12px">🎬</div><h2>Direct movie file not available</h2><p style="color:#aaa;line-height:1.6">CineDuniya ab sirf direct MP4/WebM video files ko apne built-in player mein chalata hai. YouTube aur embedded external players use nahi honge. Is title ka authorized direct video source abhi available nahi hai.</p><div style="margin-top:16px;color:#ffbd70;font-weight:700">CineDuniya · Direct in-app player</div></div>';
+  screen.innerHTML='<div class="cinema-unavailable"><div class="cinema-unavailable-icon">▶</div><h2>Video not available yet</h2><p>Is movie ka authorized playable video source abhi CineDuniya mein add nahi hua. Jab valid source available hoga, yahin built-in player mein chalega.</p></div>';
  }
- document.querySelector('#playerHint').textContent='CineDuniya plays direct authorized video files only. Playback and download depend on source availability.';
- document.querySelector('#player').showModal();
+ const listKey='cineduniya-player-list';let saved=[];try{saved=JSON.parse(localStorage.getItem(listKey)||'[]')}catch(e){}
+ const listBtn=document.querySelector('#cinemaList');listBtn.textContent=saved.includes(x.title)?'✓ Added to list':'＋ Add to list';
+ listBtn.onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem(listKey)||'[]')}catch(e){}const at=arr.indexOf(x.title);if(at>=0){arr.splice(at,1);listBtn.textContent='＋ Add to list'}else{arr.push(x.title);listBtn.textContent='✓ Added to list'}localStorage.setItem(listKey,JSON.stringify(arr));};
+ document.querySelector('#cinemaShare').onclick=async()=>{const payload={title:x.title,text:'Watch '+x.title+' on CineDuniya',url:location.href};try{if(navigator.share)await navigator.share(payload);else if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(location.href);}catch(e){}};
+ document.querySelector('#cinemaInfo').onclick=()=>{document.querySelector('#playerHint').textContent=x.note||'Movie details: '+details.join(' · ');};
+ document.querySelector('#playerHelp').onclick=()=>{document.querySelector('#playerHint').textContent='If playback does not start, the movie source may be unavailable or unsupported. CineDuniya only plays authorized direct video sources.';};
+ document.querySelector('#playerTv').onclick=()=>{document.querySelector('#playerHint').textContent='TV casting depends on your browser and device casting support.';};
+ document.querySelector('#cinemaMore').onclick=()=>{player.close();document.querySelector('#catalog')?.scrollIntoView({behavior:'smooth'});};
+ document.querySelector('#playerHint').textContent=isDirectVideo(x)?'Tap Play on the video controls. Streaming quality depends on the source and your internet connection.':(x.note||'This title does not have a playable source yet.');
+ player.showModal();
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===filter));document.querySelector('#heading').textContent=filter==='All'?LANG[language].heading:filter==='Watchlist'?LANG[language].nav[3]:filter==='Favourites'?LANG[language].nav[4]:filter==='Movie'?'Movies':filter==='Anime'?'Anime':filter;render();if(filter==='Movie'||filter==='Anime'||filter==='Watchlist'||filter==='Favourites')document.querySelector('#catalog').scrollIntoView({behavior:'smooth',block:'start'});}));
 document.querySelector('#qualitySelect').addEventListener('change',e=>{if(!activeVideo)return;const t=activeVideo.currentTime;activeVideo.currentTime=t;document.querySelector('#qualityNote').textContent=e.target.value==='auto'?'Auto quality (source default).':'720p HD source selected.';});document.querySelector('#audioLanguage').addEventListener('change',e=>{audioLanguage=e.target.value;render();});search.addEventListener('input',render);document.querySelector('#playerHome').onclick=()=>{const p=document.querySelector('#player');if(p.open)p.close();document.querySelector('#screen').innerHTML='';activeVideo=null;filter='All';audioLanguage='All';search.value='';document.querySelector('#audioLanguage').value='All';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='All'));document.querySelector('#heading').textContent=LANG[language].heading;render();window.scrollTo({top:0,behavior:'smooth'});};document.querySelector('#closePlayer').onclick=()=>{document.querySelector('#player').close();document.querySelector('#screen').innerHTML='';};document.querySelector('#resetFilters').onclick=()=>{filter='All';audioLanguage='All';search.value='';document.querySelector('#audioLanguage').value='All';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='All'));document.querySelector('#heading').textContent=LANG[language].heading;render();};

@@ -266,8 +266,7 @@ footer{border-top:1px solid #302819;color:#918a7b;padding:28px clamp(16px,4vw,54
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* GOLD ADMIN STUDIO */
-.admin-launch{background:linear-gradient(120deg,#f6df9d,#b78332)!important;color:#171006!important;border:1px solid #f6df9d!important;border-radius:10px!important;font-weight:950!important;box-shadow:0 5px 24px #d8b56a25}
+/* Removed standalone Admin Studio button styling. */
 #adminStudio{width:min(980px,96vw);max-height:92vh;overflow:auto;background:#0b0a08;color:#f8f0dc;border:1px solid #d8b56a;border-radius:22px;padding:0;box-shadow:0 30px 100px #000e}
 #adminStudio::backdrop{background:#000d;backdrop-filter:blur(8px)}
 .admin-head{padding:25px clamp(18px,4vw,36px);background:radial-gradient(ellipse at 85% 0,#a77b302c,transparent 55%),linear-gradient(110deg,#1b160c,#0b0a08);border-bottom:1px solid #d8b56a55;display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -1142,11 +1141,9 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline support unavailable',err)));
 }
 
-/* Gold Admin Studio — local preview uploader */
+/* Admin Studio top button removed — use the bottom Admin Panel navigation instead. */
 (()=>{
- const launch=document.createElement('button');launch.type='button';launch.className='admin-launch';launch.id='adminLaunch';launch.textContent='✦ ADMIN STUDIO';launch.setAttribute('aria-label','Open movie upload studio');
- const actions=document.querySelector('.top-actions');if(actions)actions.insertBefore(launch,document.querySelector('#languageSelect'));
- const dlg=document.querySelector('#adminStudio');launch.addEventListener('click',()=>dlg.showModal());
+ const dlg=document.querySelector('#adminStudio');
  document.querySelector('#adminClose').addEventListener('click',()=>dlg.close());
  document.querySelector('#adminUploadForm').addEventListener('submit',e=>{
   e.preventDefault();

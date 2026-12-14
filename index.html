@@ -355,13 +355,21 @@ main{padding:0 0 48px}
  #archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
-#archive500 .archive500-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
-#archive500 .archive500-actions button{font-size:12px;min-width:0;padding:9px 4px;border-radius:8px}
-#archive500 .archive500-actions .share-btn{background:#303943;color:#fff;border:1px solid #56616c}
-#archive500 .archive500-actions .download-btn{background:#0c9b68;color:#fff;border:1px solid #18bd85}
-#archive500 .archive500-actions .fav-btn{background:#352536;color:#ffb6d0;border:1px solid #65415a}
-#archive500 .archive500-poster{image-rendering:auto;object-fit:contain!important;background:#090a0d!important}
-@media(max-width:600px){#archive500 .archive500-actions button{font-size:11px;padding:10px 2px}}
+/* Screenshot-matched movie cards: large poster, clear details, gold play CTA and compact action tiles */
+#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+#archive500 .archive500-card{background:#141414!important;border:1px solid #39352b!important;border-radius:17px!important;padding:0!important;gap:0!important;overflow:hidden;min-height:100%}
+#archive500 .archive500-poster{width:100%!important;aspect-ratio:2/3!important;object-fit:cover!important;display:block;border:0!important;border-radius:0!important;background:#080808!important}
+#archive500 .archive500-card>strong{display:block;padding:17px 16px 5px!important;font-size:clamp(16px,2vw,21px)!important;line-height:1.3!important;min-height:64px}
+#archive500 .archive500-card>small{display:block;padding:0 16px!important;font-size:14px!important;line-height:1.7!important;color:#c5c0b5!important}
+#archive500 .archive500-card>small:nth-of-type(2){color:#e1c274!important;margin-bottom:14px}
+#archive500 .archive500-card>.primary{margin:0 14px 12px!important;width:calc(100% - 28px)!important;min-height:58px!important;border-radius:15px!important;background:linear-gradient(110deg,#f5d98e,#bd8735)!important;color:#171109!important;font-size:clamp(13px,1.8vw,17px)!important;font-weight:900!important;white-space:normal}
+#archive500 .archive500-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 14px 14px}
+#archive500 .archive500-actions button{font-size:clamp(12px,1.5vw,16px);min-width:0;min-height:58px;padding:10px 6px;border-radius:15px;background:#171612;color:#e8d9b5;border:1px solid #51452d;white-space:normal}
+#archive500 .archive500-actions .mylist-btn{background:#171612;color:#e8d9b5;border:1px solid #51452d}
+#archive500 .archive500-actions .download-btn{background:#171612;color:#e8d9b5;border:1px solid #51452d}
+#archive500 .archive500-actions .fav-btn{background:#171612;color:#e8d9b5;border:1px solid #51452d}
+#archive500 .archive500-actions button.saved{border-color:#d8b56a;color:#f4d58d;background:#302718}
+@media(max-width:600px){#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#archive500 .archive500-card>strong{padding:14px 12px 5px!important;min-height:58px}#archive500 .archive500-card>small{padding:0 12px!important;font-size:12px!important}#archive500 .archive500-card>.primary{margin:0 10px 10px!important;width:calc(100% - 20px)!important;min-height:54px!important;font-size:13px!important}#archive500 .archive500-actions{margin:0 10px 12px;gap:8px}#archive500 .archive500-actions button{font-size:12px;min-height:58px;padding:8px 4px}}
 </style></head>
 <body>
 <header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button" hidden>Install</button></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
@@ -1309,23 +1317,27 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
    poster.style.cssText='width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px;background:#101018;border:1px solid #ffffff18';
    poster.onerror=()=>{const fallback=make('div','archive500-poster-fallback','🎞️');fallback.style.cssText='width:100%;aspect-ratio:2/3;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#292014,#101018);color:#d8b56a;font-size:38px';poster.replaceWith(fallback);};
    const title=make('strong','',m.title||'Untitled movie');title.style.cssText='font-size:14px;line-height:1.35;color:#fff';
-   const meta=make('small','',(m.year||'Year unknown')+' · Public Domain marked');
+   const meta=make('small','',(m.year||'Year unknown')+' · Movie');
    meta.style.color='#b9a9ce';
-   const lic=make('small','','Internet Archive · MP4 catalogue');
-   lic.style.color='#8e879f';
+   const lic=make('small','', 'Audio: '+(m.language||'Unknown'));
+   lic.style.color='#e1c274';
    const btn=make('button','primary','▶ Play in CineDuniya');
    btn.type='button';btn.style.cssText='margin-top:auto;width:100%';
    btn.addEventListener('click',()=>playArchiveMovie(m,btn));
    const actions=make('div','archive500-actions');
-   const download=make('button','download-btn','⬇ Download');download.type='button';
+   const listBtn=make('button','mylist-btn','＋ My List');listBtn.type='button';
+   const listKey='cineduniya-archive-my-list';let myList=[];try{myList=JSON.parse(localStorage.getItem(listKey)||'[]');}catch(e){}
+   listBtn.textContent=myList.includes(m.identifier)?'✓ In My List':'＋ My List';
+   if(myList.includes(m.identifier))listBtn.classList.add('saved');
+   listBtn.addEventListener('click',()=>{let saved=[];try{saved=JSON.parse(localStorage.getItem(listKey)||'[]');}catch(e){}const at=saved.indexOf(m.identifier);if(at>=0){saved.splice(at,1);listBtn.textContent='＋ My List';listBtn.classList.remove('saved');}else{saved.push(m.identifier);listBtn.textContent='✓ In My List';listBtn.classList.add('saved');}localStorage.setItem(listKey,JSON.stringify(saved));setStatus(at>=0?'Removed from My List.':'Added to My List.');});
+   const download=make('button','download-btn','↓ Download');download.type='button';
    download.addEventListener('click',()=>downloadArchiveMovie(m,download));
-   const share=make('button','share-btn','↗ Share');share.type='button';
-   share.addEventListener('click',async()=>{const url='https://archive.org/details/'+encodeURIComponent(m.identifier);const payload={title:m.title,text:'Watch '+m.title+' on CineDuniya',url};try{if(navigator.share)await navigator.share(payload);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);setStatus('Movie link copied. You can share it now.');}else setStatus('Sharing is not supported on this browser.');}catch(e){if(e.name!=='AbortError')setStatus('Could not share this movie link.');}});
-   const fav=make('button','fav-btn','♡ Favorite');fav.type='button';
+   const fav=make('button','fav-btn','♡ Favourite');fav.type='button';
    const favKey='cineduniya-archive-favorites';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(favKey)||'[]');}catch(e){}
-   const isFav=favorites.includes(m.identifier);fav.textContent=isFav?'♥ Saved':'♡ Favorite';
-   fav.addEventListener('click',()=>{let list=[];try{list=JSON.parse(localStorage.getItem(favKey)||'[]');}catch(e){}const at=list.indexOf(m.identifier);if(at>=0){list.splice(at,1);fav.textContent='♡ Favorite';}else{list.push(m.identifier);fav.textContent='♥ Saved';}localStorage.setItem(favKey,JSON.stringify(list));setStatus(at>=0?'Removed from Favorites.':'Added to Favorites.');});
-   actions.append(download,share,fav);
+   const isFav=favorites.includes(m.identifier);fav.textContent=isFav?'♥ Saved':'♡ Favourite';
+   if(isFav)fav.classList.add('saved');
+   fav.addEventListener('click',()=>{let list=[];try{list=JSON.parse(localStorage.getItem(favKey)||'[]');}catch(e){}const at=list.indexOf(m.identifier);if(at>=0){list.splice(at,1);fav.textContent='♡ Favourite';fav.classList.remove('saved');}else{list.push(m.identifier);fav.textContent='♥ Saved';fav.classList.add('saved');}localStorage.setItem(favKey,JSON.stringify(list));setStatus(at>=0?'Removed from Favorites.':'Added to Favorites.');});
+   actions.append(listBtn,download,fav);
    card.append(poster,title,meta,lic,btn,actions);grid.append(card);
   });
   pageLabel.textContent='Page '+(page+1)+' of '+pages+' · '+filtered.length+' movies';

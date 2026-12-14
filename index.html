@@ -1232,7 +1232,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 <script id="CINEDUNIYA_SAFE_CATALOG_FILTER">
 /* Hide sexual/adult-title listings while preserving all other catalogue entries. */
 (function(){
-  const blocked = /\b(porn|pornography|xxx|hentai|erotic|sex)\b/i;
+  const blocked = /\b(porn(?:ography)?|xxx|hentai|erotic(?:a)?|sex(?:y|ual)?|adult|nud(?:e|ity)|strip(?:tease)?|hardcore|softcore|fetish|bdsm|explicit|uncensored|nsfw|onlyfans|camgirl|escort|prostitut(?:e|ion)|18\+)\b/i;
   function clean(){
     document.querySelectorAll('article.movie-card, article.trend-card, .movie-card, .trend-card').forEach(card=>{
       const title = card.querySelector('h1,h2,h3,h4,[data-title]')?.textContent || card.textContent || '';
@@ -1381,7 +1381,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function isAdultTitle(m){
   const metadata=[m.title,m.subject,m.description,m.creator,m.collection,m.mediatype].filter(Boolean).map(x=>Array.isArray(x)?x.join(' '):String(x)).join(' ').toLowerCase();
-  return /\b(porn(?:ography)?|xxx|hentai|x[- ]?rated|erotica|erotic|adult(?:\s+(?:film|movie|video|entertainment|content))?|sex(?:ual)?(?:\s+(?:film|movie|video|content|scene|education|work))?|hardcore|softcore|nud(?:e|ity)|striptease|fetish|bdsm|explicit|uncensored|18\+|nsfw|onlyfans|camgirl|escort|prostitut(?:e|ion))\b/i.test(metadata);
+  return /\b(porn(?:ography)?|xxx|hentai|x[- ]?rated|erotica|erotic|adult|sex(?:y|ual)?|hardcore|softcore|nud(?:e|ity)|strip(?:tease)?|fetish|bdsm|explicit|uncensored|18\+|nsfw|onlyfans|camgirl|escort|prostitut(?:e|ion))\b/i.test(metadata);
  }
  function visibleMovies(){
   const q=(searchBox.value||'').trim().toLowerCase();

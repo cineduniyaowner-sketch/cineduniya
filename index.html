@@ -1227,6 +1227,11 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach(m=>{
    const card=make('article','archive500-card');
    card.style.cssText='background:#191827;border:1px solid #3d3450;border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:8px;min-height:150px';
+   const poster=make('img','archive500-poster');
+   poster.alt=(m.title||'Movie')+' poster';poster.loading='lazy';poster.decoding='async';
+   poster.src='https://archive.org/services/img/'+encodeURIComponent(m.identifier);
+   poster.style.cssText='width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px;background:#101018;border:1px solid #ffffff18';
+   poster.onerror=()=>{const fallback=make('div','archive500-poster-fallback','🎞️');fallback.style.cssText='width:100%;aspect-ratio:2/3;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#292014,#101018);color:#d8b56a;font-size:38px';poster.replaceWith(fallback);};
    const title=make('strong','',m.title||'Untitled movie');title.style.cssText='font-size:14px;line-height:1.35;color:#fff';
    const meta=make('small','',(m.year||'Year unknown')+' · Public Domain marked');
    meta.style.color='#b9a9ce';
@@ -1235,7 +1240,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
    const btn=make('button','primary','▶ Play in CineDuniya');
    btn.type='button';btn.style.cssText='margin-top:auto;width:100%';
    btn.addEventListener('click',()=>playArchiveMovie(m,btn));
-   card.append(title,meta,lic,btn);grid.append(card);
+   card.append(poster,title,meta,lic,btn);grid.append(card);
   });
   pageLabel.textContent='Page '+(page+1)+' of '+pages+' · '+filtered.length+' movies';
   prev.disabled=page<=0;next.disabled=page>=pages-1;

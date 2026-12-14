@@ -354,6 +354,14 @@ main{padding:0 0 48px}
  .trend-card{flex-basis:clamp(145px,36vw,180px)}
  #archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+#archive500 .archive500-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+#archive500 .archive500-actions button{font-size:12px;min-width:0;padding:9px 4px;border-radius:8px}
+#archive500 .archive500-actions .share-btn{background:#303943;color:#fff;border:1px solid #56616c}
+#archive500 .archive500-actions .download-btn{background:#0c9b68;color:#fff;border:1px solid #18bd85}
+#archive500 .archive500-actions .fav-btn{background:#352536;color:#ffb6d0;border:1px solid #65415a}
+#archive500 .archive500-poster{image-rendering:auto;object-fit:contain!important;background:#090a0d!important}
+@media(max-width:600px){#archive500 .archive500-actions button{font-size:11px;padding:10px 2px}}
 </style></head>
 <body>
 <header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button" hidden>Install</button></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
@@ -1308,7 +1316,17 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
    const btn=make('button','primary','▶ Play in CineDuniya');
    btn.type='button';btn.style.cssText='margin-top:auto;width:100%';
    btn.addEventListener('click',()=>playArchiveMovie(m,btn));
-   card.append(poster,title,meta,lic,btn);grid.append(card);
+   const actions=make('div','archive500-actions');
+   const download=make('button','download-btn','⬇ Download');download.type='button';
+   download.addEventListener('click',()=>downloadArchiveMovie(m,download));
+   const share=make('button','share-btn','↗ Share');share.type='button';
+   share.addEventListener('click',async()=>{const url='https://archive.org/details/'+encodeURIComponent(m.identifier);const payload={title:m.title,text:'Watch '+m.title+' on CineDuniya',url};try{if(navigator.share)await navigator.share(payload);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);setStatus('Movie link copied. You can share it now.');}else setStatus('Sharing is not supported on this browser.');}catch(e){if(e.name!=='AbortError')setStatus('Could not share this movie link.');}});
+   const fav=make('button','fav-btn','♡ Favorite');fav.type='button';
+   const favKey='cineduniya-archive-favorites';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(favKey)||'[]');}catch(e){}
+   const isFav=favorites.includes(m.identifier);fav.textContent=isFav?'♥ Saved':'♡ Favorite';
+   fav.addEventListener('click',()=>{let list=[];try{list=JSON.parse(localStorage.getItem(favKey)||'[]');}catch(e){}const at=list.indexOf(m.identifier);if(at>=0){list.splice(at,1);fav.textContent='♡ Favorite';}else{list.push(m.identifier);fav.textContent='♥ Saved';}localStorage.setItem(favKey,JSON.stringify(list));setStatus(at>=0?'Removed from Favorites.':'Added to Favorites.');});
+   actions.append(download,share,fav);
+   card.append(poster,title,meta,lic,btn,actions);grid.append(card);
   });
   pageLabel.textContent='Page '+(page+1)+' of '+pages+' · '+filtered.length+' movies';
   prev.disabled=page<=0;next.disabled=page>=pages-1;
@@ -1328,6 +1346,23 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
    if(movies.length<500)setStatus('Found '+movies.length+' eligible public-domain entries in this search. Some archive records may be removed or unavailable.');
   }catch(err){setStatus('Could not load the legal catalogue right now. Please press Load 500 Movies again.');}
   finally{busy=false;reload.disabled=false;}
+ }
+ async function downloadArchiveMovie(m,button){
+  if(button.disabled)return;const old=button.textContent;button.disabled=true;button.textContent='Checking…';
+  try{
+   const res=await fetch('https://archive.org/metadata/'+encodeURIComponent(m.identifier),{headers:{'Accept':'application/json'}});
+   if(!res.ok)throw new Error('Metadata unavailable');
+   const meta=await res.json(),license=(meta.metadata&&meta.metadata.licenseurl)||m.licenseurl||'';
+   if(!/publicdomain/i.test(license))throw new Error('Public-domain licence could not be confirmed');
+   const files=(meta.files||[]).filter(f=>f.name&&/\.mp4$/i.test(f.name)&&f.source!=='metadata');
+   if(!files.length)throw new Error('No direct MP4 file is available');
+   const scored=files.map(f=>({f,h:Number(f.height)||0,size:Number(f.size)||0})).sort((a,b)=>b.h-a.h||b.size-a.size);
+   const chosen=scored[0].f;
+   const url='https://archive.org/download/'+encodeURIComponent(m.identifier)+'/'+encodeURIComponent(chosen.name).replace(/%2F/gi,'/');
+   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.download=chosen.name;a.click();
+   setStatus('Opening the verified MP4 download for '+m.title+'.');
+  }catch(err){setStatus(m.title+': '+(err.message||'Download unavailable')+'.');}
+  finally{button.disabled=false;button.textContent=old;}
  }
  async function playArchiveMovie(m,button){
   if(button.disabled)return;

@@ -326,6 +326,22 @@ footer{border-top:1px solid #302819;color:#918a7b;padding:28px clamp(16px,4vw,54
 <section class="trending-section" id="worldCinema"><div class="sectionhead"><h2>🌍 World Cinema Explorer</h2><span class="chip">Films from around the world</span></div><p style="color:#aeb5c5;margin:6px 0 14px">Browse worldwide movie titles, release years and available poster artwork. These are discovery listings, not guaranteed streaming sources.</p><div class="filters" style="margin:10px 0"><select id="worldCountry" style="background:#171629;color:white;border:1px solid #39334d;border-radius:999px;padding:10px 14px"><option value="">All countries</option><option value="Q668">India</option><option value="Q843">Pakistan</option><option value="Q30">United States</option><option value="Q145">United Kingdom</option><option value="Q142">France</option><option value="Q183">Germany</option><option value="Q17">Japan</option><option value="Q148">China</option><option value="Q884">South Korea</option><option value="Q159">Russia</option><option value="Q408">Australia</option><option value="Q16">Canada</option><option value="Q29">Spain</option><option value="Q38">Italy</option><option value="Q155">Brazil</option><option value="Q96">Mexico</option><option value="Q794">Iran</option><option value="Q43">Turkey</option><option value="Q252">Indonesia</option><option value="Q869">Thailand</option><option value="Q881">Vietnam</option></select><label style="color:#ddd">From <select id="worldYearFrom" style="background:#171629;color:white;border:1px solid #39334d;border-radius:999px;padding:10px"><option value="1888" selected>1888</option><option value="2000" selected>2000</option><option value="2001" >2001</option><option value="2002" >2002</option><option value="2003" >2003</option><option value="2004" >2004</option><option value="2005" >2005</option><option value="2006" >2006</option><option value="2007" >2007</option><option value="2008" >2008</option><option value="2009" >2009</option><option value="2010" >2010</option><option value="2011" >2011</option><option value="2012" >2012</option><option value="2013" >2013</option><option value="2014" >2014</option><option value="2015" >2015</option><option value="2016" >2016</option><option value="2017" >2017</option><option value="2018" >2018</option><option value="2019" >2019</option><option value="2020" >2020</option><option value="2021" >2021</option><option value="2022" >2022</option><option value="2023" >2023</option><option value="2024" >2024</option><option value="2025" >2025</option><option value="2026" >2026</option></select></label><label style="color:#ddd">To <select id="worldYearTo" style="background:#171629;color:white;border:1px solid #39334d;border-radius:999px;padding:10px"><option value="2000" >2000</option><option value="2001" >2001</option><option value="2002" >2002</option><option value="2003" >2003</option><option value="2004" >2004</option><option value="2005" >2005</option><option value="2006" >2006</option><option value="2007" >2007</option><option value="2008" >2008</option><option value="2009" >2009</option><option value="2010" >2010</option><option value="2011" >2011</option><option value="2012" >2012</option><option value="2013" >2013</option><option value="2014" >2014</option><option value="2015" >2015</option><option value="2016" >2016</option><option value="2017" >2017</option><option value="2018" >2018</option><option value="2019" >2019</option><option value="2020" >2020</option><option value="2021" >2021</option><option value="2022" >2022</option><option value="2023" >2023</option><option value="2024" >2024</option><option value="2025" >2025</option><option value="2026" selected>2026</option></select></label><button id="worldLoad" class="primary" type="button">Explore movies</button><button id="worldLoadAll" type="button">Load up to 20,000 movies</button></div><div id="worldStatus" style="color:#aeb5c5;padding:8px 0">Loading world cinema…</div><div id="worldGrid" class="grid"></div></section>
 <div class="sectionhead"><h2 id="heading">Featured library</h2><span class="chip" id="availabilityCount">Checking playable titles…</span></div>
 <div class="filters"><button class="active" data-filter="All">All</button><button data-filter="Movie">Movies</button><button data-filter="Anime">Anime</button><label for="audioLanguage" style="align-self:center;color:#c9bfd9;font-size:13px">Audio language:</label><select id="audioLanguage" aria-label="Filter by audio language" style="background:#171629;border:1px solid #39334d;border-radius:999px;color:white;padding:9px 12px"><option value="All">All languages</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Urdu">Urdu</option><option value="Japanese">Japanese</option><option value="Arabic">Arabic</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Korean">Korean</option><option value="Chinese">Chinese</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Italian">Italian</option><option value="Turkish">Turkish</option><option value="Persian">Persian</option><option value="Indonesian">Indonesian</option><option value="Thai">Thai</option><option value="Portuguese">Portuguese</option><option value="Russian">Russian</option><option value="Silent">Silent films</option></select><button id="resetFilters" type="button">Show all titles</button></div>
+
+<section id="archive500" class="trending-section" style="margin:26px 0;padding:20px;background:#11111f;border:1px solid #403450;border-radius:18px">
+ <div class="sectionhead"><h2>🎞️ 500 Legal Movies — Play in CineDuniya</h2><span class="chip">Public-domain archive</span></div>
+ <p style="color:#b8b5c7;margin:8px 0 14px;line-height:1.6">500 classic feature films marked Public Domain in the Internet Archive catalogue. Press Play to check the licence and MP4 file, then watch in CineDuniya's built-in player. Video quality depends on the original archive file.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+  <input id="archive500Search" type="search" placeholder="Search these 500 movies..." aria-label="Search legal movies" style="flex:1;min-width:190px;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white">
+  <button id="archive500Reload" type="button" class="primary">Load 500 Movies</button>
+ </div>
+ <p id="archive500Status" role="status" style="color:#c8b8dc;margin:8px 0">Loading legal movie catalogue…</p>
+ <div id="archive500Grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px"></div>
+ <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px">
+  <button id="archive500Prev" type="button" disabled>← Previous</button><span id="archive500Page" style="color:#c9c2d8">Page 1</span><button id="archive500Next" type="button" disabled>Next →</button>
+ </div>
+ <small style="display:block;color:#89839a;margin-top:14px;line-height:1.5">Rights note: entries are filtered by the Public Domain licence field supplied in Internet Archive metadata. Rights can vary by country; CineDuniya checks the item metadata again before playback. No external watch-page redirect is used.</small>
+</section>
+
 <section id="catalog" class="grid" aria-live="polite"></section>
 
 
@@ -1180,5 +1196,99 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',clean);
  else clean();
+})();
+</script>
+
+<script id="cineduniya-legal-500-loader">
+(function(){
+ const root=document.getElementById('archive500');
+ if(!root) return;
+ const searchBox=document.getElementById('archive500Search');
+ const status=document.getElementById('archive500Status');
+ const grid=document.getElementById('archive500Grid');
+ const pageLabel=document.getElementById('archive500Page');
+ const prev=document.getElementById('archive500Prev');
+ const next=document.getElementById('archive500Next');
+ const reload=document.getElementById('archive500Reload');
+ let movies=[], page=0, busy=false;
+ const PAGE_SIZE=25;
+ const QUERY='collection:feature_films AND mediatype:movies AND licenseurl:*publicdomain* AND format:"MPEG4"';
+ function setStatus(t){status.textContent=t;}
+ function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+ function visibleMovies(){
+  const q=(searchBox.value||'').trim().toLowerCase();
+  return movies.filter(m=>(m.title+' '+(m.year||'')+' '+(m.creator||'')+' '+(m.language||'')).toLowerCase().includes(q));
+ }
+ function draw(){
+  const filtered=visibleMovies();
+  const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+  page=Math.min(page,pages-1);
+  grid.replaceChildren();
+  filtered.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach(m=>{
+   const card=make('article','archive500-card');
+   card.style.cssText='background:#191827;border:1px solid #3d3450;border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:8px;min-height:150px';
+   const title=make('strong','',m.title||'Untitled movie');title.style.cssText='font-size:14px;line-height:1.35;color:#fff';
+   const meta=make('small','',(m.year||'Year unknown')+' · Public Domain marked');
+   meta.style.color='#b9a9ce';
+   const lic=make('small','','Internet Archive · MP4 catalogue');
+   lic.style.color='#8e879f';
+   const btn=make('button','primary','▶ Play in CineDuniya');
+   btn.type='button';btn.style.cssText='margin-top:auto;width:100%';
+   btn.addEventListener('click',()=>playArchiveMovie(m,btn));
+   card.append(title,meta,lic,btn);grid.append(card);
+  });
+  pageLabel.textContent='Page '+(page+1)+' of '+pages+' · '+filtered.length+' movies';
+  prev.disabled=page<=0;next.disabled=page>=pages-1;
+  setStatus(movies.length+' legal movie titles loaded. Select Play to verify the direct MP4 and open it inside CineDuniya.');
+ }
+ async function load(){
+  if(busy)return;busy=true;reload.disabled=true;setStatus('Loading 500 public-domain feature films…');
+  try{
+   const params=new URLSearchParams({q:QUERY,rows:'500',output:'json'});
+   ['identifier','title','year','licenseurl','creator','language'].forEach(f=>params.append('fl[]',f));
+   params.append('sort[]','downloads desc');
+   const res=await fetch('https://archive.org/advancedsearch.php?'+params.toString(),{headers:{'Accept':'application/json'}});
+   if(!res.ok)throw new Error('Archive search returned '+res.status);
+   const data=await res.json();
+   movies=(data.response&&data.response.docs||[]).filter(x=>x.identifier&&x.title&&/publicdomain/i.test(x.licenseurl||'')).slice(0,500);
+   page=0;draw();
+   if(movies.length<500)setStatus('Found '+movies.length+' eligible public-domain entries in this search. Some archive records may be removed or unavailable.');
+  }catch(err){setStatus('Could not load the legal catalogue right now. Please press Load 500 Movies again.');}
+  finally{busy=false;reload.disabled=false;}
+ }
+ async function playArchiveMovie(m,button){
+  if(button.disabled)return;
+  const old=button.textContent;button.disabled=true;button.textContent='Checking licence & video…';
+  try{
+   const res=await fetch('https://archive.org/metadata/'+encodeURIComponent(m.identifier),{headers:{'Accept':'application/json'}});
+   if(!res.ok)throw new Error('Metadata unavailable');
+   const meta=await res.json();
+   const license=(meta.metadata&&meta.metadata.licenseurl)||m.licenseurl||'';
+   if(!/publicdomain/i.test(license))throw new Error('Public-domain licence could not be confirmed');
+   const files=(meta.files||[]).filter(f=>f.name&&/\.mp4$/i.test(f.name)&&f.source!=='metadata');
+   if(!files.length)throw new Error('No direct MP4 file is available');
+   const scored=files.map(f=>({f,h:Number(f.height)||0,size:Number(f.size)||0}))
+    .sort((a,b)=>{
+     const as=a.h>=720&&a.h<=1080?1000-Math.abs(1080-a.h):a.h>=480?500+a.h: a.h;
+     const bs=b.h>=720&&b.h<=1080?1000-Math.abs(1080-b.h):b.h>=480?500+b.h: b.h;
+     return bs-as;
+    });
+   const chosen=scored[0].f;
+   const videoUrl='https://archive.org/download/'+encodeURIComponent(m.identifier)+'/'+encodeURIComponent(chosen.name).replace(/%2F/gi,'/');
+   const title=m.title;
+   if(typeof window.play!=='function')throw new Error('CineDuniya player is not ready');
+   window.play({title:title,year:m.year||'Classic',type:'Movie',audioLanguage:m.language||'Unknown',note:'Internet Archive public-domain marked item',url:videoUrl});
+   button.textContent='▶ Playing in CineDuniya';
+  }catch(err){
+   button.textContent=old;
+   const msg=err&&err.message?err.message:'Playback source unavailable';
+   setStatus(m.title+': '+msg+'. This title was not opened.');
+  }finally{button.disabled=false;}
+ }
+ searchBox.addEventListener('input',()=>{page=0;draw();});
+ prev.addEventListener('click',()=>{if(page>0){page--;draw();}});
+ next.addEventListener('click',()=>{page++;draw();});
+ reload.addEventListener('click',load);
+ load();
 })();
 </script>

@@ -799,7 +799,7 @@ const indianMovies=[
 {title:"Gold",type:"Movie",year:"2022",audioLanguage:"Hindi Dubbed",note:"Full movie · official verified Shemaroo upload · Hindi dubbed"}
 ];
 items.push(...indianMovies.filter(m=>!items.some(x=>x.title.toLowerCase()===m.title.toLowerCase())));
-const hasPlayableSource=x=>isDirectVideo(x);
+const hasPlayableSource=x=>isDirectVideo(x)||(/^https?:\/\//i.test(x.officialUrl||''))||(/^https?:\/\//i.test(x.officialAltUrl||''));
 for(let i=items.length-1;i>=0;i--){if(!hasPlayableSource(items[i]))items.splice(i,1);}
 const playableCount=items.length;
 const posterCache=new Map();
@@ -1163,5 +1163,22 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   document.querySelectorAll('h1,h2,h3,h4').forEach(function(h){if(/chinese|japanese|south korean|south indian|bollywood|hollywood|anime/i.test(h.textContent||'')){var section=h.closest('section');if(section)section.remove();}});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeSections,{once:true});else removeSections();
+})();
+</script>
+
+<script id="cineduniya-remove-unplayable-discovery-sections">
+(function(){
+ function clean(){
+  ['worldCollections','worldCinema','rightsLibrary'].forEach(function(id){
+   var el=document.getElementById(id); if(el) el.remove();
+  });
+  ['trendingPosters','tradingPosters'].forEach(function(id){
+   var el=document.getElementById(id);
+   var section=el && el.closest('section');
+   if(section) section.remove();
+  });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',clean);
+ else clean();
 })();
 </script>

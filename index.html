@@ -453,7 +453,24 @@ body{padding-bottom:112px!important}
 #familyPicks .family-pick-info a{display:block;margin-top:7px;text-align:center;padding:7px 4px;border-radius:8px;background:#302342;color:#f3d38b;text-decoration:none;font-size:10px;font-weight:700}
 @media(min-width:700px){#familyPicks #familyPicksGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 </style>
-</section><section class="trending-section" id="hindiSeries" style="margin:26px clamp(14px,3vw,26px);padding:18px;background:#17191e;border:1px solid #ffffff17;border-radius:16px">
+</section>
+<section class="trending-section" id="englishMovies" style="margin:24px clamp(14px,3vw,26px);padding:18px;background:#17191e;border:1px solid #ffffff17;border-radius:16px">
+ <div class="sectionhead"><h2>🇺🇸 English Movies · Hollywood</h2><span class="chip">50 selected titles</span></div>
+ <p style="color:#b8b5c7;margin:7px 0 15px;line-height:1.55">English-language action, adventure, comedy, animation, family, sci-fi and thriller picks. Romance-focused titles are excluded. Select a title to find licensed watch options in Pakistan.</p>
+ <input id="englishMoviesSearch" type="search" placeholder="Search English movies..." aria-label="Search English movies" style="width:100%;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white;margin:0 0 14px">
+ <div id="englishMoviesGrid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"></div>
+</section>
+<style>
+#englishMovies .english-pick{min-width:0;background:#101019;border:1px solid #39334d;border-radius:12px;overflow:hidden}
+#englishMovies .english-pick-poster{aspect-ratio:2/3;background:linear-gradient(145deg,#242039,#171020);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#englishMovies .english-pick-poster img{width:100%;height:100%;object-fit:cover;display:block}
+#englishMovies .english-pick-poster span{padding:8px;text-align:center;font-size:12px;color:#ddd}
+#englishMovies .english-pick-info{padding:9px}
+#englishMovies .english-pick-info strong{display:block;font-size:12px;line-height:1.35;min-height:32px}
+#englishMovies .english-pick-info small{color:#aaa8bf;font-size:10px}
+#englishMovies .english-pick-info a{display:block;margin-top:7px;text-align:center;padding:7px 4px;border-radius:8px;background:#302342;color:#f3d38b;text-decoration:none;font-size:10px;font-weight:700}
+@media(min-width:700px){#englishMovies #englishMoviesGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+</style><section class="trending-section" id="hindiSeries" style="margin:26px clamp(14px,3vw,26px);padding:18px;background:#17191e;border:1px solid #ffffff17;border-radius:16px">
  <div class="sectionhead"><h2>🇮🇳 Hindi Web Series</h2><span class="chip">Hindi Series Library</span></div>
  <p style="color:#b8b5c7;margin:8px 0 14px;line-height:1.6">Hindi series collection. Choose a title to find official and licensed watch options. Episodes are not uploaded here unless CineDuniya has permission or a verified public-domain source.</p>
  <input id="hindiSeriesSearch" type="search" placeholder="Search Hindi series..." aria-label="Search Hindi series" style="width:100%;padding:12px;border-radius:10px;border:1px solid #504366;background:#191827;color:white;margin:0 0 14px">
@@ -489,7 +506,7 @@ body{padding-bottom:112px!important}
 <section id="genreBrowse" style="margin:14px clamp(16px,3vw,48px) 18px;padding:16px;background:#11100d;border:1px solid #d8b56a35;border-radius:14px">
  <div style="font-weight:900;color:#f4d58d;margin-bottom:10px">Browse by category / श्रेणी चुनें</div>
  <div id="genreFilters" style="display:flex;gap:8px;flex-wrap:wrap">
- <button type="button" data-genre="All" class="active" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">सभी फिल्में</button><button type="button" data-genre="Bollywood" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Bollywood</button><button type="button" data-genre="Hollywood" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Hollywood</button><button type="button" data-genre="Action" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Action</button><button type="button" data-genre="Comedy" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Comedy</button><button type="button" data-genre="Romance" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Romance</button><button type="button" data-genre="Horror" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Horror</button><button type="button" data-genre="South" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">South Indian</button><button type="button" data-genre="Hindi Dubbed" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Hindi Dubbed</button><button type="button" data-genre="Animation" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Animation</button><button type="button" data-genre="Family" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Family</button><button type="button" data-genre="Thriller" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Thriller</button>
+ <button type="button" data-genre="All" class="active" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">सभी फिल्में</button><button type="button" data-genre="Bollywood" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Bollywood</button><button type="button" data-genre="Hollywood" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Hollywood</button><button type="button" data-genre="Action" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Action</button><button type="button" data-genre="Comedy" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Comedy</button><button type="button" data-genre="Horror" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Horror</button><button type="button" data-genre="South" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">South Indian</button><button type="button" data-genre="Hindi Dubbed" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Hindi Dubbed</button><button type="button" data-genre="Animation" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Animation</button><button type="button" data-genre="Family" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Family</button><button type="button" data-genre="Thriller" class="" style="border:1px solid #d8b56a55;background:#17140e;color:#f4d58d;border-radius:20px;padding:8px 13px">Thriller</button>
  </div><p style="color:#aaa08d;font-size:12px;margin:10px 0 0">Category results depend on the movie information available in the catalogue. Listings do not mean the film is licensed to play here.</p>
 </section>
 <section id="catalog" class="grid" aria-live="polite"></section>
@@ -1054,6 +1071,24 @@ const familyFriendlyPicks=[
 ['Spider-Man: Into the Spider-Verse',2018],['Kiki’s Delivery Service',1989],['My Neighbor Totoro',1988],['Spirited Away',2001],
 ['The Secret Life of Pets',2016],['The Parent Trap',1998]
 ];
+const englishMoviePicks=[
+ ['The Dark Knight',2008],['Inception',2010],['Interstellar',2014],['The Matrix',1999],['The Lord of the Rings: The Fellowship of the Ring',2001],['The Lord of the Rings: The Two Towers',2002],['The Lord of the Rings: The Return of the King',2003],['The Hobbit: An Unexpected Journey',2012],['Mad Max: Fury Road',2015],['Gladiator',2000],
+ ['Top Gun: Maverick',2022],['Mission: Impossible – Fallout',2018],['Mission: Impossible – Ghost Protocol',2011],['John Wick',2014],['The Bourne Identity',2002],['Edge of Tomorrow',2014],['Jurassic Park',1993],['Jurassic World',2015],['The Mummy',1999],['Pirates of the Caribbean: The Curse of the Black Pearl',2003],
+ ['The Avengers',2012],['Avengers: Infinity War',2018],['Avengers: Endgame',2019],['Iron Man',2008],['Black Panther',2018],['Spider-Man: Into the Spider-Verse',2018],['Spider-Man: Across the Spider-Verse',2023],['Guardians of the Galaxy',2014],['Doctor Strange',2016],['The Incredibles',2004],
+ ['Toy Story',1995],['Toy Story 2',1999],['Finding Nemo',2003],['Finding Dory',2016],['Coco',2017],['Inside Out',2015],['Inside Out 2',2024],['Zootopia',2016],['Moana',2016],['How to Train Your Dragon',2010],
+ ['Kung Fu Panda',2008],['Shrek',2001],['Despicable Me',2010],['The Lego Movie',2014],['WALL-E',2008],['Home Alone',1990],['Night at the Museum',2006],['Jumanji',1995],['The Mask',1994],['Men in Black',1997]
+];
+function renderEnglishMoviePicks(query=''){
+ const host=document.getElementById('englishMoviesGrid');if(!host)return;
+ const q=String(query).trim().toLowerCase();
+ const list=englishMoviePicks.filter(m=>!q||m[0].toLowerCase().includes(q));
+ host.innerHTML=list.map((m,i)=>'<article class="english-pick"><div class="english-pick-poster" id="englishPickPoster'+i+'"><span>🎬<br>'+safeTitle(m[0])+'</span></div><div class="english-pick-info"><strong>'+safeTitle(m[0])+'</strong><small>'+m[1]+' · English</small><a href="https://www.justwatch.com/pk/search?q='+encodeURIComponent(m[0])+'" target="_blank" rel="noopener">Legal watch options ↗</a></div></article>').join('')||'<p style="color:#aaa;grid-column:1/-1">No matching English movies found.</p>';
+ list.forEach((m,i)=>findPoster({title:m[0],type:'Movie'}).then(src=>{
+  const box=document.getElementById('englishPickPoster'+i);if(!src||!box)return;
+  const img=new Image();img.alt=m[0]+' movie poster';img.loading='lazy';img.onload=()=>{if(box.isConnected)box.replaceChildren(img);};img.src=src;
+ }).catch(()=>{}));
+}
+document.addEventListener('DOMContentLoaded',()=>{renderEnglishMoviePicks();const inp=document.getElementById('englishMoviesSearch');if(inp)inp.addEventListener('input',()=>renderEnglishMoviePicks(inp.value));});
 function renderFamilyPicks(){
  const host=document.getElementById('familyPicksGrid');if(!host||host.dataset.ready==='1')return;
  host.dataset.ready='1';

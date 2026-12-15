@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://cineduniya-150-movies-anime-vercel.vercel.app/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CineDuniya","url":"https://cineduniya-150-movies-anime-vercel.vercel.app/","description":"Discover movies, anime and world cinema on CineDuniya."}</script>
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>CineDuniya — Movies & Anime</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>CineDuniya — Movies & Anime</title>
 <style>
 :root{color-scheme:dark;--bg:#090914;--panel:#151527;--muted:#aaa8bf;--purple:#9b5cff;--pink:#f04f9b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30204b 0,transparent 38%),var(--bg);color:#fff;font:15px/1.5 system-ui,Arial}
@@ -427,7 +427,7 @@ body{padding-bottom:112px!important}
 @media(min-width:760px){#cineduniyaBottomDock{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);border-radius:20px 20px 0 0}body{padding-bottom:120px!important}}
 </style></head>
 <body>
-<header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button" hidden>Install</button></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
+<header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
 <main>
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">✦ THE WORLD, ON ONE SCREEN · CINEDUNIYA</div><h1 id="heroTitle">A World of Stories.<br>One Destination.</h1><p id="heroDesc">Discover unforgettable cinema, explore animation from every corner of the world, and build a collection that is yours.</p><button class="hero-cta" id="heroExplore">EXPLORE CINEDUNIYA <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section>
 
@@ -1038,13 +1038,23 @@ const indianMovies=[
 ];
 items.push(...indianMovies.filter(m=>!items.some(x=>x.title.toLowerCase()===m.title.toLowerCase())));
 const hasPlayableSource=x=>isDirectVideo(x)||(/^https?:\/\//i.test(x.officialUrl||''))||(/^https?:\/\//i.test(x.officialAltUrl||''));
-for(let i=items.length-1;i>=0;i--){if(!hasPlayableSource(items[i]))items.splice(i,1);}
-const playableCount=items.length;
+// Keep catalogue metadata even when a direct video file is not available. The card clearly shows when playback is unavailable.
+const playableCount=items.filter(hasPlayableSource).length;
 const posterCache=new Map();
+const posterQueue=[];let posterActive=0;
+function queuePosterLookup(work){
+ return new Promise((resolve,reject)=>{
+  posterQueue.push(async()=>{try{resolve(await work());}catch(err){reject(err);}finally{posterActive--;pumpPosterQueue();}});
+  pumpPosterQueue();
+ });
+}
+function pumpPosterQueue(){
+ while(posterActive<4&&posterQueue.length){posterActive++;const job=posterQueue.shift();job();}
+}
 async function findPoster(item){
  if(item.poster)return item.poster;
  if(posterCache.has(item.title))return posterCache.get(item.title);
- const task=(async()=>{
+ const task=queuePosterLookup(async()=>{
   const candidates=[];
   // Prefer anime key art for Dragon Ball titles; Wikipedia sometimes returns manga pages.
   if(/^dragon ball/i.test(item.title)){
@@ -1085,7 +1095,7 @@ async function findPoster(item){
    }catch(e){}
   }
   return candidates[0]||'';
- })();
+ });
  posterCache.set(item.title,task);
  return task;
 }
@@ -1218,7 +1228,17 @@ let language=localStorage.getItem('cineduniya_language')||'en';
 function setLanguage(lang){
  language=LANG[lang]?lang:'en';localStorage.setItem('cineduniya_language',language);
  const t=LANG[language];document.documentElement.lang=language;document.documentElement.dir=['ur','ar'].includes(language)?'rtl':'ltr';
- document.querySelectorAll('header nav button').forEach((b,i)=>{if(t.nav[i])b.textContent=t.nav[i]});
+ const navLabels={
+  en:{All:'Trending',Movie:'Movie',TV:'TV',Cricket:'Cricket',Watchlist:'My List',YouTube:'YouTube'},
+  ur:{All:'ٹرینڈنگ',Movie:'فلمیں',TV:'ٹی وی',Cricket:'کرکٹ',Watchlist:'میری فہرست',YouTube:'یوٹیوب'},
+  hi:{All:'ट्रेंडिंग',Movie:'मूवी',TV:'टीवी',Cricket:'क्रिकेट',Watchlist:'मेरी सूची',YouTube:'यूट्यूब'},
+  ar:{All:'الرائج',Movie:'أفلام',TV:'تلفزيون',Cricket:'كريكيت',Watchlist:'قائمتي',YouTube:'يوتيوب'}
+ };
+ document.querySelectorAll('.moviebox-nav button').forEach(b=>{
+  const key=b.id==='channelNav'?'YouTube':b.getAttribute('data-filter');
+  const label=navLabels[language]&&navLabels[language][key];
+  if(label)b.textContent=label;
+ });
  document.querySelector('#search').placeholder=t.search;
  const heroTitle=document.querySelector('#heroTitle'),heroDesc=document.querySelector('#heroDesc'),heroExplore=document.querySelector('#heroExplore');if(heroTitle)heroTitle.textContent='🎬 Discover Your Next Favourite';if(heroDesc)heroDesc.textContent=t.intro;if(heroExplore)heroExplore.textContent=t.explore+' →';
  document.querySelectorAll('.filters button').forEach((b,i)=>{if(t.filters[i])b.textContent=t.filters[i]});
@@ -1359,24 +1379,32 @@ setLanguage(language);document.querySelector('#worldYearFrom').value='2020';docu
 let deferredInstallPrompt=null;
 const installButton=document.querySelector('#installApp');
 window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault();
- deferredInstallPrompt=event;
- if(installButton)installButton.hidden=false;
+ event.preventDefault();deferredInstallPrompt=event;
+ if(installButton){installButton.hidden=false;installButton.textContent='⬇ Install CineDuniya';}
 });
 if(installButton){
  installButton.addEventListener('click',async()=>{
-  if(!deferredInstallPrompt){alert('Use your browser menu and choose “Install app” or “Add to Home Screen”.');return;}
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt=null;
-  installButton.hidden=true;
+  if(deferredInstallPrompt){
+   deferredInstallPrompt.prompt();
+   try{const choice=await deferredInstallPrompt.userChoice;if(choice&&choice.outcome==='accepted')installButton.textContent='✓ Install requested';}
+   catch(err){console.warn('Install prompt was not completed',err);}
+   deferredInstallPrompt=null;return;
+  }
+  const ua=navigator.userAgent||'';
+  let help='To install CineDuniya, open your browser menu and choose “Install app” or “Add to Home Screen”.';
+  if(/iPhone|iPad|iPod/i.test(ua))help='On iPhone/iPad: open this site in Safari, tap Share, then choose “Add to Home Screen”.';
+  else if(/Android/i.test(ua))help='On Android: open this site in Chrome, tap ⋮, then choose “Install app” or “Add to Home screen”.';
+  else help='On a computer: use the install icon in the address bar, or open the browser menu and choose “Install CineDuniya”.';
+  alert(help);
  });
 }
-window.addEventListener('appinstalled',()=>{if(installButton)installButton.hidden=true;});
+window.addEventListener('appinstalled',()=>{if(installButton){installButton.textContent='✓ CineDuniya Installed';installButton.disabled=true;}});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline support unavailable',err)));
 }
 
+
+</script>
 
 <footer id="copyrightNotice" style="margin:48px auto 0;padding:28px 18px;text-align:center;border-top:1px solid rgba(255,255,255,.14);color:#aaa;font-size:13px;line-height:1.7;max-width:1200px">
   <strong style="display:block;color:#f5f5f5;font-size:16px;margin-bottom:8px">© 2026 CineDuniya. All rights reserved.</strong>
@@ -1900,30 +1928,35 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 <script id="cineduniya-reliable-top-navigation">
 (function(){
   function goToSection(button){
-    const label=(button.textContent||'').trim().toLowerCase();
+    const filterName=button.getAttribute('data-filter');
     let target=null;
-    if(label==='trending') target=document.getElementById('trendingPosters')?.closest('.trending-section');
-    else if(label==='movie') target=document.getElementById('catalog');
-    else if(label==='tv') target=document.querySelector('.moviebox-tv');
+    if(filterName==='All'){
+      filter='All';genreFilter='All';audioLanguage='All';
+      if(search)search.value='';
+      const audio=document.getElementById('audioLanguage');if(audio)audio.value='All';
+      const heading=document.getElementById('heading');if(heading)heading.textContent=LANG[language].heading;
+      render();target=document.getElementById('trendingPosters')?.closest('.trending-section');
+    }else if(filterName==='Movie'){
+      filter='Movie';genreFilter='All';audioLanguage='All';
+      if(search)search.value='';
+      const audio=document.getElementById('audioLanguage');if(audio)audio.value='All';
+      const heading=document.getElementById('heading');if(heading)heading.textContent='Movies';
+      render();target=document.getElementById('catalog');
+    }else if(filterName==='TV') target=document.querySelector('.moviebox-tv');
     else return;
-    if(!target) return;
+    if(!target)return;
     document.querySelectorAll('.moviebox-nav button').forEach(function(item){
       item.classList.toggle('active',item===button);
-      if(item===button) item.setAttribute('aria-current','page');
-      else item.removeAttribute('aria-current');
+      if(item===button)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
     });
     const top=target.getBoundingClientRect().top+window.scrollY-112;
     window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
   }
   document.addEventListener('click',function(event){
-    const button=event.target.closest('.moviebox-nav button');
-    if(!button) return;
-    const label=(button.textContent||'').trim().toLowerCase();
-    if(label!=='trending'&&label!=='movie'&&label!=='tv') return;
-    event.preventDefault();
-    event.stopPropagation();
-    event.stopImmediatePropagation();
-    goToSection(button);
+    const button=event.target.closest('.moviebox-nav button');if(!button)return;
+    const filterName=button.getAttribute('data-filter');
+    if(!['All','Movie','TV'].includes(filterName))return;
+    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();goToSection(button);
   },true);
 })();
 </script>
@@ -1971,3 +2004,6 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 })();
 </script>
 
+
+</body>
+</html>

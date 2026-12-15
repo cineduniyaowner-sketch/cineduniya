@@ -1487,11 +1487,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   ['worldCollections','worldCinema','rightsLibrary'].forEach(function(id){
    var el=document.getElementById(id); if(el) el.remove();
   });
-  ['trendingPosters','tradingPosters'].forEach(function(id){
-   var el=document.getElementById(id);
-   var section=el && el.closest('section');
-   if(section) section.remove();
-  });
+  // Keep the Trending Movies and Trading & Finance sections in the page.
+  // Earlier cleanup removed their parent sections, leaving navigation with no target.
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',clean);
  else clean();
@@ -1591,9 +1588,22 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  }));
  document.querySelectorAll('.moviebox-nav button').forEach(b=>b.addEventListener('click',()=>{
   const label=b.textContent.trim().toLowerCase();
-  if(label==='tv'){document.querySelector('.moviebox-tv')?.scrollIntoView({behavior:'smooth'});return;}
-  if(label==='trending'){window.scrollTo({top:0,behavior:'smooth'});return;}
-  if(label==='cricket'){document.getElementById('tradingPosters')?.closest('.trending-section')?.scrollIntoView({behavior:'smooth'});return;}
+  const searchInput=document.getElementById('search');
+  if(label==='tv'){document.querySelector('.moviebox-tv')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(label==='trending'){
+   document.querySelector('#trendingPosters')?.closest('.trending-section')?.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+  }
+  if(label==='movie'){
+   if(searchInput){searchInput.value='';searchInput.dispatchEvent(new Event('input',{bubbles:true}));}
+   const heading=document.getElementById('heading');
+   (document.getElementById('catalog')||heading)?.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+  }
+  if(label==='cricket'){
+   const section=document.getElementById('tradingPosters')?.closest('.trending-section');
+   section?.scrollIntoView({behavior:'smooth',block:'start'});return;
+  }
  }));
 
 })();

@@ -1131,8 +1131,8 @@ const curatedCatalogMetadata=[];
 latestMoviePicks.forEach(m=>curatedCatalogMetadata.push({title:m[0],type:'Movie',year:String(m[1]),audioLanguage:m[2]||'Unknown',note:'Curated movie catalogue listing · '+m[3]+' · check licensed watch options'}));
 englishMoviePicks.forEach(m=>curatedCatalogMetadata.push({title:m[0],type:'Movie',year:String(m[1]),audioLanguage:'English',note:'English-language catalogue listing · check licensed watch options'}));
 familyFriendlyPicks.forEach(m=>curatedCatalogMetadata.push({title:m[0],type:'Movie',year:String(m[1]),audioLanguage:'Unknown',note:'Family movie catalogue listing · check licensed watch options'}));
-const knownMovieTitles=new Set(items.map(x=>String(x.title||'').toLowerCase()));
-curatedCatalogMetadata.forEach(m=>{const key=m.title.toLowerCase();if(!knownMovieTitles.has(key)){items.push(m);knownMovieTitles.add(key);}});
+const curatedTitleKeys=new Set(items.map(x=>String(x.title||'').toLowerCase()));
+curatedCatalogMetadata.forEach(m=>{const key=m.title.toLowerCase();if(!curatedTitleKeys.has(key)){items.push(m);curatedTitleKeys.add(key);}});
 function renderLatestMoviePicks(query=''){
  const host=document.getElementById('latestMoviesGrid');if(!host)return;
  const q=String(query).trim().toLowerCase();

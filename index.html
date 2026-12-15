@@ -1407,7 +1407,20 @@ if(installButton){
 }
 window.addEventListener('appinstalled',()=>{if(installButton){installButton.textContent='✓ CineDuniya Installed';installButton.disabled=true;}});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
- window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('Offline support unavailable',err)));
+ window.addEventListener('load',async()=>{
+  try{
+   await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});
+   await navigator.serviceWorker.ready;
+   document.documentElement.dataset.cineduniyaSw='ready';
+   if(installButton)installButton.title='CineDuniya offline support is ready. Use Install CineDuniya to add the app.';
+  }catch(err){
+   document.documentElement.dataset.cineduniyaSw='error';
+   if(installButton)installButton.title='Install using your browser menu if the app prompt is unavailable.';
+   console.warn('Offline support unavailable',err);
+  }
+ });
+}else{
+ document.documentElement.dataset.cineduniyaSw='unsupported';
 }
 
 

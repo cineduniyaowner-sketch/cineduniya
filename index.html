@@ -1874,3 +1874,36 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  #archive500 .archive500-actions button,#archive500 .archive500-card>button{font-size:9px!important;padding:5px 3px!important}
 }
 </style>
+
+
+<script id="cineduniya-reliable-top-navigation">
+(function(){
+  function goToSection(button){
+    const label=(button.textContent||'').trim().toLowerCase();
+    let target=null;
+    if(label==='trending') target=document.getElementById('trendingPosters')?.closest('.trending-section');
+    else if(label==='movie') target=document.getElementById('catalog');
+    else if(label==='tv') target=document.querySelector('.moviebox-tv');
+    else return;
+    if(!target) return;
+    document.querySelectorAll('.moviebox-nav button').forEach(function(item){
+      item.classList.toggle('active',item===button);
+      if(item===button) item.setAttribute('aria-current','page');
+      else item.removeAttribute('aria-current');
+    });
+    const top=target.getBoundingClientRect().top+window.scrollY-112;
+    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  }
+  document.addEventListener('click',function(event){
+    const button=event.target.closest('.moviebox-nav button');
+    if(!button) return;
+    const label=(button.textContent||'').trim().toLowerCase();
+    if(label!=='trending'&&label!=='movie'&&label!=='tv') return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    goToSection(button);
+  },true);
+})();
+</script>
+

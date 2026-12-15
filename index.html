@@ -428,6 +428,19 @@ body{padding-bottom:112px!important}
 </style></head>
 <body>
 <header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
+<section id="installGuide" hidden role="region" aria-label="Install CineDuniya instructions" style="margin:14px clamp(14px,3vw,48px);padding:18px 20px;border:1px solid #d8b56a88;border-radius:16px;background:linear-gradient(120deg,#1b170e,#11120f);color:#f7f2e8;box-shadow:0 12px 35px #0008">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+  <div><div style="font-size:11px;letter-spacing:3px;color:#e3c47e;font-weight:900">CINEDUNIYA APP</div><h2 style="margin:5px 0;font-size:22px;color:#f4d58d">Install CineDuniya</h2></div>
+  <button id="closeInstallGuide" type="button" aria-label="Close install instructions" style="border:1px solid #d8b56a66;background:#201c13;color:#f4d58d;border-radius:9px;padding:8px 12px">Close ✕</button>
+ </div>
+ <p id="installGuideIntro" style="color:#cfc6b3;margin:7px 0 14px">Add CineDuniya to your home screen for app-style access.</p>
+ <div id="installGuideSteps" style="display:grid;gap:10px">
+  <article style="padding:12px;border-radius:11px;background:#ffffff08;border:1px solid #ffffff19"><strong style="color:#f4d58d">Computer · Chrome / Edge</strong><p style="margin:5px 0 0;color:#ddd3bf">Open the browser menu (⋮), choose “Cast, save, and share” → “Install page as app…” (Chrome), or use the Install icon in the address bar.</p></article>
+  <article style="padding:12px;border-radius:11px;background:#ffffff08;border:1px solid #ffffff19"><strong style="color:#f4d58d">Android · Chrome</strong><p style="margin:5px 0 0;color:#ddd3bf">Open the browser menu (⋮), choose “Install app” or “Add to Home screen”, then confirm.</p></article>
+  <article style="padding:12px;border-radius:11px;background:#ffffff08;border:1px solid #ffffff19"><strong style="color:#f4d58d">iPhone / iPad · Safari</strong><p style="margin:5px 0 0;color:#ddd3bf">Tap Share, choose “Add to Home Screen”, then tap Add.</p></article>
+ </div>
+ <p style="margin:12px 0 0;color:#9f998c;font-size:12px">The install option depends on browser support. You can continue using CineDuniya in your browser without installing it.</p>
+</section>
 <main>
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">✦ THE WORLD, ON ONE SCREEN · CINEDUNIYA</div><h1 id="heroTitle">A World of Stories.<br>One Destination.</h1><p id="heroDesc">Discover unforgettable cinema, explore animation from every corner of the world, and build a collection that is yours.</p><button class="hero-cta" id="heroExplore">EXPLORE CINEDUNIYA <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section>
 
@@ -1385,6 +1398,8 @@ setLanguage(language);document.querySelector('#worldYearFrom').value='2020';docu
 // Installable PWA support. The app can be installed where the browser supports it.
 let deferredInstallPrompt=null;
 const installButton=document.querySelector('#installApp');
+const closeInstallGuide=document.getElementById('closeInstallGuide');
+if(closeInstallGuide)closeInstallGuide.addEventListener('click',()=>{const guide=document.getElementById('installGuide');if(guide)guide.hidden=true;});
 window.addEventListener('beforeinstallprompt',event=>{
  event.preventDefault();deferredInstallPrompt=event;
  if(installButton){installButton.hidden=false;installButton.textContent='⬇ Install CineDuniya';}
@@ -1397,12 +1412,20 @@ if(installButton){
    catch(err){console.warn('Install prompt was not completed',err);}
    deferredInstallPrompt=null;return;
   }
-  const ua=navigator.userAgent||'';
-  let help='To install CineDuniya, open your browser menu and choose “Install app” or “Add to Home Screen”.';
-  if(/iPhone|iPad|iPod/i.test(ua))help='On iPhone/iPad: open this site in Safari, tap Share, then choose “Add to Home Screen”.';
-  else if(/Android/i.test(ua))help='On Android: open this site in Chrome, tap ⋮, then choose “Install app” or “Add to Home screen”.';
-  else help='On a computer: use the install icon in the address bar, or open the browser menu and choose “Install CineDuniya”.';
-  alert(help);
+  const guide=document.getElementById('installGuide');
+  if(guide){
+   guide.hidden=false;
+   guide.scrollIntoView({behavior:'smooth',block:'nearest'});
+   document.getElementById('installGuideIntro').textContent='Your browser did not open the automatic install prompt. Follow the steps for your device below.';
+  }else{
+   const ua=navigator.userAgent||'';
+   const help=/iPhone|iPad|iPod/i.test(ua)
+    ?'On iPhone/iPad: open this site in Safari, tap Share, then choose “Add to Home Screen”.'
+    :/Android/i.test(ua)
+     ?'On Android: open this site in Chrome, tap ⋮, then choose “Install app” or “Add to Home screen”.'
+     :'On a computer: use the browser menu and choose “Install page as app”.';
+   alert(help);
+  }
  });
 }
 window.addEventListener('appinstalled',()=>{if(installButton){installButton.textContent='✓ CineDuniya Installed';installButton.disabled=true;}});

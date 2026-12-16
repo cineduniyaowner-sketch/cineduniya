@@ -425,9 +425,61 @@ body{padding-bottom:112px!important}
 #cineduniyaAdminPanel .admin-stat strong{display:block;font-size:22px;color:#e7c77b}
 #cineduniyaAdminPanel .admin-action{width:100%;text-align:left;padding:14px;margin-top:9px;border-radius:12px;background:#22252b;color:#eee;border:1px solid #ffffff20}
 @media(min-width:760px){#cineduniyaBottomDock{left:50%;right:auto;transform:translateX(-50%);width:min(760px,100%);border-radius:20px 20px 0 0}body{padding-bottom:120px!important}}
-</style></head>
+</style>
+<style id="cineduniya-original-identity-2026">
+/* Original CineDuniya identity: orbital cinema / midnight atlas. */
+:root{--cd-night:#07111b;--cd-panel:#101f2b;--cd-mint:#7ce3c4;--cd-copper:#e6b879;--cd-line:#284354}
+html{background:var(--cd-night)}
+body{background:radial-gradient(ellipse at 82% 12%,#1c4550 0,transparent 28%),radial-gradient(ellipse at 5% 52%,#18313e 0,transparent 30%),var(--cd-night)!important;color:#eef8f5!important}
+.topbar{display:grid!important;grid-template-columns:auto minmax(190px,1fr) auto;grid-template-areas:"brand search actions" "nav nav nav";gap:12px 22px!important;padding:14px clamp(16px,4vw,58px)!important;background:#07111bf2!important;border-bottom:1px solid #7ce3c433!important;box-shadow:0 12px 36px #0008!important}
+.cd-wordmark{grid-area:brand;display:flex;align-items:center;gap:10px;text-decoration:none;color:#f4fbf8;min-width:max-content}
+.cd-wordmark-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid #7ce3c4;border-radius:14px 14px 14px 4px;background:linear-gradient(145deg,#173c45,#0c202b);color:var(--cd-mint);font-size:15px;font-weight:950;letter-spacing:-1px;box-shadow:inset 0 0 18px #7ce3c41c,0 0 22px #7ce3c41c}
+.cd-wordmark-copy{font-size:17px;font-weight:950;letter-spacing:2px;line-height:1.1}
+.cd-wordmark-copy>span{color:var(--cd-mint)}
+.cd-wordmark-copy small{display:block;margin-top:5px;color:#91aeb5;font-size:8px;letter-spacing:2.1px;font-weight:700}
+.topsearch{grid-area:search;max-width:560px!important;width:100%;border:1px solid #7ce3c43b!important;border-radius:12px!important;background:#10212b!important}
+.topsearch input{background:transparent!important;color:#f3fbf8!important}
+.top-actions{grid-area:actions}
+.top-actions .download-app{background:linear-gradient(120deg,#7ce3c4,#d6edbd)!important;color:#092019!important;border:0!important}
+.top-actions select{background:#10212b!important;border-color:#7ce3c455!important;color:#d8f8ed!important}
+.profile{background:#193d48!important;color:#7ce3c4!important;border:1px solid #7ce3c466}
+.mainnav{grid-area:nav;border-top:1px solid #ffffff0b;padding-top:7px}
+.mainnav button{border-radius:8px!important;color:#b8cbd0!important;letter-spacing:.4px}
+.mainnav button.active,.mainnav button:hover{background:#7ce3c418!important;color:var(--cd-mint)!important;box-shadow:inset 0 -2px var(--cd-mint)!important}
+.hero-ott{min-height:clamp(390px,42vw,570px)!important;margin:18px clamp(12px,3vw,42px) 34px!important;border:1px solid #7ce3c43d!important;border-radius:26px!important;overflow:hidden;background:radial-gradient(ellipse at 78% 35%,#367a75 0,transparent 34%),linear-gradient(118deg,#0b1b26 0%,#153a42 56%,#263b39 100%)!important;box-shadow:0 28px 70px #0006,inset 0 1px #ffffff16}
+.hero-ott:before{background:linear-gradient(90deg,#07111bf5 0%,#07111bdc 34%,#07111b55 72%,#07111b20 100%),linear-gradient(0deg,#07111b 0%,transparent 40%),repeating-radial-gradient(ellipse at 80% 48%,transparent 0 55px,#b7f5e20c 56px 57px,transparent 58px 105px)!important}
+.hero-ott:after{opacity:.18!important;mix-blend-mode:screen}
+.hero-copy{max-width:780px!important;padding:clamp(30px,6vw,82px)!important}
+.hero-kicker{color:var(--cd-mint)!important;letter-spacing:4px}
+.hero-copy h1{color:#f3fbf7!important;font-size:clamp(44px,6.5vw,82px)!important;letter-spacing:-2.8px!important}
+.hero-copy p{color:#c2d5d3!important;line-height:1.85}
+.hero-cta{background:var(--cd-mint)!important;color:#082019!important;border-radius:10px!important;box-shadow:0 12px 35px #7ce3c42b!important}
+.hero-cta span{color:#082019!important}
+.hero-controls button{border-color:#7ce3c477!important;color:var(--cd-mint)!important;background:#07111bd9!important}
+.hero-dots button.active{background:var(--cd-mint)!important}
+.trending-section{padding-left:clamp(16px,3vw,48px)!important;padding-right:clamp(16px,3vw,48px)!important}
+.sectionhead h2{color:#effaf6!important;letter-spacing:.2px}
+.trend-poster{border-color:#7ce3c433!important;border-radius:12px!important;background:#10212b!important}
+.trend-card:hover .trend-poster{border-color:var(--cd-mint)!important;box-shadow:0 16px 34px #0009,0 0 22px #7ce3c41c!important}
+.card{background:linear-gradient(155deg,#142632,#0b1721)!important;border:1px solid #8db9b21e!important;border-radius:13px!important}
+.card:hover{border-color:#7ce3c4a6!important;box-shadow:0 16px 34px #0009,0 0 22px #7ce3c414!important}
+.poster{background:linear-gradient(145deg,#183744,#101a24)!important}
+.poster:after{background:var(--cd-mint)!important;color:#092019!important}
+.meta small,.trend-year{color:#9eb5b8!important}
+.status{color:var(--cd-copper)!important}
+.card-actions button.primary{background:linear-gradient(120deg,#7ce3c4,#cdebbd)!important;color:#092019!important}
+.card-actions button:not(.primary),.chip,.filters button{background:#10232d!important;border:1px solid #7ce3c43d!important;color:#c7e7df!important}
+.filters button.active,.filters button.primary{background:var(--cd-mint)!important;color:#092019!important}
+.channel,.world-note{background:linear-gradient(120deg,#122832,#0c1a24)!important;border-color:#7ce3c43b!important}
+dialog{background:#0b1923!important;border-color:#7ce3c477!important}
+#player .playerhead,#player .qualitybar{background:#10212b!important}
+footer{border-color:#7ce3c426!important;color:#829da3!important}
+@media(max-width:900px){.topbar{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "search search" "nav nav";gap:10px!important}.topsearch{max-width:none!important}.mainnav{overflow-x:auto}.cd-wordmark-copy{font-size:15px}}
+@media(max-width:560px){.cd-wordmark-icon{width:36px;height:36px}.cd-wordmark-copy small{font-size:7px}.top-actions .account-link{font-size:11px!important;padding:8px!important}.hero-ott{min-height:350px!important;margin:10px 10px 25px!important;border-radius:18px!important}.hero-copy{padding:28px 22px!important}.hero-copy h1{font-size:43px!important}}
+</style>
+</head>
 <body>
-<header class="topbar moviebox-topbar"><div class="brandmark">✦</div><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Owner / Partner Login</a></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
+<header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Owner / Partner Login</a></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
 <section id="installGuide" hidden role="region" aria-label="Install CineDuniya instructions" style="margin:14px clamp(14px,3vw,48px);padding:18px 20px;border:1px solid #d8b56a88;border-radius:16px;background:linear-gradient(120deg,#1b170e,#11120f);color:#f7f2e8;box-shadow:0 12px 35px #0008">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
   <div><div style="font-size:11px;letter-spacing:3px;color:#e3c47e;font-weight:900">CINEDUNIYA APP</div><h2 style="margin:5px 0;font-size:22px;color:#f4d58d">Install CineDuniya</h2></div>

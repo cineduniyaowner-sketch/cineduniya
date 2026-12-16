@@ -1,4 +1,4 @@
-name: Build CineDuniya Android APK
+name: Build CineDuniya Android APK and AAB
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 jobs:
-  build-apk:
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout CineDuniya
@@ -34,22 +34,19 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Prepare web app
         run: |
           mkdir -p www
           cp index.html www/
-          cp manifest.webmanifest www/
-          cp sw.js www/
-          cp icon-192.png www/
-          cp icon-512.png www/
-          if [ -f icon.svg ]; then cp icon.svg www/; fi
-          if [ -f apple-touch-icon.png ]; then cp apple-touch-icon.png www/; fi
+          for f in manifest.webmanifest sw.js icon-192.png icon-512.png icon.svg apple-touch-icon.png; do
+            if [ -f "$f" ]; then cp "$f" www/; fi
+          done
+          if [ -d assets ]; then cp -R assets www/; fi
 
       - name: Create Capacitor Android project
         run: |
@@ -71,10 +68,17 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Build release Android App Bundle
+        run: |
+          cd android
+          ./gradlew bundleRelease
+
+      - name: Upload APK and AAB
         uses: actions/upload-artifact@v4
         with:
-          name: CineDuniya-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: CineDuniya-Android-APK-and-AAB
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14

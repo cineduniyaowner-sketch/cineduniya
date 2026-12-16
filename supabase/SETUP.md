@@ -33,7 +33,21 @@ where id = (
 
 Do not promote anyone else to Owner. A partner should be assigned the Partner role by the Owner after a written agreement.
 
-## 4. Important security and content rules
+## 4. Assign a Partner role
+After the person has created and verified their own account, the Owner can assign Partner access from the Supabase SQL Editor. Replace the email with the partner's exact verified email:
+
+```sql
+update public.profiles
+set role = 'partner'
+where id = (
+  select id from auth.users
+  where lower(email) = lower('PARTNER-EMAIL')
+);
+```
+
+To remove Partner access, change `partner` back to `user`. Never share your Owner password with a partner.
+
+## 5. Important security and content rules
 - The browser must never contain the Supabase service-role key.
 - RLS policies protect profiles, movie records and storage.
 - Partner uploads enter as **pending** and unpublished. Only the Owner can approve rights and publish.

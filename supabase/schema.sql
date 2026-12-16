@@ -65,6 +65,10 @@ alter table public.profiles enable row level security;
 alter table public.movies enable row level security;
 alter table public.partner_requests enable row level security;
 
+-- Users may edit only their display name; role changes are never self-service.
+revoke update on public.profiles from authenticated;
+grant update (display_name) on public.profiles to authenticated;
+
 drop policy if exists "Users can read own profile" on public.profiles;
 create policy "Users can read own profile" on public.profiles
 for select to authenticated using (id = auth.uid() or public.current_role() = 'owner');

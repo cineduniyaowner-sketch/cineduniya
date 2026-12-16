@@ -42,7 +42,7 @@ else{
   if(error){$('who').textContent='Could not load profile: '+error.message;}
   else{
    const role=profile.role;$('who').textContent=(profile.display_name||session.user.email)+' — '+role.toUpperCase();
-   if(role==='owner'){$('ownerPanel').classList.remove('hidden');}
+   if(role==='owner'){$('ownerPanel').classList.remove('hidden');$('partnerRequestsPanel').classList.remove('hidden');}
    if(role==='partner'||role==='owner'){$('partnerPanel').classList.remove('hidden');}
    await loadMovies(db,role);
    if(role==='owner') await loadPartnerRequests(db);

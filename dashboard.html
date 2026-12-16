@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090914"><title>CineDuniya — Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090914;color:#f7f4ff;font:15px system-ui;padding:22px}
+main{max-width:900px;margin:auto}.panel{background:#151527;border:1px solid #39334d;border-radius:16px;padding:20px;margin:16px 0}
+h1{color:#f4d58e}h2{font-size:18px}p{color:#c4bfd2;line-height:1.5}
+button{padding:11px 15px;border:0;border-radius:9px;background:#e7c77c;color:#171008;font-weight:800;cursor:pointer;margin:5px 5px 5px 0}
+input,textarea,select{display:block;width:100%;margin:8px 0 14px;padding:12px;border-radius:9px;border:1px solid #504366;background:#0d0d19;color:white}
+small{color:#aaa4bc}.hidden{display:none}.status{white-space:pre-wrap;color:#f4d58e}
+</style></head><body><main>
+<h1>CineDuniya Dashboard</h1><p id="who">Checking account…</p>
+<section class="panel"><h2>Account</h2><button id="logout">Sign out</button><div id="status" class="status"></div></section>
+<section class="panel hidden" id="ownerPanel"><h2>Owner controls</h2><p>Owner-only area. Review pending titles and approve rights only after verifying ownership or written streaming permission.</p><div id="pending"></div></section>
+<section class="panel hidden" id="partnerPanel"><h2>Partner workspace</h2><p>Partner accounts can submit new catalogue records. New titles remain pending and unpublished until the Owner reviews rights.</p>
+<form id="movieForm">
+<label>Movie / series title</label><input id="title" required maxlength="180">
+<label>Type</label><select id="category"><option value="movie">Movie</option><option value="series">Series</option><option value="anime">Anime</option><option value="video">Video</option></select>
+<label>Language</label><input id="language" maxlength="60">
+<label>Year</label><input id="year" type="number" min="1880" max="2100">
+<label>Poster URL (optional)</label><input id="poster" type="url">
+<label>Rights evidence (required)</label><textarea id="rights" required placeholder="Describe ownership, public-domain verification or licence reference"></textarea>
+<button type="submit">Submit for Owner review</button>
+</form></section>
+<section class="panel"><h2>Catalogue</h2><div id="catalogue">Loading…</div></section>
+<p><a href="/">Back to CineDuniya</a></p>
+</main>
+<script src="/assets/js/supabase-config.js"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const $=id=>document.getElementById(id), status=$('status');
+const url=window.CINEDUNIYA_SUPABASE_URL,key=window.CINEDUNIYA_SUPABASE_ANON_KEY;
+if(!url||!key||url.includes('YOUR-PROJECT')||key.includes('YOUR-SUPABASE')){$('who').textContent='Backend not configured';$('catalogue').textContent='Complete supabase/SETUP.md first.';}
+else{
+ const db=createClient(url,key);
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){location.href='/auth.html';}
+ else{
+  const {data:profile,error}=await db.from('profiles').select('display_name,role').eq('id',session.user.id).single();
+  if(error){$('who').textContent='Could not load profile: '+error.message;}
+  else{
+   const role=profile.role;$('who').textContent=(profile.display_name||session.user.email)+' — '+role.toUpperCase();
+   if(role==='owner'){$('ownerPanel').classList.remove('hidden');}
+   if(role==='partner'||role==='owner'){$('partnerPanel').classList.remove('hidden');}
+   await loadMovies(db,role);
+  }
+  $('movieForm').addEventListener('submit',async e=>{
+   e.preventDefault();if(!['owner','partner'].includes(profile.role))return;
+   status.textContent='Submitting…';
+   const {error}=await db.from('movies').insert({title:$('title').value.trim(),category:$('category').value,language:$('language').value.trim(),release_year:$('year').value?Number($('year').value):null,poster_url:$('poster').value.trim()||null,rights_evidence:$('rights').value.trim(),created_by:session.user.id,rights_status:'pending',published:false});
+   status.textContent=error?error.message:'Submitted for Owner review. It is not public yet.';
+   if(!error){$('movieForm').reset();await loadMovies(db,profile.role);}
+  });
+  $('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='/auth.html';});
+ }
+}
+async function loadMovies(db,role){
+ const {data,error}=await db.from('movies').select('id,title,category,rights_status,published,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){$('catalogue').textContent=error.message;return;}
+ $('catalogue').innerHTML=(data||[]).map(m=>'<div class="panel"><b>'+escapeHtml(m.title)+'</b><p>'+escapeHtml(m.category)+' · '+escapeHtml(m.rights_status)+' · '+(m.published?'Published':'Unpublished')+'</p>'+(role==='owner'&&m.rights_status==='pending'?'<button data-approve="'+m.id+'">Approve rights & publish</button> <button data-reject="'+m.id+'">Reject</button>':'')+'</div>').join('')||'No titles submitted yet.';
+ if(role==='owner'){$('catalogue').querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{const {error}=await db.from('movies').update({rights_status:'approved',published:true}).eq('id',b.dataset.approve);status.textContent=error?error.message:'Published after Owner approval.';await loadMovies(db,role);});$('catalogue').querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{const {error}=await db.from('movies').update({rights_status:'rejected',published:false}).eq('id',b.dataset.reject);status.textContent=error?error.message:'Rejected.';await loadMovies(db,role);});}
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>

@@ -148,3 +148,55 @@ using (
   bucket_id = 'cineduniya-media'
   and public.current_role() = 'owner'
 );
+
+
+-- Owner-only partner application review. Acceptance grants the applicant Partner role
+-- only after they have created a CineDuniya account with the same email.
+create or replace function public.owner_review_partner_request(
+  p_request_id uuid,
+  p_decision text
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text;
+  v_user_id uuid;
+begin
+  if auth.uid() is null or public.current_role() <> 'owner' then
+    raise exception 'Only the CineDuniya Owner can review partner applications';
+  end if;
+  if p_decision not in ('accepted','declined') then
+    raise exception 'Decision must be accepted or declined';
+  end if;
+  select applicant_email into v_email
+  from public.partner_requests
+  where id = p_request_id
+  for update;
+  if v_email is null then
+    raise exception 'Partner application not found';
+  end if;
+  if p_decision = 'accepted' then
+    select id into v_user_id
+    from auth.users
+    where lower(email) = lower(v_email)
+    limit 1;
+    if v_user_id is null then
+      raise exception 'Applicant must create an account with this email before acceptance';
+    end if;
+    update public.profiles
+    set role = 'partner'
+    where id = v_user_id and role <> 'owner';
+    if not found then
+      raise exception 'Applicant profile not found or cannot be assigned Partner access';
+    end if;
+  end if;
+  update public.partner_requests
+  set status = p_decision
+  where id = p_request_id;
+end;
+$$;
+revoke all on function public.owner_review_partner_request(uuid,text) from public;
+grant execute on function public.owner_review_partner_request(uuid,text) to authenticated;

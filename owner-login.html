@@ -2,25 +2,58 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0d">
 <title>CineDuniya · Owner Login</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#33220d,transparent 38%),#090a0d;color:#f7f1e4;font-family:Arial,sans-serif}.card{width:min(440px,100%);padding:30px;border:1px solid #b68b43;border-radius:22px;background:#151515;box-shadow:0 20px 70px #0009}.brand{color:#e7c77b;letter-spacing:3px;font-size:12px;font-weight:bold}.brand b{color:#fff;font-size:25px;letter-spacing:-1px;display:block;margin-top:8px}h1{font-size:27px;margin:26px 0 8px}.muted{color:#b9b3a6;line-height:1.55;font-size:14px}label{display:block;margin:18px 0 7px;color:#e8d5aa;font-size:13px}input{width:100%;padding:14px;border-radius:10px;border:1px solid #62502f;background:#090909;color:white;font-size:16px}button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:10px;background:linear-gradient(110deg,#f3d58d,#b78332);font-weight:800;font-size:15px;color:#191207;cursor:pointer}.notice{margin-top:18px;padding:13px;border:1px solid #6f572e;background:#211a0e;border-radius:10px;color:#e7d4a6;font-size:13px;line-height:1.5}a{color:#e7c77b}.back{display:block;text-align:center;margin-top:20px;color:#cfc4ac}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#33220d,transparent 38%),#090a0d;color:#f7f1e4;font-family:Arial,sans-serif}.card{width:min(440px,100%);padding:30px;border:1px solid #b68b43;border-radius:22px;background:#151515;box-shadow:0 20px 70px #0009}.brand{color:#e7c77b;letter-spacing:3px;font-size:12px;font-weight:bold}.brand b{color:#fff;font-size:25px;letter-spacing:-1px;display:block;margin-top:8px}h1{font-size:27px;margin:26px 0 8px}.muted{color:#b9b3a6;line-height:1.55;font-size:14px}label{display:block;margin:18px 0 7px;color:#e8d5aa;font-size:13px}input{width:100%;padding:14px;border-radius:10px;border:1px solid #62502f;background:#090909;color:white;font-size:16px}button{width:100%;padding:14px;margin-top:20px;border:0;border-radius:10px;background:linear-gradient(110deg,#f3d58d,#b78332);font-weight:800;font-size:15px;color:#191207;cursor:pointer}.notice{margin-top:18px;padding:13px;border:1px solid #6f572e;background:#211a0e;border-radius:10px;color:#e7d4a6;font-size:13px;line-height:1.5;white-space:pre-wrap}a{color:#e7c77b}.back{display:block;text-align:center;margin-top:20px;color:#cfc4ac}
 </style></head>
 <body><main class="card">
 <div class="brand">CINEDUNIYA <b>OWNER CONTROL</b></div>
 <h1>Owner Login</h1>
-<p class="muted">यह मालिक के लिए लॉगिन पेज है। अपना पासवर्ड या OTP किसी के साथ साझा न करें।</p>
+<p class="muted">यह सुरक्षित Owner लॉगिन है। अपना पासवर्ड या OTP किसी के साथ साझा न करें।</p>
 <form id="login" autocomplete="on">
 <label for="email">Owner Email</label><input id="email" type="email" autocomplete="username" placeholder="अपना ईमेल" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड" required>
 <button type="submit">Login</button>
 </form>
 <p style="text-align:center;margin:18px 0 0"><a href="#" id="reset">Forgot Password?</a></p>
-<div class="notice" id="notice" role="status">अभी सुरक्षित लॉगिन सर्वर और ईमेल रीसेट कनेक्ट नहीं हैं। यह पेज तैयार है, लेकिन लॉगिन अभी काम नहीं करेगा। Supabase Auth और Owner अकाउंट जोड़ना बाकी है।</div>
+<div class="notice" id="notice" role="status">सुरक्षित लॉगिन तैयार हो रहा है…</div>
 <a class="back" href="/">← CineDuniya पर वापस जाएँ</a>
 </main>
-<script>
+<script src="/assets/js/supabase-config.js"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const notice=document.getElementById('notice');
-document.getElementById('login').addEventListener('submit',e=>{e.preventDefault();notice.textContent='लॉगिन अभी सक्रिय नहीं है। सुरक्षित सर्वर कनेक्शन सेट होने के बाद ही Owner Login चालू होगा।';});
-document.getElementById('reset').addEventListener('click',e=>{e.preventDefault();notice.textContent='Password Reset अभी सक्रिय नहीं है। पहले Owner Email को सुरक्षित Auth सिस्टम में रजिस्टर करना होगा।';});
+const form=document.getElementById('login');
+const email=document.getElementById('email');
+const password=document.getElementById('password');
+const reset=document.getElementById('reset');
+const url=window.CINEDUNIYA_SUPABASE_URL;
+const key=window.CINEDUNIYA_SUPABASE_ANON_KEY;
+const configured=!!url&&!!key&&!url.includes('YOUR-PROJECT')&&!key.includes('YOUR-SUPABASE');
+let client=null;
+if(configured){client=createClient(url,key);notice.textContent='Supabase project configured. SQL schema और publishable key setup पूरा होने पर Owner sign-in चालू होगा.';}
+else{notice.textContent='Backend configuration incomplete. Supabase publishable/anon key अभी सेट करनी बाकी है.';}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!client){notice.textContent='Login चालू करने के लिए Supabase publishable/anon key सेट करें और schema.sql चलाएँ.';return;}
+ notice.textContent='Signing in…';
+ const {data,error}=await client.auth.signInWithPassword({email:email.value.trim(),password:password.value});
+ if(error){notice.textContent=error.message;return;}
+ const {data:profile,error:profileError}=await client.from('profiles').select('role').eq('id',data.user.id).single();
+ if(profileError||profile?.role!=='owner'){
+  await client.auth.signOut();
+  notice.textContent=profileError?'Owner profile verify नहीं हुआ: '+profileError.message:'यह account Owner नहीं है। Owner access केवल project owner assign कर सकता है।';
+  return;
+ }
+ location.href='/dashboard.html';
+});
+reset.addEventListener('click',async e=>{
+ e.preventDefault();
+ if(!client){notice.textContent='Password reset के लिए पहले Supabase publishable/anon key configure करें.';return;}
+ const address=email.value.trim();
+ if(!address){notice.textContent='पहले Owner email भरें.';return;}
+ const {error}=await client.auth.resetPasswordForEmail(address,{redirectTo:location.origin+'/auth.html'});
+ notice.textContent=error?error.message:'अगर यह email registered है, तो password reset link भेज दिया गया है.';
+});
 </script></body></html>

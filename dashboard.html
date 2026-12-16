@@ -17,7 +17,8 @@ small{color:#aaa4bc}.hidden{display:none}.status{white-space:pre-wrap;color:#f4d
 <label>Type</label><select id="category"><option value="movie">Movie</option><option value="series">Series</option><option value="anime">Anime</option><option value="video">Video</option></select>
 <label>Language</label><input id="language" maxlength="60">
 <label>Year</label><input id="year" type="number" min="1880" max="2100">
-<label>Poster URL (optional)</label><input id="poster" type="url">\n<label>Video file (optional; licensed/owned content only)</label><input id="media" type="file" accept="video/mp4,video/webm,video/ogg">
+<label>Poster URL (optional)</label><input id="poster" type="url">
+<label>Video file (optional; licensed/owned content only)</label><input id="media" type="file" accept="video/mp4,video/webm,video/ogg">
 <label>Rights evidence (required)</label><textarea id="rights" required placeholder="Describe ownership, public-domain verification or licence reference"></textarea>
 <button type="submit">Submit for Owner review</button>
 </form></section>
@@ -46,7 +47,14 @@ else{
   $('movieForm').addEventListener('submit',async e=>{
    e.preventDefault();if(!['owner','partner'].includes(profile.role))return;
    status.textContent='Submitting…';
-   const {error}=await db.from('movies').insert({title:$('title').value.trim(),category:$('category').value,language:$('language').value.trim(),release_year:$('year').value?Number($('year').value):null,poster_url:$('poster').value.trim()||null,rights_evidence:$('rights').value.trim(),created_by:session.user.id,rights_status:'pending',published:false});
+   let storagePath=null; const file=$('media').files[0];
+   if(file){
+    if(file.size>50*1024*1024){status.textContent='File is larger than 50 MB. Configure resumable uploads or use an approved video host.';return;}
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'); storagePath=session.user.id+'/'+crypto.randomUUID()+'-'+safeName;
+    const uploaded=await db.storage.from('cineduniya-media').upload(storagePath,file,{upsert:false,contentType:file.type||'application/octet-stream'});
+    if(uploaded.error){status.textContent='Upload failed: '+uploaded.error.message;return;}
+   }
+   const {error}=await db.from('movies').insert({title:$('title').value.trim(),category:$('category').value,language:$('language').value.trim(),release_year:$('year').value?Number($('year').value):null,poster_url:$('poster').value.trim()||null,storage_path:storagePath,rights_evidence:$('rights').value.trim(),created_by:session.user.id,rights_status:'pending',published:false});
    status.textContent=error?error.message:'Submitted for Owner review. It is not public yet.';
    if(!error){$('movieForm').reset();await loadMovies(db,profile.role);}
   });

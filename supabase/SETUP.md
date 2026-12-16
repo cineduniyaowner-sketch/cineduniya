@@ -3,10 +3,10 @@
 This repository now includes a Supabase schema starter. It is **not live until a Supabase project is connected and configured**.
 
 ## 1. Create the backend
-1. Create a Supabase project at https://supabase.com/dashboard.
+1. Open the existing CineDuniya Supabase project at https://supabase.com/dashboard. The project URL is already configured in `assets/js/supabase-config.js`.
 2. Open **SQL Editor** in that project.
-3. Run the complete contents of `schema.sql`.
-4. In **Project Settings → API**, copy the Project URL and the publishable/anon key. Never use or expose the service-role key in browser code.
+3. Run the complete, latest contents of `schema.sql` from this repository. This creates the database tables, security policies, private media bucket, and Owner-only partner application review function.
+4. In **Project Settings → API**, copy the publishable/anon key. Never use or expose the service-role key in browser code.
 
 ## 2. Configure the website
 1. Open `assets/js/supabase-config.js`.
@@ -56,4 +56,4 @@ To remove Partner access, change `partner` back to `user`. Never share your Owne
 - Do not share passwords, OTPs, recovery codes or secret keys in chat.
 
 ## Current status
-The schema and starter pages are committed as source files only. No Supabase project has been created or connected by this repository change, and the existing public website is not yet upgraded until deployment succeeds.
+The Supabase project URL is present in the browser config, but its publishable/anon key is still a placeholder. The SQL schema and partner application workflow are committed as source files; the database migration must be run in Supabase, then the publishable key must be configured and the site redeployed. The existing live site does not update until a deployment is completed.

@@ -4,3 +4,5 @@
 // NEVER put the service_role key in browser code or GitHub.
 window.CINEDUNIYA_SUPABASE_URL = "https://omgespdrkwktdoyaevlh.supabase.co";
 window.CINEDUNIYA_SUPABASE_ANON_KEY = "YOUR-SUPABASE-PUBLISHABLE-OR-ANON-KEY";
+window.CINEDUNIYA_SUPABASE_ANON_KEY = "YOUR-SUPABASE-PUBLISHABLE-OR-ANON-KEY";
+window.CINEDUNIYA_SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
